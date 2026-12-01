@@ -231,6 +231,192 @@
 
     footer { padding: 2rem 1.25rem 2.5rem; text-align: center; color: var(--muted); font-size: 0.95rem; border-top: 1px solid var(--line); }
 
+        /* ---------- Bitni brojevi ---------- */
+    .num-group { margin-top: 2.25rem; text-align: left; }
+    .num-group-title {
+      font-size: 1.15rem; color: var(--gold); margin-bottom: 0.9rem;
+      padding-bottom: 0.45rem; border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+    }
+    .num-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 1.15rem; display: flex; flex-direction: column; justify-content: space-between;
+      gap: 0.75rem; transition: border-color .25s, transform .25s var(--ease);
+    }
+    .num-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+    .num-card.urgent { border-left: 4px solid var(--red); }
+    .num-card h4 { font-size: 1rem; color: var(--text); line-height: 1.35; }
+    .num-card p { font-size: 0.86rem; color: var(--muted); line-height: 1.4; margin-top: 0.25rem; }
+    .call-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem; }
+    .call-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.45rem 0.85rem; border-radius: 8px; text-decoration: none;
+      font-size: 0.88rem; font-weight: 700;
+      background: rgba(58, 155, 232, 0.14); color: var(--blue-soft);
+      border: 1px solid rgba(58, 155, 232, 0.35);
+      transition: background .2s, color .2s, transform .15s;
+    }
+    .call-btn:hover { background: var(--blue); color: var(--bg); transform: scale(1.03); }
+    .num-card.urgent .call-btn.sos {
+      background: rgba(224, 74, 94, 0.18); color: #ff8a98; border-color: rgba(224, 74, 94, 0.45);
+    }
+    .num-card.urgent .call-btn.sos:hover { background: var(--red); color: #fff; }
+
+        /* ---------- Kalendar praznika i Pop-up ---------- */
+    .cal-legend {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.25rem;
+      margin: 1.25rem 0 1.5rem; font-size: 0.88rem; color: var(--muted);
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 0.45rem; }
+    .leg-dot { width: 0.75rem; height: 0.75rem; border-radius: 50%; display: inline-block; }
+    .leg-dot.state { background: var(--red); box-shadow: 0 0 8px rgba(224,74,94,0.5); }
+    .leg-dot.rel { background: var(--gold); box-shadow: 0 0 8px rgba(240,191,74,0.5); }
+    .leg-dot.city { background: var(--blue); box-shadow: 0 0 8px rgba(58,155,232,0.5); }
+
+    .cal-box {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      padding: 1.25rem; max-width: 44rem; margin: 0 auto;
+    }
+    .cal-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line);
+    }
+    .cal-head h3 { font-size: 1.2rem; color: var(--text); text-transform: capitalize; }
+    .cal-nav {
+      background: rgba(58, 155, 232, 0.12); border: 1px solid var(--line); color: var(--blue-soft);
+      border-radius: 10px; padding: 0.45rem 0.9rem; font: inherit; font-weight: 700; cursor: pointer;
+      transition: background .2s, border-color .2s;
+    }
+    .cal-nav:hover:not(:disabled) { background: var(--blue); color: var(--bg); border-color: var(--blue); }
+    .cal-nav:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .cal-weekdays, .cal-days {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.4rem; text-align: center;
+    }
+        .cal-days {
+      transition: opacity .22s var(--ease), transform .22s var(--ease);
+    }
+    .cal-box { overflow: hidden; }
+
+    .cal-weekdays { margin-bottom: 0.5rem; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+    .cal-day {
+      aspect-ratio: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      border-radius: 10px; font-size: 0.95rem; font-weight: 600; color: var(--muted);
+      background: rgba(11, 19, 32, 0.45); border: 1px solid transparent; position: relative;
+    }
+    .cal-day.empty { background: transparent; }
+    .cal-day.wknd { color: #7f95b2; }
+    .cal-day.has-event { cursor: pointer; color: var(--text); transition: transform .18s var(--ease), box-shadow .18s; }
+    .cal-day.has-event:hover { transform: scale(1.07); z-index: 2; }
+    .cal-day.state {
+      background: rgba(224, 74, 94, 0.22); border-color: var(--red); color: #ffb3bd;
+    }
+    .cal-day.rel {
+      background: rgba(240, 191, 74, 0.2); border-color: var(--gold); color: #ffe08a;
+    }
+    .cal-day.city {
+      background: rgba(58, 155, 232, 0.2); border-color: var(--blue); color: var(--blue-soft);
+    }
+    .cal-dot {
+      width: 5px; height: 5px; border-radius: 50%; margin-top: 2px; background: currentColor;
+    }
+    .cal-hint { margin-top: 0.9rem; font-size: 0.85rem; color: var(--muted); }
+
+    /* Pop-up kartica za praznik */
+    .hol-modal {
+      position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 1rem;
+      background: rgba(5, 10, 18, 0.78); backdrop-filter: blur(6px);
+      opacity: 0; visibility: hidden; transition: opacity .25s var(--ease), visibility .25s;
+    }
+    .hol-modal.open { opacity: 1; visibility: visible; }
+    .hol-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      max-width: 28rem; width: 100%; padding: 1.5rem; text-align: left;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      transform: translateY(10px) scale(.97); transition: transform .25s var(--ease);
+    }
+    .hol-modal.open .hol-card { transform: none; }
+    .hol-badges { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.75rem; }
+    .hol-badge {
+      font-size: 0.78rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px;
+    }
+    .hol-badge.state { background: rgba(224,74,94,0.2); color: #ff9aa7; border: 1px solid var(--red); }
+    .hol-badge.rel { background: rgba(240,191,74,0.2); color: var(--gold); border: 1px solid var(--gold); }
+    .hol-badge.city { background: rgba(58,155,232,0.2); color: var(--blue-soft); border: 1px solid var(--blue); }
+    .hol-badge.off { background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid var(--line); }
+    .hol-date { font-size: 0.9rem; color: var(--muted); font-weight: 600; }
+    .hol-card h4 { font-size: 1.3rem; color: var(--text); margin: 0.2rem 0 0.65rem; }
+    .hol-card p { font-size: 0.95rem; color: var(--muted); line-height: 1.55; margin-bottom: 1.25rem; }
+    .hol-close {
+      width: 100%; padding: 0.65rem; border-radius: 10px; border: 0;
+      background: var(--blue); color: var(--bg); font: inherit; font-weight: 700; cursor: pointer;
+    }
+    .hol-close:hover { background: var(--blue-soft); }
+
+        /* ---------- Sekcija Cijene i takse ---------- */
+    .price-tag {
+      display: inline-block; align-self: flex-start;
+      padding: 0.35rem 0.85rem; border-radius: 8px;
+      background: rgba(240, 191, 74, 0.16); border: 1px solid rgba(240, 191, 74, 0.45);
+      color: var(--gold); font-size: 0.95rem; font-weight: 800;
+    }
+    .exempt-box {
+      margin-top: 1.5rem; padding: 1.35rem 1.5rem; border-radius: 14px; text-align: left;
+      background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--gold);
+    }
+    .exempt-box h4 { color: var(--gold); font-size: 1.05rem; margin-bottom: 0.65rem; }
+    .exempt-list {
+      margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.45rem;
+      color: var(--muted); font-size: 0.92rem; line-height: 1.5;
+    }
+    .exempt-list strong { color: var(--text); }
+
+        /* ---------- Primjeri pitanja i demo napomena ---------- */
+        /* ---------- Primjeri pitanja i demo napomena ---------- */
+    .demo-guide {
+      max-width: 44rem; margin: 1.25rem auto 0; padding: 1.15rem 1.35rem;
+      background: rgba(20, 35, 58, 0.75); border: 1px solid var(--line);
+      border-radius: 14px; text-align: center;
+    }
+    .demo-guide-title {
+      font-size: 0.9rem; font-weight: 700; color: var(--gold); margin-bottom: 0.85rem;
+    }
+    .sample-chips {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+      margin-bottom: 0.9rem;
+    }
+    @media (min-width: 640px) {
+      .sample-chips { grid-template-columns: repeat(2, 1fr); }
+    }
+    .sample-chip {
+      width: 100%;
+      background: rgba(58, 155, 232, 0.12); border: 1px solid rgba(58, 155, 232, 0.35);
+      color: var(--blue-soft); border-radius: 999px; padding: 0.5rem 0.95rem;
+      font: inherit; font-size: 0.84rem; cursor: pointer; text-align: center;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s, color .2s, transform .15s;
+    }
+    .sample-chip:hover {
+      background: var(--blue); color: var(--bg); transform: translateY(-1px);
+    }
+    .demo-note {
+      font-size: 0.83rem; color: var(--muted); line-height: 1.5; text-align: center;
+      padding-top: 0.7rem; border-top: 1px solid rgba(36, 58, 87, 0.7);
+    }
+    .demo-note strong { color: var(--text); }
+
+
+
+
+
+
     /* ---------- Telefoni ---------- */
     @media (max-width: 480px) {
       header { padding: 0 1rem; }
@@ -298,6 +484,20 @@
         </form>
         <div class="answer" id="answer" aria-live="polite"><h2 id="answerTitle"></h2><p id="answerText"></p></div>
 
+                <div class="demo-guide">
+          <div class="demo-guide-title" data-i18n="dg_title">💡 Primjeri pitanja koja trenutno funkcionišu (kliknite za test):</div>
+          <div class="sample-chips">
+            <button type="button" class="sample-chip" data-i18n="sq1">Koje je radno vrijeme Gradske uprave?</button>
+            <button type="button" class="sample-chip" data-i18n="sq2">Kako izvaditi rodni list u Prnjavoru?</button>
+            <button type="button" class="sample-chip" data-i18n="sq3">Kome prijaviti kvar na vodovodu?</button>
+            <button type="button" class="sample-chip" data-i18n="sq4">Kada je slava grada Prnjavora?</button>
+          </div>
+          <p class="demo-note" data-i18n="dg_note">
+            Napomena: Ovo je razvojna (demo) verzija. Aplikacija trenutno odgovara isključivo na osnovu ručno prikupljene baze podataka, a ne ažuriranih dnevnih vijesti. Uskoro, uz dalji razvoj i izgradnju, omogućićemo odgovore na bilo koje pitanje!
+          </p>
+        </div>
+
+
                 <ul class="shortcuts">
           <li><a href="#novosti" style="--tone: var(--blue)"><span class="circle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M17.5 6.5a8 8 0 0 1 0 11"/></svg></span>
             <strong data-i18n="novosti">Novosti</strong><small data-i18n="novosti_d">najnovije vijesti</small></a></li>
@@ -317,14 +517,424 @@
     </section>
 
     <!-- Dijelovi stranice: ovdje ide pravi sadržaj -->
-    <section class="panel reveal" id="novosti"><h2 data-i18n="novosti">Novosti</h2><p data-i18n="soon">Sadržaj za ovaj dio stiže uskoro.</p></section>
-    <section class="panel reveal" id="cijene"><h2 data-i18n="cijene">Cijene</h2><p data-i18n="soon">Sadržaj za ovaj dio stiže uskoro.</p></section>
-    <section class="panel reveal" id="dogadjaji"><h2 data-i18n="dogadjaji">Događaji</h2><p data-i18n="soon">Sadržaj za ovaj dio stiže uskoro.</p></section>
-    <section class="panel reveal" id="praznici"><h2 data-i18n="praznici">Praznici</h2><p data-i18n="soon">Sadržaj za ovaj dio stiže uskoro.</p></section>
+        <section class="panel reveal" id="novosti">
+      <h2 data-i18n="novosti">Novosti</h2>
+      <p data-i18n="nw_sub">Obavještenja o razvoju platforme PitajPrnjavor i zvanični izvori gradskih informacija</p>
+
+      <div class="num-grid" style="margin-top: 1.5rem; text-align: left;">
+        <div class="num-card" style="border-left: 4px solid var(--gold);">
+          <div>
+            <h4 data-i18n="nw1_t">🚀 Platforma je u aktivnom razvoju</h4>
+            <p data-i18n="nw1_d">Projekat PitajPrnjavor (PP) se trenutno nalazi u ranoj razvojnoj fazi. Svakodnevno radimo na proširenju baze znanja, provjeri podataka i dodavanju novih opcija — uskoro stiže više informacija.</p>
+          </div>
+          <span class="price-tag" data-i18n="nw1_tag">Status: U razvoju</span>
+        </div>
+
+        <div class="num-card">
+          <div>
+            <h4 data-i18n="nw2_t">🏛️ Zvanične gradske objave i servisne vijesti</h4>
+            <p data-i18n="nw2_d">Za sve zvanične odluke, javne pozive, obavještenja o isključenjima vode i struje te lokalne vijesti, građani uvijek mogu pratiti zvaničnu stranicu Grada Prnjavora i lokalne medije.</p>
+          </div>
+          <div class="call-row">
+            <a class="call-btn" href="https://gradprnjavor.com" target="_blank" rel="noopener">gradprnjavor.com ↗</a>
+            <a class="call-btn" href="https://prnjavor.info" target="_blank" rel="noopener">prnjavor.info ↗</a>
+          </div>
+        </div>
+
+        <div class="num-card">
+          <div>
+            <h4 data-i18n="nw3_t">💡 Vaši prijedlozi grade ovu aplikaciju</h4>
+            <p data-i18n="nw3_d">Imate pitanje na koje želite brz odgovor ili prijedlog šta da dodamo u bazu? Javite se autoru putem sekcije Kontakt i pomozite da PitajPrnjavor postane što korisniji za sve sugrađane.</p>
+          </div>
+          <div class="call-row">
+            <a class="call-btn" href="#kontakt" data-i18n="nw3_btn">Pošalji prijedlog ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-note" data-i18n="nw_soon">
+        Uskoro stiže i pregled najnovijih vijesti i servisnih obavještenja za Grad Prnjavor.
+      </div>
+    </section>
+
+       <section class="panel reveal" id="cijene">
+      <h2 data-i18n="cijene">Cijene</h2>
+      <p data-i18n="pr_sub">Zvanične cijene ličnih dokumenata, gradskih taksi i komunalnih usluga u Prnjavoru</p>
+
+      <!-- 1. LIČNI DOKUMENTI -->
+      <div class="num-group">
+        <h3 class="num-group-title" data-i18n="pr_g1">🪪 Lični dokumenti (MUP RS — PS Prnjavor)</h3>
+        <div class="num-grid">
+          <div class="num-card">
+            <div><h4 data-i18n="pr_lk">Lična karta</h4><p data-i18n="pr_lk_d">Izdavanje ili zamjena (rok do 15 dana)</p></div>
+            <span class="price-tag">18,00 KM</span>
+          </div>
+          <div class="num-card">
+            <div><h4 data-i18n="pr_pas">Pasoš (putna isprava)</h4><p data-i18n="pr_pas_d">Odrasli (10 god.) • Djeca 3–18 god: 40 KM • Do 3 god: 30 KM</p></div>
+            <span class="price-tag">50,00 KM</span>
+          </div>
+          <div class="num-card">
+            <div><h4 data-i18n="pr_voz">Vozačka dozvola</h4><p data-i18n="pr_voz_d">Izdavanje / produženje • Stariji od 65 god: 30,00 KM</p></div>
+            <span class="price-tag">60,00 KM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. MATIČNI URED I TAKSE -->
+      <div class="num-group">
+        <h3 class="num-group-title" data-i18n="pr_g2">📄 Matični ured i gradske takse (Šalter sala)</h3>
+        <div class="num-grid">
+          <div class="num-card">
+            <div><h4 data-i18n="pr_izv">Izvod iz matične knjige</h4><p data-i18n="pr_izv_d">Rođenih, vjenčanih ili umrlih (za unutrašnju upotrebu)</p></div>
+            <span class="price-tag">5,00 KM</span>
+          </div>
+          <div class="num-card">
+            <div><h4 data-i18n="pr_int">Internacionalni izvod i državljanstvo</h4><p data-i18n="pr_int_d">Internacionalni izvod: 10,00 KM • Uvjerenje o državljanstvu: 5,00 KM</p></div>
+            <span class="price-tag">5,00 – 10,00 KM</span>
+          </div>
+          <div class="num-card">
+            <div><h4 data-i18n="pr_ovj">Ovjera potpisa, rukopisa i prepisa</h4><p data-i18n="pr_ovj_d">Po primjerku/stranici u Gradskoj upravi (zavisno od isprave)</p></div>
+            <span class="price-tag">2,00 – 5,00 KM</span>
+          </div>
+        </div>
+
+        <div class="exempt-box">
+          <h4 data-i18n="pr_ex_t">Ko je oslobođen plaćanja gradskih administrativnih taksi (po zakonu):</h4>
+          <ul class="exempt-list">
+            <li data-i18n="pr_ex1"><strong>Porodice poginulih i nestalih boraca, RVI i civilne žrtve rata</strong></li>
+            <li data-i18n="pr_ex2"><strong>Lica sa invaliditetom i djeca sa poteškoćama u razvoju</strong> (u postupcima ostvarivanja svojih prava)</li>
+            <li data-i18n="pr_ex3"><strong>Učenici i studenti</strong> (za dokumenta za upis u školu/fakultet, dom i konkurs za stipendiju)</li>
+            <li data-i18n="pr_ex4"><strong>Korisnici socijalne pomoći, nezaposleni i penzioneri</strong> (za zapošljavanje, socijalnu zaštitu, PIO i zdravstvo)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 3. PARKING I KOMUNALIJE -->
+      <div class="num-group">
+        <h3 class="num-group-title" data-i18n="pr_g3">🅿️ Gradski parking i komunalije u Prnjavoru</h3>
+        <div class="num-grid">
+          <div class="num-card">
+            <div><h4 data-i18n="pr_p1">Parking — I zona (centar)</h4><p data-i18n="pr_p1_d">Radnim danima 07–21h, subotom 07–15h (osobe sa invaliditetom besplatno na označenim mjestima)</p></div>
+            <span class="price-tag">1,00 KM / sat</span>
+          </div>
+          <div class="num-card">
+            <div><h4 data-i18n="pr_p2">Parking — II zona</h4><p data-i18n="pr_p2_d">Radnim danima 07–21h, subotom 07–15h</p></div>
+            <span class="price-tag">0,50 KM / sat</span>
+          </div>
+          <div class="num-card">
+            <div><h4 data-i18n="pr_vod">Voda i kanalizacija (KP „Vodovod“)</h4><p data-i18n="pr_vod_d">Tarifa za domaćinstva u Prnjavoru (sa uključenim PDV-om)</p></div>
+            <span class="price-tag">~1,35 KM / m³</span>
+          </div>
+        </div>
+      </div>
+
+            <div class="exempt-box" style="margin-top:1.5rem">
+        <h4 data-i18n="calc_t">🧮 Brzi kalkulator troškova dokumenata</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem 1.25rem;margin:0.75rem 0;font-size:0.92rem;color:var(--text)">
+          <label><input type="checkbox" class="doc-chk" value="18"> <span data-i18n="pr_lk">Lična karta</span> (18 KM)</label>
+          <label><input type="checkbox" class="doc-chk" value="50"> <span data-i18n="pr_pas">Pasoš</span> (50 KM)</label>
+          <label><input type="checkbox" class="doc-chk" value="60"> <span data-i18n="pr_voz">Vozačka dozvola</span> (60 KM)</label>
+          <label><input type="checkbox" class="doc-chk" value="5" data-tax="1"> <span data-i18n="pr_izv">Izvod iz matične knjige</span> (5 KM)</label>
+          <label><input type="checkbox" class="doc-chk" value="5" data-tax="1"> <span data-i18n="calc_cit">Uvjerenje o državljanstvu</span> (5 KM)</label>
+        </div>
+        <label style="display:block;font-size:0.88rem;color:var(--gold);margin-bottom:0.75rem">
+          <input type="checkbox" id="docExempt"> <span data-i18n="calc_ex">Oslobođen/a sam gradskih administrativnih taksi (student, RVI, PIO, invaliditet...)</span>
+        </label>
+        <div style="font-size:1.05rem;font-weight:700;color:var(--blue-soft)">
+          <span data-i18n="calc_tot">Ukupno za uplatu:</span> <span id="docTotal" style="color:var(--gold)">0,00 KM</span>
+        </div>
+      </div>
+
+
+      <div class="info-note" data-i18n="pr_soon">
+        Uskoro stiže i dnevno ažuriranje cijena.
+      </div>
+    </section>
+
+        <section class="panel reveal" id="dogadjaji">
+      <h2 data-i18n="dogadjaji">Događaji</h2>
+      <p data-i18n="ev_sub">Tradicionalne godišnje manifestacije i redovni događaji u Gradu Prnjavoru</p>
+
+      <!-- 1. ZIMA I RANO PROLJEĆE -->
+      <div class="num-group">
+        <h3 class="num-group-title" data-i18n="ev_g1">❄️ Zima i rano proljeće (Januar – Mart)</h3>
+        <div class="num-grid">
+          <div class="num-card">
+            <div><h4 data-i18n="ev1_t">Zimski grad i novogodišnji program</h4><p data-i18n="ev1_d">Praznični program na Trgu srpskih boraca, dječija Nova godina i muzičke večeri</p></div>
+            <span class="price-tag" data-i18n="ev1_m">Decembar – Januar</span>
+          </div>
+          <div class="num-card">
+            <div><h4 data-i18n="ev2_t">Karneval u Štivoru (Maškare)</h4><p data-i18n="ev2_d">Tradicionalni pokladni karneval italijanske zajednice sa povorkom maski star preko 140 godina</p></div>
+            <span class="price-tag" data-i18n="ev2_m">Februar / Mart</span>
+          </div>
+          <div class="num-card">
+            <div><h4 data-i18n="ev3_t">Međunarodna ulična trka i Dan grada</h4><p data-i18n="ev3_d">Čuvena atletska trka ulicama grada i svečani program povodom Dana grada Prnjavora</p></div>
+            <span class="price-tag" data-i18n="ev3_m">Mart (oko 24. marta)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. PROLJEĆE I RANO LJETO -->
+      <div class="num-group">
+        <h3 class="num-group-title" data-i18n="ev_g2">☀️ Proljeće i ljeto (Mart – Jul)</h3>
+        <div class="num-grid">
+          <div class="num-card">
+            <div><h4 data-i18n="ev4_t">Sajam privrede, poljoprivrede i turizma</h4><p data-i18n="ev4_d">Tradicionalni proljećni sajam domaćih proizvođača, pčelara, zanatlija i privrednika</p></div>
+            <span class="price-tag" data-i18n="ev4_m">Mart (svake godine)</span>
+          </div>
+          <div class="num-card">
+            <div><h4 data-i18n="ev5_t">Moto skup MK „Prnjavor 07“</h4><p data-i18n="ev5_d">Međunarodni susret motociklista kod SRC „Borik“ uz defile i rok koncerte</p></div>
+            <span class="price-tag" data-i18n="ev5_m">Maj / Jun</span>
+          </div>
+          <div class="num-card">
+            <div><h4 data-i18n="ev6_t">Festival nacionalnih manjina „Mala Evropa“</h4><p data-i18n="ev6_d">Smotra tradicije, kuhinje, nošnji i folklora naroda koji žive u Prnjavoru</p></div>
+            <span class="price-tag" data-i18n="ev6_m">Jul (svake godine)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. KASNO LJETO I JESEN -->
+      <div class="num-group">
+        <h3 class="num-group-title" data-i18n="ev_g3">🍂 Kasno ljeto i jesen (Avgust – Decembar)</h3>
+        <div class="num-grid">
+          <div class="num-card">
+            <div><h4 data-i18n="ev7_t">Preobraženske svečanosti — Slava grada</h4><p data-i18n="ev7_d">Krsna slava Grada Prnjavora uz svečanu litiju, vašar i koncerte na gradskom trgu</p></div>
+            <span class="price-tag" data-i18n="ev7_m">19. avgust (svake godine)</span>
+          </div>
+          <div class="num-card">
+            <div><h4 data-i18n="ev8_t">Jesenje smotre folklora i horske večeri</h4><p data-i18n="ev8_d">Godišnji koncerti lokalnih KUD-ova i horova u Centru za kulturu Prnjavor</p></div>
+            <span class="price-tag" data-i18n="ev8_m">Oktobar – Novembar</span>
+          </div>
+          <div class="num-card">
+            <div><h4 data-i18n="ev9_t">Ukrajinski bal u Prnjavoru</h4><p data-i18n="ev9_d">Tradicionalna kulturno-zabavna manifestacija ukrajinske zajednice u Prnjavoru</p></div>
+            <span class="price-tag" data-i18n="ev9_m">Novembar – Decembar</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-note" data-i18n="ev_soon">
+        Uskoro stiže i redovno ažuriranje najnovijih događaja i najava u Prnjavoru.
+      </div>
+    </section>
+
+        <section class="panel reveal" id="praznici">
+      <h2 data-i18n="praznici">Praznici</h2>
+      <p data-i18n="hol_sub">Interaktivni kalendar praznika i neradnih dana u Gradu Prnjavoru (Decembar 2026 – Decembar 2027)</p>
+
+      <div class="cal-legend">
+        <span class="leg-item"><span class="leg-dot state"></span><span data-i18n="leg_state">Republički neradni dan</span></span>
+        <span class="leg-item"><span class="leg-dot rel"></span><span data-i18n="leg_rel">Vjerski praznik (neradni za vjernike)</span></span>
+        <span class="leg-item"><span class="leg-dot city"></span><span data-i18n="leg_city">Značajan crkveni / gradski praznik</span></span>
+      </div>
+
+      <div class="cal-box">
+        <div class="cal-head">
+          <button type="button" class="cal-nav" id="calPrev" aria-label="Prethodni mjesec">‹</button>
+          <h3 id="calTitle">Decembar 2026</h3>
+          <button type="button" class="cal-nav" id="calNext" aria-label="Sljedeći mjesec">›</button>
+        </div>
+        <div class="cal-weekdays" id="calWeekdays"></div>
+        <div class="cal-days" id="calDays"></div>
+        <p class="cal-hint" data-i18n="cal_hint">Kliknite na označeni datum u boji za detaljno objašnjenje praznika.</p>
+      </div>
+    </section>
+
+    <!-- Pop-up prozor za detalje praznika -->
+    <div class="hol-modal" id="holModal" role="dialog" aria-modal="true" aria-labelledby="holTitle">
+      <div class="hol-card">
+        <div class="hol-badges" id="holBadges"></div>
+        <div class="hol-date" id="holDate"></div>
+        <h4 id="holTitle"></h4>
+        <p id="holDesc"></p>
+        <button type="button" class="hol-close" id="holClose" data-i18n="hol_close">Zatvori</button>
+      </div>
+    </div>
+
         <section class="panel reveal" id="bitni-brojevi">
       <h2 data-i18n="bitni_brojevi">Bitni brojevi</h2>
-      <p data-i18n="soon">Sadržaj za ovaj dio stiže uskoro.</p>
+      <p data-i18n="nb_sub">Kliknite na broj telefona za direktan poziv sa vašeg uređaja</p>
+
+            <!-- 1. HITNE SLUŽBE -->
+      <div class="num-group">
+        <h3 class="num-group-title" data-i18n="nb_g1">🚨 Hitne službe (0–24h)</h3>
+        <div class="num-grid">
+          <div class="num-card urgent">
+            <div><h4 data-i18n="nb_pol">Policija — PS Prnjavor</h4><p data-i18n="nb_pol_d">Hitni pozivi 0–24h • Beogradska br. 2</p></div>
+            <div class="call-row">
+              <a class="call-btn sos" href="tel:122">📞 122</a>
+              <a class="call-btn" href="tel:051660001">051/660-001</a>
+            </div>
+          </div>
+          <div class="num-card urgent">
+            <div><h4 data-i18n="nb_vat">Vatrogasci — TVSJ Prnjavor</h4><p data-i18n="nb_vat_d">Hitne intervencije • Bože Tatarevića 88a</p></div>
+            <div class="call-row">
+              <a class="call-btn sos" href="tel:123">📞 123</a>
+              <a class="call-btn" href="tel:051665160">051/665-160</a>
+            </div>
+          </div>
+          <div class="num-card urgent">
+            <div><h4 data-i18n="nb_hit">Hitna medicinska pomoć</h4><p data-i18n="nb_hit_d">Dežurstvo 0–24h • Laze Lazarevića 5</p></div>
+            <div class="call-row">
+              <a class="call-btn sos" href="tel:124">📞 124</a>
+              <a class="call-btn" href="tel:051665358">051/665-358</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- 2. KOMUNALNI KVAROVI -->
+      <div class="num-group">
+        <h3 class="num-group-title" data-i18n="nb_g2">🔧 Komunalni kvarovi i infrastruktura</h3>
+        <div class="num-grid">
+          <div class="num-card">
+            <div><h4 data-i18n="nb_vod">KP „Vodovod“ a.d. Prnjavor</h4><p data-i18n="nb_vod_d">Kvarovi (07–15h), dežurni i Viber (vodomjeri)</p></div>
+            <div class="call-row">
+              <a class="call-btn" href="tel:051655468">051/655-468</a>
+              <a class="call-btn" href="tel:066587853">066/587-853</a>
+              <a class="call-btn" href="tel:065887885">Viber: 065/887-885</a>
+            </div>
+          </div>
+          <div class="num-card">
+            <div><h4 data-i18n="nb_el">Elektrokrajina — TJ Prnjavor</h4><p data-i18n="nb_el_d">Prijava kvarova na mreži i besplatni info-centar</p></div>
+            <div class="call-row">
+              <a class="call-btn" href="tel:051660134">051/660-134</a>
+              <a class="call-btn" href="tel:080050116">0800 50 116</a>
+            </div>
+          </div>
+          <div class="num-card">
+            <div><h4 data-i18n="nb_park">KP „Park“ a.d. Prnjavor</h4><p data-i18n="nb_park_d">Komunalna higijena, odvoz otpada i gradsko groblje</p></div>
+            <div class="call-row">
+              <a class="call-btn" href="tel:051660165">051/660-165</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. ZDRAVSTVO I SOCIJALNA ZAŠTITA -->
+      <div class="num-group">
+        <h3 class="num-group-title" data-i18n="nb_g3">🏥 Zdravstvo i socijalna zaštita</h3>
+        <div class="num-grid">
+          <div class="num-card">
+            <div><h4 data-i18n="nb_dz">JZU Dom zdravlja Prnjavor</h4><p data-i18n="nb_dz_d">Centrala i ambulante (07–21h) • Laze Lazarevića 5</p></div>
+            <div class="call-row">
+              <a class="call-btn" href="tel:051660900">051/660-900</a>
+            </div>
+          </div>
+          <div class="num-card">
+            <div><h4 data-i18n="nb_csr">JU Centar za socijalni rad</h4><p data-i18n="nb_csr_d">Radnim danima 07–15h • Karađorđeva br. 6</p></div>
+            <div class="call-row">
+              <a class="call-btn" href="tel:051660428">051/660-428</a>
+            </div>
+          </div>
+          <div class="num-card">
+            <div><h4 data-i18n="nb_ck">Crveni krst Prnjavor</h4><p data-i18n="nb_ck_d">Radnim danima 07–15h • Vlade Vinčića br. 85</p></div>
+            <div class="call-row">
+              <a class="call-btn" href="tel:051665053">051/665-053</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. GRADSKA UPRAVA, SUD I JAVNE SLUŽBE -->
+      <div class="num-group">
+        <h3 class="num-group-title" data-i18n="nb_g4">🏛️ Gradska uprava, sud i javne službe</h3>
+        <div class="num-grid">
+          <div class="num-card">
+            <div><h4 data-i18n="nb_gu">Gradska uprava (Centrala i Inspekcija)</h4><p data-i18n="nb_gu_d">Radnim danima 07–15h • Karađorđeva br. 2</p></div>
+            <div class="call-row">
+              <a class="call-btn" href="tel:051660588">051/660-588</a>
+            </div>
+          </div>
+          <div class="num-card">
+            <div><h4 data-i18n="nb_mat">Matični ured i Šalter sala</h4><p data-i18n="nb_mat_d">Izvodi i ovjere (lokal 202) • Karađorđeva br. 2</p></div>
+            <div class="call-row">
+              <a class="call-btn" href="tel:051660845">051/660-845</a>
+            </div>
+          </div>
+          <div class="num-card">
+            <div><h4 data-i18n="nb_kab">Kabinet gradonačelnika</h4><p data-i18n="nb_kab_d">Gradska uprava Grada Prnjavor</p></div>
+            <div class="call-row">
+              <a class="call-btn" href="tel:051663740">051/663-740</a>
+            </div>
+          </div>
+          <div class="num-card">
+            <div><h4 data-i18n="nb_sud">Osnovni sud u Prnjavoru</h4><p data-i18n="nb_sud_d">Centrala suda • Beogradska br. 6</p></div>
+            <div class="call-row">
+              <a class="call-btn" href="tel:051660396">051/660-396</a>
+            </div>
+          </div>
+          <div class="num-card">
+            <div><h4 data-i18n="nb_por">Poreska uprava RS — PJ Prnjavor</h4><p data-i18n="nb_por_d">Područna jedinica Prnjavor</p></div>
+            <div class="call-row">
+              <a class="call-btn" href="tel:051663411">051/663-411</a>
+            </div>
+          </div>
+          <div class="num-card">
+            <div><h4 data-i18n="nb_bir">Biro za zapošljavanje Prnjavor</h4><p data-i18n="nb_bir_d">Zavod za zapošljavanje RS — Biro Prnjavor</p></div>
+            <div class="call-row">
+              <a class="call-btn" href="tel:051663420">051/663-420</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. OBRAZOVNE USTANOVE -->
+      <div class="num-group">
+        <h3 class="num-group-title" data-i18n="nb_g5">🎓 Obrazovne ustanove (škole i vrtić)</h3>
+        <div class="num-grid">
+          <div class="num-card">
+            <div><h4>JU Gimnazija Prnjavor</h4><p>Rade Vranješević br. 1</p></div>
+            <div class="call-row"><a class="call-btn" href="tel:051660112">051/660-112</a></div>
+          </div>
+          <div class="num-card">
+            <div><h4>JU CSŠ „Ivo Andrić“ Prnjavor</h4><p>Rade Vranješević br. 1</p></div>
+            <div class="call-row"><a class="call-btn" href="tel:051660358">051/660-358</a></div>
+          </div>
+          <div class="num-card">
+            <div><h4>JU Muzička škola „Konstantin Babić“</h4><p>Beogradska bb</p></div>
+            <div class="call-row"><a class="call-btn" href="tel:051663061">051/663-061</a></div>
+          </div>
+          <div class="num-card">
+            <div><h4>JU Dječiji vrtić „Naša radost“</h4><p>Beogradska br. 10</p></div>
+            <div class="call-row"><a class="call-btn" href="tel:051660108">051/660-108</a></div>
+          </div>
+          <div class="num-card">
+            <div><h4>JU OŠ „Nikola Tesla“ Prnjavor</h4><p>Cara Lazara br. 26</p></div>
+            <div class="call-row"><a class="call-btn" href="tel:051660350">051/660-350</a></div>
+          </div>
+          <div class="num-card">
+            <div><h4>JU OŠ „Branko Ćopić“ Prnjavor</h4><p>Rade Vranješević br. 1</p></div>
+            <div class="call-row"><a class="call-btn" href="tel:051660137">051/660-137</a></div>
+          </div>
+          <div class="num-card">
+            <div><h4>JU OŠ „Ivo Andrić“ Kulaši</h4><p>Kulaši bb</p></div>
+            <div class="call-row"><a class="call-btn" href="tel:051666123">051/666-123</a></div>
+          </div>
+          <div class="num-card">
+            <div><h4>JU OŠ „Sveti Sava“ Gornji Smrtići</h4><p>Gornji Smrtići bb</p></div>
+            <div class="call-row"><a class="call-btn" href="tel:051668602">051/668-602</a></div>
+          </div>
+          <div class="num-card">
+            <div><h4>JU OŠ „Miloš Crnjanski“ Potočani</h4><p>Potočani bb</p></div>
+            <div class="call-row"><a class="call-btn" href="tel:051681118">051/681-118</a></div>
+          </div>
+          <div class="num-card">
+            <div><h4>JU OŠ „Vuk Karadžić“ Donji Vijačani</h4><p>Donji Vijačani bb</p></div>
+            <div class="call-row"><a class="call-btn" href="tel:051687212">051/687-212</a></div>
+          </div>
+          <div class="num-card">
+            <div><h4>JU OŠ „Petar Kočić“ Šibovska</h4><p>Šibovska bb</p></div>
+            <div class="call-row"><a class="call-btn" href="tel:051684102">051/684-102</a></div>
+          </div>
+          <div class="num-card">
+            <div><h4>JU OŠ „Meša Selimović“ Naseobina Lišnja</h4><p>Naseobina Lišnja bb</p></div>
+            <div class="call-row"><a class="call-btn" href="tel:051682222">051/682-222</a></div>
+          </div>
+        </div>
+      </div>
     </section>
+
 
     <section class="panel reveal" id="kontakt">
       <h2 data-i18n="kontakt">Kontakt autora</h2>
@@ -389,12 +999,99 @@
         doc: 'Pitaj Prnjavor', tagline: 'Pitanja o gradu, uslugama i događajima na jednom mjestu', ph: 'Pitaj Prnjavor ovdje...',
         inputLabel: 'Postavi pitanje o Prnjavoru', ask: 'Pitaj', menu: 'Meni', langLabel: 'Odabir jezika',
         novosti: 'Novosti', novosti_d: 'najnovije vijesti',
+                nw_sub: 'Obavještenja o razvoju platforme PitajPrnjavor i zvanični izvori gradskih informacija',
+        nw1_t: '🚀 Platforma je u aktivnom razvoju',
+        nw1_d: 'Projekat PitajPrnjavor (PP) se trenutno nalazi u ranoj razvojnoj fazi. Svakodnevno radimo na proširenju baze znanja, provjeri podataka i dodavanju novih opcija — uskoro stiže više informacija.',
+        nw1_tag: 'Status: U razvoju',
+        nw2_t: '🏛️ Zvanične gradske objave i servisne vijesti',
+        nw2_d: 'Za sve zvanične odluke, javne pozive, obavještenja o isključenjima vode i struje te lokalne vijesti, građani uvijek mogu pratiti zvaničnu stranicu Grada Prnjavora i lokalne medije.',
+        nw3_t: '💡 Vaši prijedlozi grade ovu aplikaciju',
+        nw3_d: 'Imate pitanje na koje želite brz odgovor ili prijedlog šta da dodamo u bazu? Javite se autoru putem sekcije Kontakt i pomozite da PitajPrnjavor postane što korisniji za sve sugrađane.',
+        nw3_btn: 'Pošalji prijedlog ↓',
+        nw_soon: 'Uskoro stiže i pregled najnovijih vijesti i servisnih obavještenja za Grad Prnjavor.',
+                dg_title: '💡 Primjeri pitanja koja trenutno funkcionišu (kliknite za test):',
+        sq1: 'Koje je radno vrijeme Gradske uprave?',
+        sq2: 'Kako izvaditi rodni list u Prnjavoru?',
+        sq3: 'Kome prijaviti kvar na vodovodu?',
+        sq4: 'Kada je slava grada Prnjavora?',
+        dg_note: 'Napomena: Ovo je razvojna (demo) verzija. Aplikacija trenutno odgovara isključivo na osnovu ručno prikupljene baze podataka, a ne ažuriranih dnevnih vijesti. Uskoro, uz dalji razvoj i izgradnju, omogućićemo odgovore na bilo koje pitanje!',
+
+
         cijene: 'Cijene', cijene_d: 'svakodnevno ažuriranje cijena',
+                pr_sub: 'Zvanične cijene ličnih dokumenata, gradskih taksi i komunalnih usluga u Prnjavoru',
+        pr_g1: '🪪 Lični dokumenti (MUP RS — PS Prnjavor)',
+        pr_lk: 'Lična karta', pr_lk_d: 'Izdavanje ili zamjena (rok do 15 dana)',
+        pr_pas: 'Pasoš (putna isprava)', pr_pas_d: 'Odrasli (10 god.) • Djeca 3–18 god: 40 KM • Do 3 god: 30 KM',
+        pr_voz: 'Vozačka dozvola', pr_voz_d: 'Izdavanje / produženje • Stariji od 65 god: 30,00 KM',
+        pr_g2: '📄 Matični ured i gradske takse (Šalter sala)',
+        pr_izv: 'Izvod iz matične knjige', pr_izv_d: 'Rođenih, vjenčanih ili umrlih (za unutrašnju upotrebu)',
+        pr_int: 'Internacionalni izvod i državljanstvo', pr_int_d: 'Internacionalni izvod: 10,00 KM • Uvjerenje o državljanstvu: 5,00 KM',
+        pr_ovj: 'Ovjera potpisa, rukopisa i prepisa', pr_ovj_d: 'Po primjerku/stranici u Gradskoj upravi (zavisno od isprave)',
+        pr_ex_t: 'Ko je oslobođen plaćanja gradskih administrativnih taksi (po zakonu):',
+        pr_ex1: 'Porodice poginulih i nestalih boraca, RVI i civilne žrtve rata',
+        pr_ex2: 'Lica sa invaliditetom i djeca sa poteškoćama u razvoju (u postupcima ostvarivanja svojih prava)',
+        pr_ex3: 'Učenici i studenti (za dokumenta za upis u školu/fakultet, dom i konkurs za stipendiju)',
+        pr_ex4: 'Korisnici socijalne pomoći, nezaposleni i penzioneri (za zapošljavanje, socijalnu zaštitu, PIO i zdravstvo)',
+        pr_g3: '🅿️ Gradski parking i komunalije u Prnjavoru',
+        pr_p1: 'Parking — I zona (centar)', pr_p1_d: 'Radnim danima 07–21h, subotom 07–15h (osobe sa invaliditetom besplatno na označenim mjestima)',
+        pr_p2: 'Parking — II zona', pr_p2_d: 'Radnim danima 07–21h, subotom 07–15h',
+        pr_vod: 'Voda i kanalizacija (KP „Vodovod“)', pr_vod_d: 'Tarifa za domaćinstva u Prnjavoru (sa uključenim PDV-om)',
+        pr_soon: 'Uskoro stiže i dnevno ažuriranje cijena.',
+                calc_t: '🧮 Brzi kalkulator troškova dokumenata',
+        calc_cit: 'Uvjerenje o državljanstvu',
+        calc_ex: 'Oslobođen/a sam gradskih administrativnih taksi (student, RVI, PIO, invaliditet...)',
+        calc_tot: 'Ukupno za uplatu:',
+
+
         dogadjaji: 'Događaji', dogadjaji_d: 'događaji u narednom periodu',
+                ev_sub: 'Tradicionalne godišnje manifestacije i redovni događaji u Gradu Prnjavoru',
+        ev_g1: '❄️ Zima i rano proljeće (Januar – Mart)',
+        ev1_t: 'Zimski grad i novogodišnji program', ev1_d: 'Praznični program na Trgu srpskih boraca, dječija Nova godina i muzičke večeri', ev1_m: 'Decembar – Januar',
+        ev2_t: 'Karneval u Štivoru (Maškare)', ev2_d: 'Tradicionalni pokladni karneval italijanske zajednice sa povorkom maski star preko 140 godina', ev2_m: 'Februar / Mart',
+        ev3_t: 'Međunarodna ulična trka i Dan grada', ev3_d: 'Čuvena atletska trka ulicama grada i svečani program povodom Dana grada Prnjavora', ev3_m: 'Mart (oko 24. marta)',
+        ev_g2: '☀️ Proljeće i ljeto (Mart – Jul)',
+        ev4_t: 'Sajam privrede, poljoprivrede i turizma', ev4_d: 'Tradicionalni proljećni sajam domaćih proizvođača, pčelara, zanatlija i privrednika', ev4_m: 'Mart (svake godine)',
+        ev5_t: 'Moto skup MK „Prnjavor 07“', ev5_d: 'Međunarodni susret motociklista kod SRC „Borik“ uz defile i rok koncerte', ev5_m: 'Maj / Jun',
+        ev6_t: 'Festival nacionalnih manjina „Mala Evropa“', ev6_d: 'Smotra tradicije, kuhinje, nošnji i folklora naroda koji žive u Prnjavoru', ev6_m: 'Jul (svake godine)',
+        ev_g3: '🍂 Kasno ljeto i jesen (Avgust – Decembar)',
+        ev7_t: 'Preobraženske svečanosti — Slava grada', ev7_d: 'Krsna slava Grada Prnjavora uz svečanu litiju, vašar i koncerte na gradskom trgu', ev7_m: '19. avgust (svake godine)',
+        ev8_t: 'Jesenje smotre folklora i horske večeri', ev8_d: 'Godišnji koncerti lokalnih KUD-ova i horova u Centru za kulturu Prnjavor', ev8_m: 'Oktobar – Novembar',
+        ev9_t: 'Ukrajinski bal u Prnjavoru', ev9_d: 'Tradicionalna kulturno-zabavna manifestacija ukrajinske zajednice u Prnjavoru', ev9_m: 'Novembar – Decembar',
+        ev_soon: 'Uskoro stiže i redovno ažuriranje najnovijih događaja i najava u Prnjavoru.',
+
         praznici: 'Praznici', praznici_d: 'mogući neradni dani i vjerski praznici',
+                hol_sub: 'Interaktivni kalendar praznika i neradnih dana u Gradu Prnjavoru (Decembar 2026 – Decembar 2027)',
+        leg_state: 'Republički neradni dan',
+        leg_rel: 'Vjerski praznik (neradni za vjernike)',
+        leg_city: 'Značajan crkveni / gradski praznik',
+        cal_hint: 'Kliknite na označeni datum u boji za detaljno objašnjenje praznika.',
+        hol_close: 'Zatvori',
+
         kontakt: 'Kontakt', kontakt_d: 'bitni brojevi telefona',
                 bitni_brojevi: 'Bitni brojevi',
         bitni_brojevi_d: 'bitni brojevi telefona',
+                nb_sub: 'Kliknite na broj telefona za direktan poziv sa vašeg uređaja',
+        nb_g1: '🚨 Hitne službe (0–24h)',
+        nb_pol: 'Policija — PS Prnjavor', nb_pol_d: 'Hitni pozivi 0–24h • Beogradska br. 2',
+        nb_vat: 'Vatrogasci — TVSJ Prnjavor', nb_vat_d: 'Hitne intervencije • Bože Tatarevića 88a',
+        nb_hit: 'Hitna medicinska pomoć', nb_hit_d: 'Dežurstvo 0–24h • Laze Lazarevića 5',
+        nb_cz: 'Civilna zaštita Prnjavor', nb_cz_d: 'Operativni centar i Odsjek CZ',
+        nb_g2: '🔧 Komunalni kvarovi i infrastruktura',
+        nb_vod: 'KP „Vodovod“ a.d. Prnjavor', nb_vod_d: 'Kvarovi (07–15h), dežurni i Viber (vodomjeri)',
+        nb_el: 'Elektrokrajina — TJ Prnjavor', nb_el_d: 'Prijava kvarova na mreži i besplatni info-centar',
+        nb_park: 'KP „Park“ a.d. Prnjavor', nb_park_d: 'Komunalna higijena, odvoz otpada i gradsko groblje',
+        nb_g3: '🏥 Zdravstvo i socijalna zaštita',
+        nb_dz: 'JZU Dom zdravlja Prnjavor', nb_dz_d: 'Centrala i ambulante (07–21h) • Laze Lazarevića 5',
+        nb_csr: 'JU Centar za socijalni rad', nb_csr_d: 'Radnim danima 07–15h • Karađorđeva br. 6',
+        nb_ck: 'Crveni krst Prnjavor', nb_ck_d: 'Radnim danima 07–15h • Vlade Vinčića br. 85',
+        nb_g4: '🏛️ Gradska uprava, sud i javne službe',
+        nb_gu: 'Gradska uprava (Centrala i Inspekcija)', nb_gu_d: 'Radnim danima 07–15h • Karađorđeva br. 2',
+        nb_mat: 'Matični ured i Šalter sala', nb_mat_d: 'Izvodi i ovjere (lokal 202) • Karađorđeva br. 2',
+        nb_kab: 'Kabinet gradonačelnika', nb_kab_d: 'Gradska uprava Grada Prnjavor',
+        nb_sud: 'Osnovni sud u Prnjavoru', nb_sud_d: 'Centrala suda • Beogradska br. 6',
+        nb_por: 'Poreska uprava RS — PJ Prnjavor', nb_por_d: 'Područna jedinica Prnjavor',
+        nb_bir: 'Biro za zapošljavanje Prnjavor', nb_bir_d: 'Zavod za zapošljavanje RS — Biro Prnjavor',
+        nb_g5: '🎓 Obrazovne ustanove (škole i vrtić)',
         kontakt_sub: 'Javite se za saradnju, sponzorstva, prijedloge ili prijavu grešaka',
         author_role: 'Autor i kreator platforme Pitaj Prnjavor • Maturant računarsko-informatičkog smjera, JU Gimnazija Prnjavor',
         author_bio: 'Otvoren sam za saradnju sa gradskim institucijama, lokalnim privrednicima, sponzorima i sugrađanima. Slobodno mi pišite ukoliko želite da podržite razvoj projekta, predložite novo pitanje za bazu znanja ili prijavite eventualnu izmjenu podataka.',
@@ -422,12 +1119,100 @@
         doc: 'Pitaj Prnjavor', tagline: 'Questions about the city, its services and events in one place', ph: 'Ask Prnjavor here...',
         inputLabel: 'Ask a question about Prnjavor', ask: 'Ask', menu: 'Menu', langLabel: 'Language',
         novosti: 'News', novosti_d: 'latest news',
+                nw_sub: 'Development updates for PitajPrnjavor and official city information channels',
+        nw1_t: '🚀 Platform Under Active Development',
+        nw1_d: 'The PitajPrnjavor (PP) project is currently in an early development phase. We are continuously expanding the knowledge base, verifying data, and adding new features — more updates coming soon.',
+        nw1_tag: 'Status: In Development',
+        nw2_t: '🏛️ Official City Announcements & Local News',
+        nw2_d: 'For official municipal decisions, public calls, utility outage notices, and daily local updates, citizens can always visit the official City of Prnjavor portal and local news outlets.',
+        nw3_t: '💡 Your Feedback Shapes This App',
+        nw3_d: 'Have a question you want answered quickly or an idea for a new feature? Reach out via the Contact section and help make PitajPrnjavor even more useful for our community.',
+        nw3_btn: 'Send a suggestion ↓',
+        nw_soon: 'Live local news and service alerts for the City of Prnjavor are coming soon.',
+                dg_title: '💡 Sample questions that currently work (tap to test):',
+        sq1: 'What are the working hours of City Hall?',
+        sq2: 'How do I get a birth certificate in Prnjavor?',
+        sq3: 'Who do I call to report a water outage?',
+        sq4: 'When is Prnjavor City Patron Day?',
+        dg_note: 'Note: This is a development (demo) version. The app currently answers strictly from a manually curated database rather than live daily news. Soon, with further development, we will enable answers to any question!',
+
+
         cijene: 'Prices', cijene_d: 'prices updated daily',
+                pr_sub: 'Official fees for personal documents, city certificates, and utilities in Prnjavor',
+        pr_g1: '🪪 Personal Documents (Police Station Prnjavor)',
+        pr_lk: 'National ID Card', pr_lk_d: 'Issuance or renewal (up to 15 days)',
+        pr_pas: 'Passport (Travel Document)', pr_pas_d: 'Adults (10 yrs) • Ages 3–18: 40 KM • Under 3: 30 KM',
+        pr_voz: 'Driver’s License', pr_voz_d: 'Issuance / renewal • Seniors over 65: 30.00 KM',
+        pr_g2: '📄 Registry Office & City Fees (Citizen Desk)',
+        pr_izv: 'Birth / Marriage / Death Certificate', pr_izv_d: 'Domestic certificate copy',
+        pr_int: 'International Certificate & Citizenship', pr_int_d: 'International extract: 10.00 KM • Citizenship certificate: 5.00 KM',
+        pr_ovj: 'Signature & Document Certification', pr_ovj_d: 'Per copy/page at City Hall (depending on document type)',
+        pr_ex_t: 'Exempt from paying city administrative fees (by law):',
+        pr_ex1: 'Families of fallen/missing soldiers, war invalids, and civilian war victims',
+        pr_ex2: 'Persons with disabilities and children with developmental difficulties (when exercising legal rights)',
+        pr_ex3: 'Pupils and university students (for school/university enrollment, dorms, and scholarships)',
+        pr_ex4: 'Social welfare beneficiaries, unemployed citizens, and pensioners (for employment, pension, and healthcare)',
+        pr_g3: '🅿️ City Parking & Utilities in Prnjavor',
+        pr_p1: 'Parking — Zone I (City Center)', pr_p1_d: 'Weekdays 07–21h, Sat 07–15h (free for persons with disabilities in marked spots)',
+        pr_p2: 'Parking — Zone II', pr_p2_d: 'Weekdays 07–21h, Sat 07–15h',
+        pr_vod: 'Water & Sewage (“Vodovod” Prnjavor)', pr_vod_d: 'Household rate in Prnjavor (VAT included)',
+        pr_soon: 'Daily price updates are coming soon.',
+                calc_t: '🧮 Quick Document Fee Calculator',
+        calc_cit: 'Citizenship certificate',
+        calc_ex: 'I am exempt from city administrative fees (student, war invalid, pension, disability...)',
+        calc_tot: 'Total amount:',
+
+
         dogadjaji: 'Events', dogadjaji_d: 'upcoming events',
+                ev_sub: 'Traditional annual festivals and recurring events in the City of Prnjavor',
+        ev_g1: '❄️ Winter & Early Spring (January – March)',
+        ev1_t: 'Winter Town & New Year Program', ev1_d: 'Festive program at Serbian Fighters Square, Children’s New Year, and live music', ev1_m: 'December – January',
+        ev2_t: 'Štivor Carnival (Maškare)', ev2_d: 'Traditional Italian community carnival with a masked parade dating back over 140 years', ev2_m: 'February / March',
+        ev3_t: 'International Street Race & City Day', ev3_d: 'Renowned athletics street race and ceremonial program celebrating Prnjavor City Day', ev3_m: 'March (around March 24)',
+        ev_g2: '☀️ Spring & Summer (March – July)',
+        ev4_t: 'Economy, Agriculture & Tourism Fair', ev4_d: 'Traditional spring exhibition of local producers, beekeepers, artisans, and businesses', ev4_m: 'March (Annual)',
+        ev5_t: 'MK “Prnjavor 07” Moto Rally', ev5_d: 'International motorcycle gathering at SRC “Borik” featuring a city parade and rock concerts', ev5_m: 'May / June',
+        ev6_t: '“Little Europe” National Minorities Festival', ev6_d: 'Celebration of traditions, cuisine, costumes, and folklore of Prnjavor’s communities', ev6_m: 'July (Annual)',
+        ev_g3: '🍂 Late Summer & Autumn (August – December)',
+        ev7_t: 'Transfiguration Festivities — City Patron Day', ev7_d: 'Official City Slava featuring a ceremonial procession, fair, and open-air concerts', ev7_m: 'August 19 (Annual)',
+        ev8_t: 'Autumn Folklore & Choir Showcases', ev8_d: 'Annual concerts by local folklore ensembles and choirs at the Prnjavor Cultural Center', ev8_m: 'October – November',
+        ev9_t: 'Ukrainian Ball in Prnjavor', ev9_d: 'Traditional cultural and social evening of the Ukrainian community in Prnjavor', ev9_m: 'November – December',
+        ev_soon: 'Regular updates for upcoming local events and announcements are coming soon.',
+
         praznici: 'Holidays', praznici_d: 'possible days off and religious holidays',
+                hol_sub: 'Interactive calendar of public and religious holidays in the City of Prnjavor (Dec 2026 – Dec 2027)',
+        leg_state: 'Public non-working day',
+        leg_rel: 'Religious holiday (day off for believers)',
+        leg_city: 'Major church / city holiday',
+        cal_hint: 'Tap any highlighted date for detailed holiday information.',
+        hol_close: 'Close',
+
         kontakt: 'Contact', kontakt_d: 'important phone numbers',
                 bitni_brojevi: 'Important Numbers',
         bitni_brojevi_d: 'important phone numbers',
+                nb_sub: 'Tap any phone number to place a direct call from your device',
+        nb_g1: '🚨 Emergency Services (24/7)',
+        nb_pol: 'Police — Prnjavor Station', nb_pol_d: '24/7 Emergency • 2 Beogradska St.',
+        nb_vat: 'Fire & Rescue Unit Prnjavor', nb_vat_d: '24/7 Emergency • 88a Bože Tatarevića St.',
+        nb_hit: 'Emergency Medical Service', nb_hit_d: '24/7 Duty • 5 Laze Lazarevića St.',
+        nb_cz: 'Civil Protection Prnjavor', nb_cz_d: 'Operations Center & Civil Defense',
+        nb_g2: '🔧 Utilities & Outage Reporting',
+        nb_vod: 'Water Utility “Vodovod” Prnjavor', nb_vod_d: 'Outages (07–15h), on-call & Viber (water meters)',
+        nb_el: 'Power Utility “Elektrokrajina”', nb_el_d: 'Grid outage reporting & toll-free info center',
+        nb_park: 'Utility Company “Park” Prnjavor', nb_park_d: 'Sanitation, waste collection & city cemetery',
+        nb_g3: '🏥 Healthcare & Social Welfare',
+        nb_dz: 'Prnjavor Health Center', nb_dz_d: 'Switchboard & clinics (07–21h) • 5 Laze Lazarevića St.',
+        nb_csr: 'Center for Social Work', nb_csr_d: 'Weekdays 07–15h • 6 Karađorđeva St.',
+        nb_ck: 'Red Cross Prnjavor', nb_ck_d: 'Weekdays 07–15h • 85 Vlade Vinčića St.',
+        nb_g4: '🏛️ City Administration, Court & Public Services',
+        nb_gu: 'City Hall (Switchboard & Inspection)', nb_gu_d: 'Weekdays 07–15h • 2 Karađorđeva St.',
+        nb_mat: 'Registry Office & Citizen Desk', nb_mat_d: 'Certificates & verifications (ext. 202) • 2 Karađorđeva St.',
+        nb_kab: 'Mayor’s Office', nb_kab_d: 'City Administration of Prnjavor',
+        nb_sud: 'Basic Court in Prnjavor', nb_sud_d: 'Court switchboard • 6 Beogradska St.',
+        nb_por: 'Tax Administration — Prnjavor Unit', nb_por_d: 'Regional Tax Office Prnjavor',
+        nb_bir: 'Employment Bureau Prnjavor', nb_bir_d: 'RS Employment Institute — Prnjavor Office',
+        nb_g5: '🎓 Educational Institutions (Schools & Kindergarten)',
+
         kontakt_sub: 'Get in touch for partnerships, sponsorships, suggestions, or error reports',
         author_role: 'Creator of Pitaj Prnjavor • Computer Science & Informatics Senior, Gymnasium Prnjavor',
         author_bio: 'Open to collaboration with city institutions, local businesses, sponsors, and fellow citizens. Feel free to reach out if you would like to support the project, suggest new topics for the knowledge base, or report outdated information.',
@@ -575,19 +1360,39 @@
       });
     }
 
-    function render() {
+        function render() {
       const t = T[lang];
+      if (!t) return;
       document.documentElement.lang = lang;
       document.title = t.doc;
-      document.querySelectorAll('[data-i18n]').forEach(e => e.textContent = t[e.dataset.i18n]);
-      document.querySelectorAll('[data-ph]').forEach(e => e.placeholder = t[e.dataset.ph]);
-      document.querySelectorAll('[data-label]').forEach(e => e.setAttribute('aria-label', t[e.dataset.label]));
+      document.querySelectorAll('[data-i18n]').forEach(e => {
+        if (t[e.dataset.i18n]) e.textContent = t[e.dataset.i18n];
+      });
+      document.querySelectorAll('[data-ph]').forEach(e => {
+        if (t[e.dataset.ph]) e.placeholder = t[e.dataset.ph];
+      });
+      document.querySelectorAll('[data-label]').forEach(e => {
+        if (t[e.dataset.label]) e.setAttribute('aria-label', t[e.dataset.label]);
+      });
       document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
-      if (lastQ) showAnswer();
-            const aboutLink = document.querySelector('a[href^="o-prnjavoru.html"]');
-      if (aboutLink) aboutLink.href = 'o-prnjavoru.html?lang=' + lang;
 
+      const input = document.querySelector('#q, .search input');
+      if (input && input.dataset.sampleKey && t[input.dataset.sampleKey]) {
+        input.value = t[input.dataset.sampleKey];
+        if (typeof lastQ !== 'undefined') lastQ = input.value;
+      }
+
+            if (input && input.dataset.sampleKey && typeof showSampleAnswer === 'function') {
+        showSampleAnswer(input.dataset.sampleKey);
+      } else if (typeof lastQ !== 'undefined' && lastQ && typeof showAnswer === 'function') {
+        showAnswer();
+      }
+
+      const aboutLink = document.querySelector('a[href^="o-prnjavoru.html"]');
+      if (aboutLink) aboutLink.href = 'o-prnjavoru.html?lang=' + lang;
+      if (typeof renderCal === 'function') renderCal();
     }
+
 
     function setLang(l) {
       if (!T[l] || l === lang) return;
@@ -630,6 +1435,326 @@
       entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { threshold: 0.15 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+        // ---------- Interaktivni kalendar praznika ----------
+    const HOLIDAYS = {
+      '2026-12-19': {
+        type: 'city',
+        sr: { badge: 'Crkveni praznik', status: 'Subota • Krsna slava', title: 'Sveti Nikola (Nikoljdan)', desc: 'Jedna od najčešćih krsnih slava u Prnjavoru i Republici Srpskoj, posvećena Svetom Nikolaju Mirlikijskom Čudotvorcu, zaštitniku putnika, moreplovaca i djece.' },
+        en: { badge: 'Church Holiday', status: 'Saturday • Patron Saint Day', title: 'Saint Nicholas Day (Nikoljdan)', desc: 'One of the most widely celebrated family patron saint days (Slava) in Prnjavor and Republic of Srpska, honoring St. Nicholas the Wonderworker.' }
+      },
+      '2026-12-24': {
+        type: 'rel',
+        sr: { badge: 'Vjerski praznik', status: 'Neradni dan za katolike', title: 'Badnji dan (gregorijanski kalendar)', desc: 'Dan pripreme i bdjenja uoči Božića za vjernike rimokatoličke vjeroispovijesti (italijansku, češku, poljsku i hrvatsku zajednicu u Prnjavoru). Po zakonu je neradni dan za vjernike ove vjeroispovijesti.' },
+        en: { badge: 'Religious Holiday', status: 'Day off for Catholics', title: 'Christmas Eve (Gregorian Calendar)', desc: 'Vigil and preparation day before Christmas for Roman Catholic believers (including Prnjavor’s Italian, Czech, Polish, and Croat communities). Legal day off for Catholic believers.' }
+      },
+      '2026-12-25': {
+        type: 'rel',
+        sr: { badge: 'Vjerski praznik', status: 'Neradni dan za katolike', title: 'Božić (gregorijanski kalendar)', desc: 'Hrišćanski praznik rođenja Isusa Hrista koji se obilježava po gregorijanskom kalendaru. Prema Zakonu o praznicima RS, vjernici rimokatoličke vjeroispovijesti imaju pravo na plaćeni neradni dan.' },
+        en: { badge: 'Religious Holiday', status: 'Day off for Catholics', title: 'Christmas Day (Gregorian Calendar)', desc: 'Christian celebration of the birth of Jesus Christ observed according to the Gregorian calendar. By law, Roman Catholic believers are entitled to a paid day off.' }
+      },
+      '2027-01-01': {
+        type: 'state',
+        sr: { badge: 'Republički praznik', status: 'Neradni dan za sve', title: 'Nova godina (1. januar)', desc: 'Međunarodna Nova godina po gregorijanskom kalendaru. Zvanični republički praznik — u Prnjavoru ne rade Gradska uprava, škole, banke ni većina trgovina.' },
+        en: { badge: 'Public Holiday', status: 'Non-working day for all', title: 'New Year’s Day (January 1)', desc: 'International New Year’s Day. Official public holiday — City Hall, schools, banks, and most businesses in Prnjavor are closed.' }
+      },
+      '2027-01-02': {
+        type: 'state',
+        sr: { badge: 'Republički praznik', status: 'Neradni dan za sve', title: 'Nova godina (2. januar)', desc: 'Drugi dan republičkog praznika Nove godine. Javne ustanove i administracija u Gradu Prnjavoru ne rade, dok dežurne apoteke i hitne službe rade po prazničnom rasporedu.' },
+        en: { badge: 'Public Holiday', status: 'Non-working day for all', title: 'New Year’s Holiday (January 2)', desc: 'Second day of the New Year public holiday. Public institutions and administration in Prnjavor remain closed.' }
+      },
+      '2027-01-06': {
+        type: 'rel',
+        sr: { badge: 'Vjerski praznik', status: 'Neradni dan za pravoslavce', title: 'Badnji dan (julijanski kalendar)', desc: 'Dan uoči pravoslavnog Božića posvećen sječenju i paljenju badnjaka, porodičnom okupljanju i postu. Zvanični neradni dan za vjernike pravoslavne vjeroispovijesti.' },
+        en: { badge: 'Religious Holiday', status: 'Day off for Orthodox Christians', title: 'Orthodox Christmas Eve (Badnji dan)', desc: 'Day preceding Orthodox Christmas, marked by the traditional oak branch (Badnjak) ceremony and family gathering. Legal day off for Orthodox believers.' }
+      },
+      '2027-01-07': {
+        type: 'rel',
+        sr: { badge: 'Vjerski praznik', status: 'Neradni dan za pravoslavce', title: 'Pravoslavni Božić', desc: 'Najradosniji hrišćanski praznik kojim se slavi rođenje Isusa Hrista, obilježava se 7. januara po julijanskom kalendaru. Po zakonu je neradni dan za vjernike pravoslavne vjeroispovijesti (u Prnjavoru ne radi ni većina ustanova i radnji).' },
+        en: { badge: 'Religious Holiday', status: 'Day off for Orthodox Christians', title: 'Orthodox Christmas Day', desc: 'Major Christian feast celebrating the birth of Jesus Christ, observed on January 7 according to the Julian calendar. Legal day off for Orthodox believers.' }
+      },
+      '2027-01-09': {
+        type: 'state',
+        sr: { badge: 'Republički praznik', status: 'Neradni dan za sve', title: 'Dan Republike Srpske', desc: 'Zvanični republički praznik kojim se obilježava 9. januar — dan osnivanja Republike Srpske (1992). Neradni dan u svim javnim ustanovama i organima Grada Prnjavora.' },
+        en: { badge: 'Public Holiday', status: 'Non-working day for all', title: 'Day of Republic of Srpska', desc: 'Official public holiday commemorating January 9, the founding of Republic of Srpska in 1992. Non-working day for all public institutions in Prnjavor.' }
+      },
+      '2027-01-14': {
+        type: 'city',
+        sr: { badge: 'Crkveni praznik', status: 'Pravoslavna Nova godina', title: 'Mali Božić / Pravoslavna Nova godina', desc: 'Prvi dan nove godine po julijanskom kalendaru (Sveti Vasilije Veliki). Vlada RS tradicionalno donosi zaključak kojim ovaj dan proglašava neradnim za javne institucije.' },
+        en: { badge: 'Church Holiday', status: 'Orthodox New Year', title: 'Orthodox New Year (Julian Calendar)', desc: 'First day of the new year according to the Julian calendar (Feast of St. Basil the Great). Typically declared a non-working day for public institutions by government decision.' }
+      },
+      '2027-01-20': {
+        type: 'city',
+        sr: { badge: 'Crkveni praznik', status: 'Radni dan • Krsna slava', title: 'Sveti Jovan Krstitelj (Jovanjdan)', desc: 'Veliki hrišćanski praznik posvećen Svetom Jovanu Krstitelju i jedna od najrasprostranjenijih krsnih slava u prnjavorskom kraju.' },
+        en: { badge: 'Church Holiday', status: 'Working day • Patron Saint Day', title: 'Feast of St. John the Baptist (Jovanjdan)', desc: 'Major Christian feast honoring St. John the Baptist and one of the most common family Slava celebrations in the Prnjavor area.' }
+      },
+      '2027-01-27': {
+        type: 'city',
+        sr: { badge: 'Školska slava', status: 'Svečani nenastavni dan u školama', title: 'Sveti Sava (Savindan)', desc: 'Praznik posvećen Svetom Savi, prvom srpskom arhiepiskopu i prosvjetitelju. U svim osnovnim i srednjim školama u Prnjavoru obilježava se svečano bez redovne nastave.' },
+        en: { badge: 'School Patron Day', status: 'Ceremonial non-teaching day in schools', title: 'Saint Sava Day (Savindan)', desc: 'Holiday honoring St. Sava, the first Serbian Archbishop and educator. Celebrated ceremonially across all primary and secondary schools in Prnjavor.' }
+      },
+      '2027-03-09': {
+        type: 'rel',
+        sr: { badge: 'Vjerski praznik', status: 'Neradni dan za muslimane', title: 'Ramazanski bajram (1. dan)', desc: 'Islamski praznik kojim se obilježava kraj mjeseca posta Ramazana. Po zakonu je neradni dan za vjernike islamske vjeroispovijesti u Prnjavoru.' },
+        en: { badge: 'Religious Holiday', status: 'Day off for Muslims', title: 'Eid al-Fitr (Day 1)', desc: 'Islamic festival marking the end of the holy month of Ramadan. Legal day off for Muslim believers in Prnjavor.' }
+      },
+      '2027-03-10': {
+        type: 'rel',
+        sr: { badge: 'Vjerski praznik', status: 'Neradni dan za muslimane', title: 'Ramazanski bajram (2. dan)', desc: 'Drugi dan Ramazanskog bajrama — neradni dan za vjernike islamske vjeroispovijesti.' },
+        en: { badge: 'Religious Holiday', status: 'Day off for Muslims', title: 'Eid al-Fitr (Day 2)', desc: 'Second day of Eid al-Fitr — legal day off for Muslim believers.' }
+      },
+      '2027-03-26': {
+        type: 'rel',
+        sr: { badge: 'Vjerski praznik', status: 'Neradni dan za katolike', title: 'Veliki petak (gregorijanski kalendar)', desc: 'Dan sjećanja na raspeće Isusa Hrista. Po zakonu je neradni dan za vjernike rimokatoličke vjeroispovijesti.' },
+        en: { badge: 'Religious Holiday', status: 'Day off for Catholics', title: 'Good Friday (Gregorian Calendar)', desc: 'Christian day commemorating the crucifixion of Jesus Christ. Legal day off for Roman Catholic believers.' }
+      },
+      '2027-03-28': {
+        type: 'rel',
+        sr: { badge: 'Vjerski praznik', status: 'Nedjelja • Katolički Uskrs', title: 'Uskrs (gregorijanski kalendar)', desc: 'Najveći hrišćanski praznik kojim se slavi vaskrsenje Isusa Hrista po gregorijanskom kalendaru.' },
+        en: { badge: 'Religious Holiday', status: 'Sunday • Catholic Easter', title: 'Easter Sunday (Gregorian Calendar)', desc: 'Christian feast celebrating the resurrection of Jesus Christ according to the Gregorian calendar.' }
+      },
+      '2027-03-29': {
+        type: 'rel',
+        sr: { badge: 'Vjerski praznik', status: 'Neradni dan za katolike', title: 'Uskrsni ponedjeljak (gregorijanski kalendar)', desc: 'Drugi dan Uskrsa — po zakonu neradni dan za vjernike rimokatoličke vjeroispovijesti.' },
+        en: { badge: 'Religious Holiday', status: 'Day off for Catholics', title: 'Easter Monday (Gregorian Calendar)', desc: 'Second day of Easter — legal day off for Roman Catholic believers.' }
+      },
+            '2027-04-30': {
+        type: 'rel',
+        sr: { badge: 'Vjerski praznik', status: 'Neradni dan za pravoslavce', title: 'Veliki petak (julijanski kalendar)', desc: 'Najtužniji hrišćanski dan posvećen stradanju i raspeću Isusa Hrista. Neradni dan za vjernike pravoslavne vjeroispovijesti.' },
+        en: { badge: 'Religious Holiday', status: 'Day off for Orthodox Christians', title: 'Orthodox Good Friday', desc: 'Solemn Christian day commemorating the crucifixion of Jesus Christ. Legal day off for Orthodox believers.' }
+      },
+      '2027-05-01': {
+        type: 'state',
+        sr: { badge: 'Republički praznik', status: 'Neradni dan za sve', title: 'Međunarodni praznik rada (1. maj)', desc: 'Zvanični republički praznik rada. Neradni dan za sve javne ustanove, škole, banke i preduzeća u Prnjavoru.' },
+        en: { badge: 'Public Holiday', status: 'Non-working day for all', title: 'International Labor Day (May 1)', desc: 'Official public holiday celebrating workers. Non-working day across all public institutions and businesses in Prnjavor.' }
+      },
+      '2027-05-02': {
+        type: 'rel',
+        sr: { badge: 'Vjerski i republički praznik', status: 'Neradni dan za sve', title: 'Pravoslavni Vaskrs i 2. maj', desc: 'U 2027. godini najveći hrišćanski praznik Vaskrsenje Hristovo poklapa se sa drugim danom Praznika rada.' },
+        en: { badge: 'Religious & Public Holiday', status: 'Non-working day for all', title: 'Orthodox Easter & Labor Day (May 2)', desc: 'In 2027, Orthodox Easter Sunday coincides with the second day of International Labor Day.' }
+      },
+      '2027-05-03': {
+        type: 'rel',
+        sr: { badge: 'Vjerski praznik', status: 'Neradni dan za pravoslavce', title: 'Vaskršnji ponedjeljak', desc: 'Drugi dan pravoslavnog Vaskrsa — zakonski neradni dan za vjernike pravoslavne vjeroispovijesti.' },
+        en: { badge: 'Religious Holiday', status: 'Day off for Orthodox Christians', title: 'Orthodox Easter Monday', desc: 'Second day of Orthodox Easter — legal day off for Orthodox believers.' }
+      },
+      '2027-05-09': {
+        type: 'state',
+        sr: { badge: 'Republički praznik', status: 'Neradni dan za sve', title: 'Dan pobjede nad fašizmom', desc: 'Zvanični republički praznik kojim se obilježava pobjeda nad fašizmom u Drugom svjetskom ratu (9. maj 1945).' },
+        en: { badge: 'Public Holiday', status: 'Non-working day for all', title: 'Victory Over Fascism Day', desc: 'Official public holiday commemorating the victory over fascism in World War II (May 9, 1945).' }
+      },
+      '2027-05-16': {
+        type: 'rel',
+        sr: { badge: 'Vjerski praznik', status: 'Neradni dan za muslimane', title: 'Kurban-bajram (1. dan)', desc: 'Veliki islamski praznik žrtve i solidarnosti. Po zakonu je neradni dan za vjernike islamske vjeroispovijesti.' },
+        en: { badge: 'Religious Holiday', status: 'Day off for Muslims', title: 'Eid al-Adha (Day 1)', desc: 'Major Islamic festival of sacrifice and charity. Legal day off for Muslim believers.' }
+      },
+      '2027-05-17': {
+        type: 'rel',
+        sr: { badge: 'Vjerski praznik', status: 'Neradni dan za muslimane', title: 'Kurban-bajram (2. dan)', desc: 'Drugi dan Kurban-bajrama — zakonski neradni dan za vjernike islamske vjeroispovijesti.' },
+        en: { badge: 'Religious Holiday', status: 'Day off for Muslims', title: 'Eid al-Adha (Day 2)', desc: 'Second day of Eid al-Adha — legal day off for Muslim believers.' }
+      },
+      '2027-06-28': {
+        type: 'city',
+        sr: { badge: 'Crkveni praznik', status: 'Radni dan • Praznik', title: 'Vidovdan', desc: 'Veliki crkveni i istorijski praznik posvećen Svetom velikomučeniku knezu Lazaru i svim srpskim mučenicima.' },
+        en: { badge: 'Church Holiday', status: 'Working day • Memorial Feast', title: 'Saint Vitus Day (Vidovdan)', desc: 'Major church and historical feast commemorating St. Prince Lazar and Serbian martyrs.' }
+      },
+      '2027-08-19': {
+        type: 'city',
+        sr: { badge: 'Slava Grada Prnjavora', status: 'Gradska slava • Preobraženje', title: 'Preobraženje Gospodnje — Slava Grada Prnjavora', desc: 'Krsna slava Grada Prnjavora i hrama u centru grada. Obilježava se svečanom liturgijom, litijom kroz grad i kulturnim manifestacijama.' },
+        en: { badge: 'City Patron Holiday', status: 'City Slava • Transfiguration', title: 'Feast of the Transfiguration — Prnjavor City Day', desc: 'Official patron saint day (Krsna slava) of the City of Prnjavor, marked by liturgy, procession, and cultural events.' }
+      },
+      '2027-11-21': {
+        type: 'state',
+        sr: { badge: 'Republički praznik', status: 'Neradni dan za sve', title: 'Dan uspostavljanja Dejtonskog mirovnog sporazuma', desc: 'Zvanični republički praznik kojim se obilježava potpisivanje Opšteg okvirnog sporazuma za mir u BiH (21. novembar 1995).' },
+        en: { badge: 'Public Holiday', status: 'Non-working day for all', title: 'Dayton Peace Agreement Day', desc: 'Official public holiday commemorating the signing of the General Framework Agreement for Peace in BiH (November 21, 1995).' }
+      },
+      '2027-12-19': {
+        type: 'city',
+        sr: { badge: 'Crkveni praznik', status: 'Nedjelja • Krsna slava', title: 'Sveti Nikola (Nikoljdan)', desc: 'Jedna od najčešćih krsnih slava u Prnjavoru i Republici Srpskoj.' },
+        en: { badge: 'Church Holiday', status: 'Sunday • Patron Saint Day', title: 'Saint Nicholas Day (Nikoljdan)', desc: 'One of the most widely celebrated family Slava days in Prnjavor and Republic of Srpska.' }
+      },
+      '2027-12-24': {
+        type: 'rel',
+        sr: { badge: 'Vjerski praznik', status: 'Neradni dan za katolike', title: 'Badnji dan (gregorijanski kalendar)', desc: 'Dan uoči Božića po gregorijanskom kalendaru — neradni dan za vjernike rimokatoličke vjeroispovijesti.' },
+        en: { badge: 'Religious Holiday', status: 'Day off for Catholics', title: 'Christmas Eve (Gregorian Calendar)', desc: 'Day before Christmas according to the Gregorian calendar — legal day off for Catholic believers.' }
+      },
+      '2027-12-25': {
+        type: 'rel',
+        sr: { badge: 'Vjerski praznik', status: 'Neradni dan za katolike', title: 'Božić (gregorijanski kalendar)', desc: 'Praznik rođenja Isusa Hrista po gregorijanskom kalendaru — neradni dan za vjernike rimokatoličke vjeroispovijesti.' },
+        en: { badge: 'Religious Holiday', status: 'Day off for Catholics', title: 'Christmas Day (Gregorian Calendar)', desc: 'Feast of the Nativity of Jesus Christ according to the Gregorian calendar — legal day off for Catholic believers.' }
+      }
+    };
+        const MONTHS = [
+      { y: 2026, m: 11, sr: 'Decembar 2026', en: 'December 2026' },
+      { y: 2027, m: 0,  sr: 'Januar 2027',   en: 'January 2027' },
+      { y: 2027, m: 1,  sr: 'Februar 2027',  en: 'February 2027' },
+      { y: 2027, m: 2,  sr: 'Mart 2027',     en: 'March 2027' },
+      { y: 2027, m: 3,  sr: 'April 2027',    en: 'April 2027' },
+      { y: 2027, m: 4,  sr: 'Maj 2027',      en: 'May 2027' },
+      { y: 2027, m: 5,  sr: 'Jun 2027',      en: 'June 2027' },
+      { y: 2027, m: 6,  sr: 'Jul 2027',      en: 'July 2027' },
+      { y: 2027, m: 7,  sr: 'Avgust 2027',   en: 'August 2027' },
+      { y: 2027, m: 8,  sr: 'Septembar 2027',en: 'September 2027' },
+      { y: 2027, m: 9,  sr: 'Oktobar 2027',  en: 'October 2027' },
+      { y: 2027, m: 10, sr: 'Novembar 2027', en: 'November 2027' },
+      { y: 2027, m: 11, sr: 'Decembar 2027', en: 'December 2027' }
+    ];
+
+        var mIdx = 0;
+    var calTitle = $('#calTitle'), calWeekdays = $('#calWeekdays'), calDays = $('#calDays');
+    var calPrev = $('#calPrev'), calNext = $('#calNext');
+    var holModal = $('#holModal');
+
+
+    function openHolModal(dateStr, item) {
+      const info = item[lang];
+      const [yy, mm, dd] = dateStr.split('-');
+      const mObj = MONTHS.find(x => x.y === Number(yy) && x.m === Number(mm) - 1);
+      $('#holBadges').innerHTML = `<span class="hol-badge ${item.type}">${info.badge}</span><span class="hol-badge off">${info.status}</span>`;
+      $('#holDate').textContent = `${Number(dd)}. ${mObj ? mObj[lang] : yy}`;
+      $('#holTitle').textContent = info.title;
+      $('#holDesc').textContent = info.desc;
+      holModal.classList.add('open');
+    }
+
+    function renderCal() {
+      if (!calDays) return;
+      const cur = MONTHS[mIdx];
+      calTitle.textContent = cur[lang];
+      calPrev.disabled = mIdx === 0;
+      calNext.disabled = mIdx === MONTHS.length - 1;
+
+      const wNames = lang === 'sr' ? ['Pon', 'Uto', 'Sri', 'Čet', 'Pet', 'Sub', 'Ned'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      calWeekdays.innerHTML = wNames.map(w => `<div>${w}</div>`).join('');
+
+      const firstDay = new Date(cur.y, cur.m, 1).getDay();
+      const offset = (firstDay + 6) % 7;
+      const daysInMonth = new Date(cur.y, cur.m + 1, 0).getDate();
+
+      calDays.innerHTML = '';
+      for (let i = 0; i < offset; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'cal-day empty';
+        calDays.appendChild(empty);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const cell = document.createElement('div');
+        const wk = (offset + d - 1) % 7;
+        const key = `${cur.y}-${String(cur.m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const hol = HOLIDAYS[key];
+
+        cell.className = 'cal-day' + (wk >= 5 ? ' wknd' : '') + (hol ? ` has-event ${hol.type}` : '');
+        cell.innerHTML = `<span>${d}</span>${hol ? '<span class="cal-dot"></span>' : ''}`;
+
+        if (hol) {
+          cell.setAttribute('role', 'button');
+          cell.setAttribute('tabindex', '0');
+          cell.addEventListener('click', () => openHolModal(key, hol));
+          cell.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openHolModal(key, hol); } });
+        }
+        calDays.appendChild(cell);
+      }
+    }
+
+    if (calPrev && calNext) {
+            function switchMonth(dir) {
+        const nextIdx = mIdx + dir;
+        if (nextIdx < 0 || nextIdx >= MONTHS.length) return;
+        calDays.style.opacity = '0';
+        calDays.style.transform = dir > 0 ? 'translateX(-22px)' : 'translateX(22px)';
+        setTimeout(() => {
+          mIdx = nextIdx;
+          renderCal();
+          calDays.style.transition = 'none';
+          calDays.style.transform = dir > 0 ? 'translateX(22px)' : 'translateX(-22px)';
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              calDays.style.transition = 'opacity .24s var(--ease), transform .24s var(--ease)';
+              calDays.style.opacity = '1';
+              calDays.style.transform = 'translateX(0)';
+            });
+          });
+        }, 180);
+      }
+      calPrev.addEventListener('click', () => switchMonth(-1));
+      calNext.addEventListener('click', () => switchMonth(1));
+
+      $('#holClose').addEventListener('click', () => holModal.classList.remove('open'));
+      holModal.addEventListener('click', e => { if (e.target === holModal) holModal.classList.remove('open'); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') holModal.classList.remove('open'); });
+      renderCal();
+    }
+
+        // ---------- Kalkulator dokumenata ----------
+    function updateDocTotal() {
+      const exempt = $('#docExempt')?.checked;
+      let sum = 0;
+      document.querySelectorAll('.doc-chk:checked').forEach(cb => {
+        if (exempt && cb.dataset.tax === '1') return;
+        sum += Number(cb.value);
+      });
+      if ($('#docTotal')) $('#docTotal').textContent = sum.toFixed(2).replace('.', ',') + ' KM';
+    }
+    document.querySelectorAll('.doc-chk, #docExempt').forEach(el => el.addEventListener('change', updateDocTotal));
+
+                         // ---------- Klik na primjer pitanja + zaštita ručne pretrage ----------
+    const SAMPLE_ANSWERS = {
+      sq1: {
+        sr: { q: 'Koje je radno vrijeme Gradske uprave?', a: 'Gradska uprava Grada Prnjavora (Karađorđeva br. 2) radi radnim danima od 07:00 do 15:00 časova. Pauza je od 10:00 do 10:30 časova. Kontakt centrala: 051/660-588.' },
+        en: { q: 'What are the working hours of City Hall?', a: 'The City Administration of Prnjavor (2 Karađorđeva St.) is open on weekdays from 07:00 to 15:00, with a break from 10:00 to 10:30. Switchboard: 051/660-588.' }
+      },
+      sq2: {
+        sr: { q: 'Kako izvaditi rodni list u Prnjavoru?', a: 'Izvod iz matične knjige rođenih vadi se u Šalter sali Gradske uprave Prnjavor (Karađorđeva br. 2) uz važeću ličnu kartu. Taksa za unutrašnju upotrebu iznosi 5,00 KM (besplatno za školovanje, PIO i socijalnu zaštitu). Info: 051/660-845.' },
+        en: { q: 'How do I get a birth certificate in Prnjavor?', a: 'Birth certificates are issued at the Citizen Desk in Prnjavor City Hall (2 Karađorđeva St.) with a valid ID card. The domestic fee is 5.00 KM (free for education, pension, and social welfare purposes). Info: 051/660-845.' }
+      },
+      sq3: {
+        sr: { q: 'Kome prijaviti kvar na vodovodu?', a: 'Kvarove na vodovodnoj mreži u Prnjavoru možete prijaviti KP „Vodovod“ a.d. na broj 051/655-468 (radnim danima 07–15h), na dežurni telefon 066/587-853 (van radnog vremena) ili putem Vibera na 065/887-885.' },
+        en: { q: 'Who do I call to report a water outage?', a: 'Water supply outages in Prnjavor can be reported to “Vodovod” Prnjavor at 051/655-468 (weekdays 07–15h), the 24/7 on-call number 066/587-853, or via Viber at 065/887-885.' }
+      },
+      sq4: {
+        sr: { q: 'Kada je slava grada Prnjavora?', a: 'Krsna slava Grada Prnjavora je Preobraženje Gospodnje, koje se svake godine svečano obilježava 19. avgusta uz liturgiju, litiju kroz grad i kulturni program.' },
+        en: { q: 'When is Prnjavor City Patron Day?', a: 'The official Patron Saint Day (Krsna slava) of the City of Prnjavor is the Feast of the Transfiguration, celebrated annually on August 19 with liturgy, a city procession, and cultural events.' }
+      }
+    };
+
+    function showSampleAnswer(key) {
+      const item = SAMPLE_ANSWERS[key];
+      if (!item) return;
+      const data = item[lang] || item.sr;
+      const input = document.querySelector('#q, .search input');
+      const ansBox = document.getElementById('answer');
+
+      if (input) {
+        input.value = data.q;
+        input.dataset.sampleKey = key;
+      }
+      if (typeof lastQ !== 'undefined') lastQ = data.q;
+
+      if (ansBox) {
+        ansBox.innerHTML = `<h3>${data.q}</h3><p>${data.a}</p>`;
+        ansBox.classList.add('show', 'open', 'visible');
+        ansBox.hidden = false;
+      }
+    }
+
+    // Čim korisnik počne ručno da kuca u polje, briše se sampleKey i vraća standardna pretraga
+    const searchInputEl = document.querySelector('#q, .search input');
+    if (searchInputEl) {
+      searchInputEl.addEventListener('input', () => {
+        searchInputEl.dataset.sampleKey = '';
+      });
+    }
+
+    document.querySelectorAll('.sample-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-i18n');
+        showSampleAnswer(key);
+      });
+    });
+  </script>
+
+
   </script>
 </body>
 </html>
