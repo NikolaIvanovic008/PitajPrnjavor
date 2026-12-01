@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1320">
+  <title>O Prnjavoru — Pitaj Prnjavor</title>
+  <style>
+    :root {
+      --bg: #0b1320;
+      --surface: #14233a;
+      --line: #243a57;
+      --text: #eaf1fa;
+      --muted: #a9bdd6;
+      --blue: #3a9be8;
+      --blue-soft: #8ccbf5;
+      --gold: #f0bf4a;
+      --red: #e04a5e;
+      --ease: cubic-bezier(.2, .7, .2, 1);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; font-size: 106.25%; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6; overflow-x: clip;
+    }
+
+    .progress {
+      position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 30;
+      background: var(--gold); transform: scaleX(0); transform-origin: left;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center;
+      height: 4.5rem; padding: 0 1.25rem;
+      background: rgba(11, 19, 32, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.55rem 1rem; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--surface);
+      color: var(--blue-soft); text-decoration: none; font-weight: 600; font-size: 0.92rem;
+      transition: border-color .2s, transform .2s;
+    }
+    .back-btn:hover { border-color: var(--blue); transform: translateX(-2px); }
+
+    .lang { display: flex; gap: 0.35rem; }
+    .lang button {
+      background: none; border: 1px solid var(--line); border-radius: 999px;
+      color: var(--muted); font: inherit; font-size: 0.9rem; min-height: 2.5rem;
+      padding: 0.25rem 0.85rem; cursor: pointer; transition: all .2s;
+    }
+    .lang button:hover { color: var(--text); border-color: var(--blue); }
+    .lang button[aria-pressed="true"] {
+      background: var(--gold); border-color: var(--gold); color: var(--bg); font-weight: 700;
+    }
+
+    main { max-width: 58rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; transition: opacity .18s; }
+    body.swap main { opacity: 0; }
+
+    .hero-city {
+      text-align: center; padding: 2rem 1rem 2.75rem;
+      background: radial-gradient(42rem 20rem at 50% 20%, rgba(58, 155, 232, 0.16), transparent 70%);
+    }
+    .pill {
+      display: inline-block; padding: 0.35rem 0.95rem; border-radius: 999px;
+      background: rgba(240, 191, 74, 0.14); border: 1px solid rgba(240, 191, 74, 0.4);
+      color: var(--gold); font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 6vw, 3.6rem); font-weight: 800; line-height: 1.15;
+      color: var(--blue-soft); text-shadow: 0 0 28px rgba(58, 155, 232, 0.35);
+    }
+    .lead { max-width: 40rem; margin: 1.1rem auto 0; color: var(--muted); font-size: 1.08rem; }
+
+    .quick-nav {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem;
+      margin: 1.75rem 0 2.5rem;
+    }
+    .quick-nav a {
+      padding: 0.5rem 1rem; border-radius: 999px; background: var(--surface);
+      border: 1px solid var(--line); color: var(--text); text-decoration: none;
+      font-size: 0.9rem; font-weight: 600; transition: border-color .2s, color .2s;
+    }
+    .quick-nav a:hover { border-color: var(--gold); color: var(--gold); }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.9rem; margin-bottom: 3rem;
+    }
+    .stat-box {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 1.1rem; text-align: center;
+    }
+    .stat-num { font-size: 1.5rem; font-weight: 800; color: var(--gold); }
+    .stat-lbl { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
+
+    .city-section { padding-top: 2.5rem; margin-top: 2.5rem; border-top: 1px solid var(--line); }
+    .city-section h2 { font-size: 1.75rem; color: var(--blue-soft); margin-bottom: 0.75rem; }
+    .city-section p { color: var(--muted); margin-bottom: 1rem; font-size: 1.02rem; }
+
+    .photo-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.1rem; margin: 1.5rem 0;
+    }
+    figure { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    figure img { width: 100%; height: 210px; object-fit: cover; display: block; background: #0f1b2e; }
+    figcaption { padding: 0.75rem 1rem; font-size: 0.85rem; color: var(--muted); }
+
+        .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.15rem;
+      margin-top: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 1.35rem; transition: border-color .25s, transform .25s var(--ease);
+    }
+    .card:hover { border-color: var(--blue); transform: translateY(-3px); }
+    .card h3 { color: var(--gold); font-size: 1.08rem; margin-bottom: 0.45rem; }
+    .card p { font-size: 0.94rem; margin-bottom: 0; }
+
+        @media (min-width: 720px) {
+      .center-card {
+        grid-column: 1 / -1;
+        max-width: calc(50% - 0.575rem);
+        margin: 0 auto;
+        width: 100%;
+      }
+    }
+
+
+    .timeline {
+      list-style: none; padding-left: 1.25rem; border-left: 2px solid var(--blue);
+      margin: 1.25rem 0; display: flex; flex-direction: column; gap: 1.1rem;
+    }
+    .timeline li strong { color: var(--gold); display: block; font-size: 1rem; }
+    .timeline li span { color: var(--muted); font-size: 0.96rem; }
+
+    footer {
+      padding: 2rem 1.25rem; text-align: center; color: var(--muted);
+      font-size: 0.9rem; border-top: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+
+          <header>
+    <a class="back-btn" href="index.html" data-i18n="back">← Nazad na Pitaj Prnjavor</a>
+    <div class="lang">
+      <button type="button" data-lang="sr" aria-pressed="true">SRP</button>
+      <button type="button" data-lang="en" aria-pressed="false">ENG</button>
+    </div>
+  </header>
+
+
+
+
+
+  <main>
+    <section class="hero-city">
+      <div class="pill" data-i18n="pill">Grad Prnjavor • Republika Srpska, BiH</div>
+      <h1 data-i18n="title">O Prnjavoru — „Mala Evropa“</h1>
+      <p class="lead" data-i18n="lead">
+        Upoznajte istoriju, bogatu multietničku tradiciju, vjersku raznolikost i prirodne dragulje grada poznatog širom regiona kao Evropa u malom.
+      </p>
+
+      <nav class="quick-nav">
+        <a href="#istorija" data-i18n="nav_hist">Istorija</a>
+        <a href="#mala-evropa" data-i18n="nav_me">Mala Evropa i vjerska raznolikost</a>
+        <a href="#znamenitosti" data-i18n="nav_attr">Zanimljivosti i turizam</a>
+      </nav>
+
+      <div class="stats">
+        <div class="stat-box">
+          <div class="stat-num">631 km²</div>
+          <div class="stat-lbl" data-i18n="st_area">Površina grada</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">63</div>
+          <div class="stat-lbl" data-i18n="st_vill">Naseljenih mjesta</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">2023.</div>
+          <div class="stat-lbl" data-i18n="st_city">Dobijen status Grada</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">~20</div>
+          <div class="stat-lbl" data-i18n="st_eth">Istorijskih etničkih grupa</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. ISTORIJA -->
+    <section class="city-section" id="istorija">
+      <h2 data-i18n="h_hist">Istorija Prnjavora</h2>
+      <p data-i18n="p_hist1">
+        Područje Prnjavora, smješteno u slivu rijeke Ukrine na nadmorskoj visini od oko 185 metara između planina Ljubić, Motajica i Vučijak, bilo je naseljeno još u praistoriji i antičkom periodu, o čemu svjedoče brojni arheološki nalazi u Zavičajnom muzeju.
+      </p>
+
+      <ul class="timeline">
+        <li>
+          <strong data-i18n="t1_t">Srednji vijek i Manastir Stuplje (13–15. vijek)</strong>
+          <span data-i18n="t1_d">U Gornjim Vijačanima uzdiže se Manastir Stuplje, posvećen Svetom arhanđelu Mihailu, koji je vjekovima bio duhovno i prepisivačko središte ovog kraja.</span>
+        </li>
+        <li>
+          <strong data-i18n="t2_t">Razvoj varošice u 19. vijeku</strong>
+          <span data-i18n="t2_d">Samo ime Prnjavor u istorijskoj tradiciji vezuje se za manastirska imanja (prnjavori). Naselje se ubrzano razvija kao trgovačko i zanatsko središte na raskrsnici puteva između Banje Luke, Dervente i Doboja.</span>
+        </li>
+        <li>
+          <strong data-i18n="t3_t">Austrougarski period i doseljavanje naroda (1881–1910)</strong>
+          <span data-i18n="t3_d">Krajem 19. vijeka Prnjavor dobija prepoznatljivu arhitekturu (poput zgrade nekadašnjeg hotela „Štern“, danas Zavičajnog muzeja) i postaje dom doseljenicima iz cijele Centralne i Istočne Evrope.</span>
+        </li>
+        <li>
+          <strong data-i18n="t4_t">Proglašenje Grada Prnjavora (2023. godina)</strong>
+          <span data-i18n="t4_d">U proljeće 2023. godine nekadašnja opština Prnjavor zvanično je dobila status Grada Prnjavora, čime je potvrđen njegov privredni, kulturni i regionalni značaj.</span>
+        </li>
+      </ul>
+
+      <div class="photo-grid">
+        <figure>
+          <!-- 1. slika (Trg srpskih boraca) -->
+<img src="slike/trg-prnjavor.jpg" alt="Trg srpskih boraca Prnjavor" onerror="this.parentElement.style.display='none'">
+
+<!-- 2. slika (Centar grada) -->
+<img src="slike/centar-prnjavor.jpg" alt="Centar grada Prnjavor" onerror="this.parentElement.style.display='none'">
+
+<!-- 3. slika (Zavičajni muzej) -->
+<img src="slike/muzej-prnjavor.jpg" alt="Zavičajni muzej Prnjavor" onerror="this.parentElement.style.display='none'">
+
+      </div>
+    </section>
+    <!-- 2. MALA EVROPA I VJERSKA RAZNOLIKOST -->
+    <section class="city-section" id="mala-evropa">
+      <h2 data-i18n="h_me">„Mala Evropa“ i vjersko-nacionalna raznolikost</h2>
+      <p data-i18n="p_me1">
+        Prnjavor s ponosom nosi nadimak „Mala Evropa“ ili „Evropa u malom“. Krajem 19. i tokom 20. vijeka na ovom prostoru živjelo je oko 20 različitih etničkih grupa, dok ih danas aktivno živi oko 12. Pored većinskog srpskog stanovništva, te Bošnjaka i Hrvata, Prnjavor je prepoznatljiv po brojnim nacionalnim manjinama koje decenijama njeguju svoj jezik, vjeru i običaje.
+      </p>
+
+      <div class="cards-grid">
+        <div class="card">
+          <h3 data-i18n="me1_t">Italijani (Štivor, od 1881.)</h3>
+          <p data-i18n="me1_d">Prvi doseljenici stigli su 1881. godine iz italijanske pokrajine Trentino nakon velikih poplava i osnovali selo Štivor. Njihovi potomci i danas čuvaju trentinski dijalekt i čuveni godišnji karneval (Maškare).</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="me2_t">Česi (Maćino Brdo, od 1894.)</h3>
+          <p data-i18n="me2_d">Češke porodice naselile su Maćino Brdo i okolinu 1894. godine, unaprijedivši poljoprivredu i zanatstvo — po lokalnom predanju upravo su oni prvi donijeli krompir u Bosnu i Hercegovinu.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="me3_t">Ukrajinci i Poljaci</h3>
+          <p data-i18n="me3_d">Ukrajinci su najbrojnija nacionalna manjina u Prnjavoru sa prepoznatljivim grkokatoličkim crkvama i Ukrajinskim balom, dok su Poljaci (doseljeni 1892.) ostavili dubok trag u pčelarstvu i kulturi, zbog čega je Prnjavor pobratimljen sa poljskim gradom Boleslavjecom.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="me4_t">Vjerski suživot na jednom mjestu</h3>
+          <p data-i18n="me4_d">Jedinstvena slika Prnjavora jeste blizina pravoslavnih hramova, rimokatoličke crkve, ukrajinske grkokatoličke crkve i gradske džamije. Svake godine održava se i tradicionalni Festival nacionalnih manjina „Mala Evropa“.</p>
+        </div>
+      </div>
+
+            <div class="photo-grid">
+        <figure>
+          <img src="Slike/zavicajni-muzej1.jpg" alt="Zavičajni muzej Prnjavor" loading="lazy">
+          <figcaption data-i18n="cap3">Zavičajni muzej Prnjavor čuva bogatu etnografsku zbirku naroda Male Evrope</figcaption>
+        </figure>
+      </div>
+
+    </section>
+
+    <!-- 3. ZANIMLJIVOSTI I TURIZAM -->
+    <section class="city-section" id="znamenitosti">
+      <h2 data-i18n="h_attr">Zanimljivosti i prirodne ljepote</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <h3 data-i18n="at1_t">Ergela lipicanera „Vučijak“</h3>
+          <p data-i18n="at1_d">Osnovana 1946. godine nadomak grada, ergela „Vučijak“ jedna je od najpoznatijih u regionu i jedna od rijetkih u svijetu koja uzgaja čak 6 od 8 svjetskih linija čistokrvnih lipicanera.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="at2_t">Banja Kulaši (pH 11,75)</h3>
+          <p data-i18n="at2_d">Smještena 15 km od grada, Banja Kulaši poznata je po izuzetno rijetkoj, bakteriološki sterilnoj i visokoalkalnoj termomineralnoj vodi (pH 11,75), jedinstvenoj u Evropi.</p>
+        </div>
+                <div class="card center-card">
+          <h3 data-i18n="at3_t">Planina Ljubić i jezero Drenova</h3>
+          <p data-i18n="at3_d">Planina Ljubić omiljeno je izletište planinara i rekreativaca, dok je akumulaciono jezero Drenova poznati ribolovni revir bogat kapitalnim primjercima soma i šarana.</p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer data-i18n="footer">
+    Pitaj Prnjavor (PP) — Informativni vodič kroz istoriju i zanimljivosti Grada Prnjavora.
+  </footer>
+         <script>
+    const T = {
+      sr: {
+        doc: 'O Prnjavoru — Pitaj Prnjavor',
+        back: '← Nazad na Pitaj Prnjavor',
+        pill: 'Grad Prnjavor • Republika Srpska, BiH',
+        title: 'O Prnjavoru — „Mala Evropa“',
+        lead: 'Upoznajte istoriju, bogatu multietničku tradiciju, vjersku raznolikost i prirodne dragulje grada poznatog širom regiona kao Evropa u malom.',
+        nav_hist: 'Istorija', nav_me: 'Mala Evropa i vjerska raznolikost', nav_attr: 'Zanimljivosti i turizam',
+        st_area: 'Površina grada', st_vill: 'Naseljenih mjesta', st_city: 'Dobijen status Grada', st_eth: 'Istorijskih etničkih grupa',
+        h_hist: 'Istorija Prnjavora',
+        p_hist1: 'Područje Prnjavora, smješteno u slivu rijeke Ukrine na nadmorskoj visini od oko 185 metara između planina Ljubić, Motajica i Vučijak, bilo je naseljeno još u praistoriji i antičkom periodu, o čemu svjedoče brojni arheološki nalazi u Zavičajnom muzeju.',
+        t1_t: 'Srednji vijek i Manastir Stuplje (13–15. vijek)',
+        t1_d: 'U Gornjim Vijačanima uzdiže se Manastir Stuplje, posvećen Svetom arhanđelu Mihailu, koji je vjekovima bio duhovno i prepisivačko središte ovog kraja.',
+        t2_t: 'Razvoj varošice u 19. vijeku',
+        t2_d: 'Samo ime Prnjavor u istorijskoj tradiciji vezuje se za manastirska imanja (prnjavori). Naselje se ubrzano razvija kao trgovačko i zanatsko središte na raskrsnici puteva između Banje Luke, Dervente i Doboja.',
+        t3_t: 'Austrougarski period i doseljavanje naroda (1881–1910)',
+        t3_d: 'Krajem 19. vijeka Prnjavor dobija prepoznatljivu arhitekturu (poput zgrade nekadašnjeg hotela „Štern“, danas Zavičajnog muzeja) i postaje dom doseljenicima iz cijele Centralne i Istočne Evrope.',
+        t4_t: 'Proglašenje Grada Prnjavora (2023. godina)',
+        t4_d: 'U proljeće 2023. godine nekadašnja opština Prnjavor zvanično je dobila status Grada Prnjavora, čime je potvrđen njegov privredni, kulturni i regionalni značaj.',
+        cap1: 'Trg srpskih boraca — centralno gradsko jezgro Prnjavora',
+        cap2: 'Istorijsko zdanje u centru grada (nekadašnji Hotel „Štern“)',
+        h_me: '„Mala Evropa“ i vjersko-nacionalna raznolikost',
+        p_me1: 'Prnjavor s ponosom nosi nadimak „Mala Evropa“ ili „Evropa u malom“. Krajem 19. i tokom 20. vijeka na ovom prostoru živjelo je oko 20 različitih etničkih grupa, dok ih danas aktivno živi oko 12. Pored većinskog srpskog stanovništva, te Bošnjaka i Hrvata, Prnjavor je prepoznatljiv po brojnim nacionalnim manjinama koje decenijama njeguju svoj jezik, vjeru i običaje.',
+        me1_t: 'Italijani (Štivor, od 1881.)',
+        me1_d: 'Prvi doseljenici stigli su 1881. godine iz italijanske pokrajine Trentino nakon velikih poplava i osnovali selo Štivor. Njihovi potomci i danas čuvaju trentinski dijalekt i čuveni godišnji karneval (Maškare).',
+        me2_t: 'Česi (Maćino Brdo, od 1894.)',
+        me2_d: 'Češke porodice naselile su Maćino Brdo i okolinu 1894. godine, unaprijedivši poljoprivredu i zanatstvo — po lokalnom predanju upravo su oni prvi donijeli krompir u Bosnu i Hercegovinu.',
+        me3_t: 'Ukrajinci i Poljaci',
+        me3_d: 'Ukrajinci su najbrojnija nacionalna manjina u Prnjavoru sa prepoznatljivim grkokatoličkim crkvama i Ukrajinskim balom, dok su Poljaci (doseljeni 1892.) ostavili dubok trag u pčelarstvu i kulturi, zbog čega je Prnjavor pobratimljen sa poljskim gradom Boleslavjecom.',
+        me4_t: 'Vjerski suživot na jednom mjestu',
+        me4_d: 'Jedinstvena slika Prnjavora jeste blizina pravoslavnih hramova, rimokatoličke crkve, ukrajinske grkokatoličke crkve i gradske džamije. Svake godine održava se i tradicionalni Festival nacionalnih manjina „Mala Evropa“.',
+        cap3: 'Zavičajni muzej Prnjavor čuva bogatu etnografsku zbirku naroda Male Evrope',
+        h_attr: 'Zanimljivosti i prirodne ljepote',
+        at1_t: 'Ergela lipicanera „Vučijak“',
+        at1_d: 'Osnovana 1946. godine nadomak grada, ergela „Vučijak“ jedna je od najpoznatijih u regionu i jedna od rijetkih u svijetu koja uzgaja čak 6 od 8 svjetskih linija čistokrvnih lipicanera.',
+        at2_t: 'Banja Kulaši (pH 11,75)',
+        at2_d: 'Smještena 15 km od grada, Banja Kulaši poznata je po izuzetno rijetkoj, bakteriološki sterilnoj i visokoalkalnoj termomineralnoj vodi (pH 11,75), jedinstvenoj u Evropi.',
+        at3_t: 'Planina Ljubić i jezero Drenova',
+        at3_d: 'Planina Ljubić omiljeno je izletište planinara i rekreativaca, dok je akumulaciono jezero Drenova poznati ribolovni revir bogat kapitalnim primjercima soma i šarana.',
+        footer: 'Pitaj Prnjavor (PP) — Informativni vodič kroz istoriju i zanimljivosti Grada Prnjavora.'
+      },
+            en: {
+        doc: 'About Prnjavor — Pitaj Prnjavor',
+        back: '← Back to Pitaj Prnjavor',
+        pill: 'City of Prnjavor • Republic of Srpska, BiH',
+        title: 'About Prnjavor — “Little Europe”',
+        lead: 'Explore the history, rich multi-ethnic heritage, religious diversity, and natural landmarks of the city known across the region as Little Europe.',
+        nav_hist: 'History', nav_me: 'Little Europe & Diversity', nav_attr: 'Landmarks & Tourism',
+        st_area: 'City area', st_vill: 'Settlements', st_city: 'Granted City status', st_eth: 'Historical ethnic groups',
+        h_hist: 'History of Prnjavor',
+        p_hist1: 'Located in the Ukrina River basin at about 185 meters above sea level between Mount Ljubić, Motajica, and Vučijak, the Prnjavor area has been inhabited since prehistoric and Roman times, as documented in the Local Heritage Museum.',
+        t1_t: 'Middle Ages & Stuplje Monastery (13th–15th century)',
+        t1_d: 'In Gornji Vijačani stands Stuplje Monastery, dedicated to St. Archangel Michael, historically an important spiritual and manuscript-copying center.',
+        t2_t: '19th-Century Town Development',
+        t2_d: 'The name Prnjavor traditionally derives from monastery estates (prnjavori). The settlement grew rapidly as a trade and crafts hub linking Banja Luka, Derventa, and Doboj.',
+        t3_t: 'Austro-Hungarian Era & European Migrations (1881–1910)',
+        t3_d: 'In the late 19th century, Prnjavor gained distinctive Central European architecture (such as the former Stern Hotel, today the Local Museum) and welcomed settlers from across Europe.',
+        t4_t: 'City Status Granted (2023)',
+        t4_d: 'In spring 2023, the former Municipality of Prnjavor was officially granted City status, recognizing its economic, cultural, and regional role.',
+        cap1: 'Serbian Fighters Square — central pedestrian zone of Prnjavor',
+        cap2: 'Historic building in the city center (former Hotel Stern)',
+        h_me: '“Little Europe” & Religious Diversity',
+        p_me1: 'Prnjavor proudly carries the nickname “Little Europe.” By the late 19th and 20th centuries, around 20 different ethnic groups lived here, with about 12 active today. Alongside Serbs, Bosniaks, and Croats, Prnjavor is renowned for vibrant national minorities preserving their languages and traditions.',
+        me1_t: 'Italians (Štivor, since 1881)',
+        me1_d: 'The first settlers arrived in 1881 from Italy’s Trentino region after severe floods, founding the village of Štivor. Their descendants still speak the Trentino dialect and host the annual Carnival (Maškare).',
+        me2_t: 'Czechs (Maćino Brdo, since 1894)',
+        me2_d: 'Czech families settled in Maćino Brdo in 1894, advancing agriculture and crafts—local tradition credits them with introducing potatoes to Bosnia and Herzegovina.',
+        me3_t: 'Ukrainians & Poles',
+        me3_d: 'Ukrainians are the largest national minority in Prnjavor, known for their Greek Catholic churches and the annual Ukrainian Ball, while Poles (arriving in 1892) left a strong mark in beekeeping and culture, leading to Prnjavor’s twinning with Bolesławiec, Poland.',
+        me4_t: 'Religious Coexistence in One Place',
+        me4_d: 'A signature feature of Prnjavor is the close proximity of Orthodox churches, a Roman Catholic church, a Ukrainian Greek Catholic church, and the town mosque, celebrated each year at the “Little Europe” National Minorities Festival.',
+        cap3: 'Prnjavor Local Museum preserves the ethnographic heritage of Little Europe',
+        h_attr: 'Landmarks & Natural Attractions',
+        at1_t: '“Vučijak” Lipizzaner Stud Farm',
+        at1_d: 'Founded in 1946 just outside the city, Vučijak is one of the region’s premier stud farms and among the few worldwide breeding 6 of the 8 global Lipizzaner bloodlines.',
+        at2_t: 'Banja Kulaši Spa (pH 11.75)',
+        at2_d: 'Located 15 km from the city, Banja Kulaši is famous for its rare, bacteriologically sterile, highly alkaline thermal-mineral water (pH 11.75), unique in Europe.',
+        at3_t: 'Mount Ljubić & Lake Drenova',
+        at3_d: 'Mount Ljubić is a favorite destination for hikers and nature lovers, while Lake Drenova is a renowned fishing spot rich in catfish and carp.',
+        footer: 'Pitaj Prnjavor (PP) — Informational guide to the history and highlights of the City of Prnjavor.'
+      }
+    };
+    let lang = 'sr';
+
+    function render() {
+      const t = T[lang];
+      document.documentElement.lang = lang;
+      document.title = t.doc;
+      document.querySelectorAll('[data-i18n]').forEach(e => {
+        if (t[e.dataset.i18n]) e.textContent = t[e.dataset.i18n];
+      });
+      document.querySelectorAll('.lang button').forEach(b => {
+        b.setAttribute('aria-pressed', b.dataset.lang === lang);
+      });
+    }
+
+    function setLang(l) {
+      if (!T[l] || l === lang) return;
+      lang = l;
+      try { localStorage.setItem('lang', l); } catch (e) {}
+      document.body.classList.add('swap');
+      setTimeout(() => {
+        render();
+        document.body.classList.remove('swap');
+      }, 180);
+    }
+
+    document.querySelectorAll('.lang button').forEach(b => {
+      b.addEventListener('click', () => setLang(b.dataset.lang));
+    });
+
+    try {
+      const saved = localStorage.getItem('lang');
+      if (T[saved]) lang = saved;
+    } catch (e) {}
+    render();
+
+    const bar = document.getElementById('progress');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+    }, { passive: true });
+  </script>
+</body>
+</html>
