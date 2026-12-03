@@ -1849,8 +1849,8 @@
           throw new Error(data.error || 'AI error');
         }
 
-        const safeQ = questionText.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        ansBox.innerHTML = `<h3>${safeQ}</h3><div class="answer-body">${formatAiText(data.answer)}</div>`;
+        ansBox.innerHTML = `<div class="answer-body">${formatAiText(data.answer)}</div>`;
+
             } catch (err) {
         clearTimeout(timer);
         const reason = err.name === 'AbortError'
