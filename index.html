@@ -412,8 +412,9 @@
     }
     .demo-note strong { color: var(--text); }
 
-        /* ---------- AI pretraga: auto-textarea, animacija razmišljanja i formatiranje ---------- */
+           /* ---------- AI pretraga: ultimativni UI, klikabilni telefoni i akcije ---------- */
     .search {
+      position: relative;
       width: 100%;
       max-width: 760px !important;
       margin: 0 auto;
@@ -421,7 +422,7 @@
       padding: 0.85rem 1rem 0.85rem 1.25rem !important;
       display: flex !important;
       align-items: flex-end !important;
-      gap: 0.75rem !important;
+      gap: 0.6rem !important;
       box-sizing: border-box;
     }
     .search textarea {
@@ -442,11 +443,39 @@
       margin: 0;
     }
     .search textarea::placeholder { color: var(--muted); opacity: .75; }
-    .search button {
+    .clear-q-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+      font-size: 0.9rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-bottom: 0.35rem;
+      transition: all 0.2s ease;
+    }
+    .clear-q-btn:hover { background: rgba(255,255,255,0.14); color: var(--text); }
+    .clear-q-btn.visible { display: inline-flex; }
+    .search button[type="submit"] {
       flex-shrink: 0;
       border-radius: 14px !important;
       padding: 0.7rem 1.35rem !important;
       min-height: 2.75rem;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+    .search button[type="submit"]:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    #answer, .answer {
+      max-height: none !important;
+      height: auto !important;
+      overflow: visible !important;
     }
     .ai-thinking {
       display: inline-flex; align-items: center; gap: 0.55rem;
@@ -471,16 +500,63 @@
     .answer-body strong { color: var(--gold); }
     .answer-body ul { margin: 0.4rem 0 0.6rem 1.25rem; }
     .answer-body li { margin-bottom: 0.35rem; }
-
-      #answer, .answer {
-      max-height: none !important;
-      height: auto !important;
-      overflow: visible !important;
+    .inline-tel {
+      color: #60a5fa;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
     }
-
-
-
-
+    .inline-tel:hover { color: var(--gold); }
+    .answer-actions {
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .act-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .act-btn:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(240,191,74,0.45);
+    }
+    .act-btn.active-up {
+      background: rgba(34,197,94,0.18);
+      border-color: #22c55e;
+      color: #86efac;
+    }
+    .act-btn.active-down {
+      background: rgba(239,68,68,0.18);
+      border-color: #ef4444;
+      color: #fca5a5;
+    }
+    .feedback-note {
+      font-size: 0.84rem;
+      color: var(--gold);
+      font-weight: 500;
+    }
 
     /* ---------- Telefoni ---------- */
     @media (max-width: 480px) {
@@ -545,6 +621,7 @@
 
         <form class="search" id="searchForm" role="search">
           <textarea id="q" rows="1" maxlength="5000" placeholder="Pitaj Prnjavor ovdje..." data-ph="ph" aria-label="Pitaj Prnjavor"></textarea>
+          <button type="button" id="clearQBtn" class="clear-q-btn" title="Obriši unos" aria-label="Obriši unos">✕</button>
           <button type="submit" data-i18n="ask">Pitaj</button>
         </form>
         <div class="answer" id="answer" aria-live="polite"><h2 id="answerTitle"></h2><p id="answerText"></p></div>
@@ -1764,9 +1841,8 @@
     document.querySelectorAll('.doc-chk, #docExempt').forEach(el => el.addEventListener('change', updateDocTotal));
 
                          // ---------- Klik na primjer pitanja + zaštita ručne pretrage ----------
-        // ---------- AI Asistent (Gemini Worker) + Primjeri pitanja ----------
-        const AI_WORKER_URL = 'https://pitajprnjavor-ai.ivanovicnikola008.workers.dev';
-
+            // ---------- AI Asistent (Gemini Worker) + Klikabilni brojevi + Recenzija & Dijeljenje ----------
+    const AI_WORKER_URL = 'https://pitajprnjavor-ai.ivanovicnikola008.workers.dev';
 
     const SAMPLE_ANSWERS = {
       sq1: {
@@ -1787,7 +1863,14 @@
       }
     };
 
-        function formatAiText(raw) {
+    function linkifyPhones(htmlStr) {
+      return htmlStr.replace(/(\b0\d{2}[\/\-]\d{3}[\-\s]?\d{3,4}\b|\b0800\s?\d{2}\s?\d{3}\b)/g, match => {
+        const cleanTel = match.replace(/[^\d+]/g, '');
+        return `<a href="tel:${cleanTel}" class="inline-tel" title="Pozovi ${match}">📞 ${match}</a>`;
+      });
+    }
+
+    function formatAiText(raw) {
       const cleaned = raw
         .replace(/\r\n/g, '\n')
         .replace(/([^\n])\n(?!\s*[-•*\d+\.])/g, '$1 ');
@@ -1795,7 +1878,7 @@
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;');
-      const bolded = esc.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      const bolded = linkifyPhones(esc.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'));
       const lines = bolded.split(/\n+/).map(l => l.trim()).filter(Boolean);
       let html = '';
       let inList = false;
@@ -1811,17 +1894,88 @@
       if (inList) html += '</ul>';
       return html || `<p>${bolded}</p>`;
     }
+    function buildActionsHtml(plainAnswer) {
+      const isEn = lang === 'en';
+      return `
+        <div class="answer-actions" data-raw="${encodeURIComponent(plainAnswer)}">
+          <div class="action-group">
+            <button type="button" class="act-btn rate-up">👍 ${isEn ? 'Helpful' : 'Korisno'}</button>
+            <button type="button" class="act-btn rate-down">👎 ${isEn ? 'Not accurate' : 'Nije tačno'}</button>
+            <span class="feedback-note"></span>
+          </div>
+          <div class="action-group">
+            <button type="button" class="act-btn copy-ans">📋 ${isEn ? 'Copy' : 'Kopiraj'}</button>
+            <button type="button" class="act-btn share-ans">📤 ${isEn ? 'Share' : 'Podijeli'}</button>
+          </div>
+        </div>`;
+    }
 
+    function renderFinalAnswer(rawMarkdown) {
+      if (!ansBox) return;
+      ansBox.innerHTML = `<div class="answer-body">${formatAiText(rawMarkdown)}</div>${buildActionsHtml(rawMarkdown)}`;
+      ansBox.classList.add('show', 'open', 'visible');
+      ansBox.hidden = false;
 
+      const actionsEl = ansBox.querySelector('.answer-actions');
+      if (!actionsEl) return;
+      const cleanPlain = decodeURIComponent(actionsEl.dataset.raw || '').replace(/\*\*/g, '');
+      const noteEl = actionsEl.querySelector('.feedback-note');
+      const upBtn = actionsEl.querySelector('.rate-up');
+      const downBtn = actionsEl.querySelector('.rate-down');
+      const copyBtn = actionsEl.querySelector('.copy-ans');
+      const shareBtn = actionsEl.querySelector('.share-ans');
+
+      upBtn.addEventListener('click', () => {
+        upBtn.classList.add('active-up');
+        downBtn.classList.remove('active-down');
+        noteEl.textContent = lang === 'en' ? 'Thank you for your feedback!' : 'Hvala na ocjeni!';
+      });
+
+      downBtn.addEventListener('click', () => {
+        downBtn.classList.add('active-down');
+        upBtn.classList.remove('active-up');
+        noteEl.textContent = lang === 'en'
+          ? 'Thanks! Help us improve via the survey link below.'
+          : 'Hvala! Javi nam šta fali putem ankete ispod.';
+      });
+
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(cleanPlain);
+          const orig = copyBtn.innerHTML;
+          copyBtn.innerHTML = lang === 'en' ? '✅ Copied!' : '✅ Kopirano!';
+          setTimeout(() => { copyBtn.innerHTML = orig; }, 2000);
+        } catch (e) {}
+      });
+
+      shareBtn.addEventListener('click', async () => {
+        const shareText = `${cleanPlain}\n\n— PitajPrnjavor (PP): ${window.location.href}`;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: 'PitajPrnjavor', text: shareText });
+            return;
+          } catch (e) {}
+        }
+        try {
+          await navigator.clipboard.writeText(shareText);
+          const orig = shareBtn.innerHTML;
+          shareBtn.innerHTML = lang === 'en' ? '✅ Link & text copied!' : '✅ Kopirano za Viber/WA!';
+          setTimeout(() => { shareBtn.innerHTML = orig; }, 2500);
+        } catch (e) {}
+      });
+    }
     const qField = document.getElementById('q');
+    const clearQBtn = document.getElementById('clearQBtn');
     const searchForm = qField ? qField.closest('form') : null;
-
-
+    const submitBtn = searchForm ? searchForm.querySelector('button[type="submit"]') : null;
 
     function autoResizeQ() {
       if (!qField) return;
       qField.style.height = 'auto';
-      qField.style.height = Math.min(qField.scrollHeight, 152) + 'px';
+      qField.style.height = Math.min(qField.scrollHeight, 176) + 'px';
+      if (clearQBtn) {
+        clearQBtn.classList.toggle('visible', qField.value.trim().length > 0);
+      }
     }
 
     if (qField) {
@@ -1832,8 +1986,19 @@
       qField.addEventListener('keydown', e => {
         if (e.key === 'Enter' && !e.shiftKey) {
           e.preventDefault();
-          if (searchForm) searchForm.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+          if (searchForm && (!submitBtn || !submitBtn.disabled)) {
+            searchForm.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+          }
         }
+      });
+    }
+
+    if (clearQBtn && qField) {
+      clearQBtn.addEventListener('click', () => {
+        qField.value = '';
+        qField.dataset.sampleKey = '';
+        autoResizeQ();
+        qField.focus();
       });
     }
 
@@ -1847,9 +2012,7 @@
         autoResizeQ();
       }
       if (typeof lastQ !== 'undefined') lastQ = data.q;
-      ansBox.innerHTML = `<h3>${data.q}</h3><div class="answer-body">${formatAiText(data.a)}</div>`;
-      ansBox.classList.add('show', 'open', 'visible');
-      ansBox.hidden = false;
+      renderFinalAnswer(data.a);
     }
 
     document.querySelectorAll('.sample-chip').forEach(btn => {
@@ -1860,6 +2023,12 @@
 
     async function askPitajPrnjavorAI(questionText) {
       if (!ansBox || !questionText) return;
+      const origBtnText = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = lang === 'en' ? 'Searching...' : 'Tražim...';
+      }
+
       const thinkingText = lang === 'en'
         ? 'PitajPrnjavor is checking the database and preparing your answer'
         : 'PitajPrnjavor pretražuje bazu i priprema odgovor';
@@ -1876,7 +2045,7 @@
       const timer = setTimeout(() => controller.abort(), 30000);
 
       try {
-                const res = await fetch(AI_WORKER_URL, {
+        const res = await fetch(AI_WORKER_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
           body: JSON.stringify({ question: questionText, lang }),
@@ -1889,16 +2058,19 @@
           throw new Error(data.error || 'AI error');
         }
 
-        ansBox.innerHTML = `<div class="answer-body">${formatAiText(data.answer)}</div>`;
-
-            } catch (err) {
+        renderFinalAnswer(data.answer);
+      } catch (err) {
         clearTimeout(timer);
         const reason = err.name === 'AbortError'
-          ? 'Isteklo je vrijeme čekanja (30s) — pokušajte ponovo.'
+          ? (lang === 'en' ? 'Request timed out (30s) — please try again.' : 'Isteklo je vrijeme čekanja (30s) — pokušajte ponovo.')
           : err.message;
-        ansBox.innerHTML = `<div class="answer-body"><p><strong>Napomena:</strong> ${reason}</p></div>`;
+        ansBox.innerHTML = `<div class="answer-body"><p><strong>${lang === 'en' ? 'Notice:' : 'Napomena:'}</strong> ${reason}</p></div>`;
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origBtnText || (lang === 'en' ? 'Ask' : 'Pitaj');
+        }
       }
-
     }
 
     if (searchForm) {
