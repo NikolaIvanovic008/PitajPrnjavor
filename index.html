@@ -1833,7 +1833,7 @@
       ansBox.hidden = false;
 
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 14000);
+      const timer = setTimeout(() => controller.abort(), 30000);
 
       try {
                 const res = await fetch(AI_WORKER_URL, {
@@ -1851,13 +1851,14 @@
 
         const safeQ = questionText.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         ansBox.innerHTML = `<h3>${safeQ}</h3><div class="answer-body">${formatAiText(data.answer)}</div>`;
-      } catch (err) {
+            } catch (err) {
         clearTimeout(timer);
-        const errMsg = lang === 'en'
-          ? 'The AI service is momentarily busy. Please try again in a few seconds or call City Hall at **051/660-588**.'
-          : 'AI servis je trenutno preopterećen. Pokušajte ponovo za nekoliko sekundi ili pozovite centralu Gradske uprave na **051/660-588**.';
-        ansBox.innerHTML = `<div class="answer-body">${formatAiText(errMsg)}</div>`;
+        const reason = err.name === 'AbortError'
+          ? 'Isteklo je vrijeme čekanja (30s) — pokušajte ponovo.'
+          : err.message;
+        ansBox.innerHTML = `<div class="answer-body"><p><strong>Napomena:</strong> ${reason}</p></div>`;
       }
+
     }
 
     if (searchForm) {
