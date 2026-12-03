@@ -589,6 +589,17 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .js .reveal { opacity: 1; transform: none; }
     }
+
+        @media (max-width: 480px) {
+      .search {
+        padding: 0.7rem 0.75rem 0.7rem 0.95rem !important;
+        gap: 0.45rem !important;
+      }
+      .search button[type="submit"] {
+        padding: 0.65rem 1rem !important;
+        font-size: 0.95rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1156,7 +1167,8 @@
         sq2: 'Kako izvaditi rodni list u Prnjavoru?',
         sq3: 'Kome prijaviti kvar na vodovodu?',
         sq4: 'Kada je slava grada Prnjavora?',
-        dg_note: 'Napomena: Ovo je razvojna (demo) verzija. Aplikacija trenutno odgovara isključivo na osnovu ručno prikupljene baze podataka, a ne ažuriranih dnevnih vijesti. Uskoro, uz dalji razvoj i izgradnju, omogućićemo odgovore na bilo koje pitanje!',
+        dg_note: 'Napomena: Aplikacija je obnovljena i sada radi pomoću pametnog AI asistenta povezanog sa provjerenom bazom podataka Grada Prnjavora. Odgovara isključivo na pitanja vezana za Prnjavor, gradske službe, dokumenta, zdravstvo i lokalne događaje.',
+
 
 
         cijene: 'Cijene', cijene_d: 'svakodnevno ažuriranje cijena',
