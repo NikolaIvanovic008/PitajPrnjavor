@@ -472,6 +472,13 @@
     .answer-body ul { margin: 0.4rem 0 0.6rem 1.25rem; }
     .answer-body li { margin-bottom: 0.35rem; }
 
+      #answer, .answer {
+      max-height: none !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+
+
 
 
 
@@ -537,7 +544,7 @@
         <p class="tagline" data-i18n="tagline">Pitanja o gradu, uslugama i događajima na jednom mjestu</p>
 
         <form class="search" id="searchForm" role="search">
-          <textarea id="q" rows="1" maxlength="1200" placeholder="Pitaj Prnjavor ovdje..." data-ph="ph" aria-label="Pitaj Prnjavor"></textarea>
+          <textarea id="q" rows="1" maxlength="5000" placeholder="Pitaj Prnjavor ovdje..." data-ph="ph" aria-label="Pitaj Prnjavor"></textarea>
           <button type="submit" data-i18n="ask">Pitaj</button>
         </form>
         <div class="answer" id="answer" aria-live="polite"><h2 id="answerTitle"></h2><p id="answerText"></p></div>
