@@ -412,8 +412,37 @@
     }
     .demo-note strong { color: var(--text); }
 
-
-
+        /* ---------- AI pretraga: auto-textarea, animacija razmišljanja i formatiranje ---------- */
+    .search textarea {
+      flex: 1; border: 0; background: transparent; color: var(--text);
+      font: inherit; font-size: 1.05rem; outline: 0; resize: none;
+      line-height: 1.45; min-height: 1.55em; max-height: 9.5rem;
+      overflow-y: auto; padding: 0.25rem 0;
+    }
+    .search textarea::placeholder { color: var(--muted); opacity: .75; }
+    .ai-thinking {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      color: var(--blue-soft); font-weight: 600; font-size: 0.96rem;
+    }
+    .ai-dots { display: inline-flex; gap: 4px; }
+    .ai-dots span {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+      animation: aiPulse 1.1s infinite ease-in-out;
+    }
+    .ai-dots span:nth-child(2) { animation-delay: 0.18s; }
+    .ai-dots span:nth-child(3) { animation-delay: 0.36s; }
+    @keyframes aiPulse {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1.15); opacity: 1; }
+    }
+    .answer-body {
+      margin-top: 0.55rem; color: var(--text); line-height: 1.65; font-size: 0.98rem;
+    }
+    .answer-body p { margin-bottom: 0.5rem; }
+    .answer-body p:last-child { margin-bottom: 0; }
+    .answer-body strong { color: var(--gold); }
+    .answer-body ul { margin: 0.4rem 0 0.5rem 1.25rem; }
+    .answer-body li { margin-bottom: 0.25rem; }
 
 
 
@@ -479,7 +508,7 @@
         <p class="tagline" data-i18n="tagline">Pitanja o gradu, uslugama i događajima na jednom mjestu</p>
 
         <form class="search" id="searchForm" role="search">
-          <input type="search" id="q" data-ph="ph" placeholder="Pitaj Prnjavor ovdje..." data-label="inputLabel" aria-label="Postavi pitanje o Prnjavoru" autocomplete="off">
+          <textarea id="q" rows="1" maxlength="1200" placeholder="Pitaj Prnjavor ovdje..." data-ph="ph" aria-label="Pitaj Prnjavor"></textarea>
           <button type="submit" data-i18n="ask">Pitaj</button>
         </form>
         <div class="answer" id="answer" aria-live="polite"><h2 id="answerTitle"></h2><p id="answerText"></p></div>
@@ -1699,62 +1728,149 @@
     document.querySelectorAll('.doc-chk, #docExempt').forEach(el => el.addEventListener('change', updateDocTotal));
 
                          // ---------- Klik na primjer pitanja + zaštita ručne pretrage ----------
+        // ---------- AI Asistent (Gemini Worker) + Primjeri pitanja ----------
+    const AI_WORKER_URL = 'https://workers.dev';
+
     const SAMPLE_ANSWERS = {
       sq1: {
-        sr: { q: 'Koje je radno vrijeme Gradske uprave?', a: 'Gradska uprava Grada Prnjavora (Karađorđeva br. 2) radi radnim danima od 07:00 do 15:00 časova. Pauza je od 10:00 do 10:30 časova. Kontakt centrala: 051/660-588.' },
-        en: { q: 'What are the working hours of City Hall?', a: 'The City Administration of Prnjavor (2 Karađorđeva St.) is open on weekdays from 07:00 to 15:00, with a break from 10:00 to 10:30. Switchboard: 051/660-588.' }
+        sr: { q: 'Koje je radno vrijeme Gradske uprave?', a: 'Gradska uprava Grada Prnjavora (Karađorđeva br. 2) radi radnim danima od **07:00 do 15:00 časova**. Pauza je od **10:00 do 10:30 časova**. Kontakt centrala: **051/660-588**.' },
+        en: { q: 'What are the working hours of City Hall?', a: 'The City Administration of Prnjavor (2 Karađorđeva St.) is open on weekdays from **07:00 to 15:00**, with a break from **10:00 to 10:30**. Switchboard: **051/660-588**.' }
       },
       sq2: {
-        sr: { q: 'Kako izvaditi rodni list u Prnjavoru?', a: 'Izvod iz matične knjige rođenih vadi se u Šalter sali Gradske uprave Prnjavor (Karađorđeva br. 2) uz važeću ličnu kartu. Taksa za unutrašnju upotrebu iznosi 5,00 KM (besplatno za školovanje, PIO i socijalnu zaštitu). Info: 051/660-845.' },
-        en: { q: 'How do I get a birth certificate in Prnjavor?', a: 'Birth certificates are issued at the Citizen Desk in Prnjavor City Hall (2 Karađorđeva St.) with a valid ID card. The domestic fee is 5.00 KM (free for education, pension, and social welfare purposes). Info: 051/660-845.' }
+        sr: { q: 'Kako izvaditi rodni list u Prnjavoru?', a: 'Izvod iz matične knjige rođenih vadi se u **Šalter sali Gradske uprave Prnjavor** (Karađorđeva br. 2) uz važeću ličnu kartu. Taksa za unutrašnju upotrebu iznosi **5,00 KM** (besplatno za školovanje, PIO i socijalnu zaštitu). Info: **051/660-845**.' },
+        en: { q: 'How do I get a birth certificate in Prnjavor?', a: 'Birth certificates are issued at the **Citizen Desk in Prnjavor City Hall** (2 Karađorđeva St.) with a valid ID card. The domestic fee is **5.00 KM** (free for education, pension, and social welfare purposes). Info: **051/660-845**.' }
       },
       sq3: {
-        sr: { q: 'Kome prijaviti kvar na vodovodu?', a: 'Kvarove na vodovodnoj mreži u Prnjavoru možete prijaviti KP „Vodovod“ a.d. na broj 051/655-468 (radnim danima 07–15h), na dežurni telefon 066/587-853 (van radnog vremena) ili putem Vibera na 065/887-885.' },
-        en: { q: 'Who do I call to report a water outage?', a: 'Water supply outages in Prnjavor can be reported to “Vodovod” Prnjavor at 051/655-468 (weekdays 07–15h), the 24/7 on-call number 066/587-853, or via Viber at 065/887-885.' }
+        sr: { q: 'Kome prijaviti kvar na vodovodu?', a: 'Kvarove na vodovodnoj mreži u Prnjavoru možete prijaviti **KP „Vodovod“ a.d.** na broj **051/655-468** (radnim danima 07–15h), na dežurni telefon **066/587-853** (van radnog vremena) ili putem Vibera na **065/887-885**.' },
+        en: { q: 'Who do I call to report a water outage?', a: 'Water supply outages in Prnjavor can be reported to **“Vodovod” Prnjavor** at **051/655-468** (weekdays 07–15h), the 24/7 on-call number **066/587-853**, or via Viber at **065/887-885**.' }
       },
       sq4: {
-        sr: { q: 'Kada je slava grada Prnjavora?', a: 'Krsna slava Grada Prnjavora je Preobraženje Gospodnje, koje se svake godine svečano obilježava 19. avgusta uz liturgiju, litiju kroz grad i kulturni program.' },
-        en: { q: 'When is Prnjavor City Patron Day?', a: 'The official Patron Saint Day (Krsna slava) of the City of Prnjavor is the Feast of the Transfiguration, celebrated annually on August 19 with liturgy, a city procession, and cultural events.' }
+        sr: { q: 'Kada je slava grada Prnjavora?', a: 'Krsna slava Grada Prnjavora je **Preobraženje Gospodnje**, koje se svake godine svečano obilježava **19. avgusta** uz liturgiju, litiju kroz grad i kulturni program.' },
+        en: { q: 'When is Prnjavor City Patron Day?', a: 'The official Patron Saint Day (Krsna slava) of the City of Prnjavor is the **Feast of the Transfiguration**, celebrated annually on **August 19** with liturgy, a city procession, and cultural events.' }
       }
     };
 
-    function showSampleAnswer(key) {
-      const item = SAMPLE_ANSWERS[key];
-      if (!item) return;
-      const data = item[lang] || item.sr;
-      const input = document.querySelector('#q, .search input');
-      const ansBox = document.getElementById('answer');
-
-      if (input) {
-        input.value = data.q;
-        input.dataset.sampleKey = key;
+    function formatAiText(raw) {
+      const esc = raw
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+      const bolded = esc.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      const lines = bolded.split(/\n+/).map(l => l.trim()).filter(Boolean);
+      let html = '';
+      let inList = false;
+      for (const line of lines) {
+        if (/^[-•*]\s+/.test(line)) {
+          if (!inList) { html += '<ul>'; inList = true; }
+          html += `<li>${line.replace(/^[-•*]\s+/, '')}</li>`;
+        } else {
+          if (inList) { html += '</ul>'; inList = false; }
+          html += `<p>${line}</p>`;
+        }
       }
-      if (typeof lastQ !== 'undefined') lastQ = data.q;
-
-      if (ansBox) {
-        ansBox.innerHTML = `<h3>${data.q}</h3><p>${data.a}</p>`;
-        ansBox.classList.add('show', 'open', 'visible');
-        ansBox.hidden = false;
-      }
+      if (inList) html += '</ul>';
+      return html || `<p>${bolded}</p>`;
     }
 
-    // Čim korisnik počne ručno da kuca u polje, briše se sampleKey i vraća standardna pretraga
-    const searchInputEl = document.querySelector('#q, .search input');
-    if (searchInputEl) {
-      searchInputEl.addEventListener('input', () => {
-        searchInputEl.dataset.sampleKey = '';
+    const qField = document.getElementById('q');
+    const searchForm = qField ? qField.closest('form') : null;
+
+
+
+    function autoResizeQ() {
+      if (!qField) return;
+      qField.style.height = 'auto';
+      qField.style.height = Math.min(qField.scrollHeight, 152) + 'px';
+    }
+
+    if (qField) {
+      qField.addEventListener('input', () => {
+        qField.dataset.sampleKey = '';
+        autoResizeQ();
       });
+      qField.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          if (searchForm) searchForm.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+        }
+      });
+    }
+
+    function showSampleAnswer(key) {
+      const item = SAMPLE_ANSWERS[key];
+      if (!item || !ansBox) return;
+      const data = item[lang] || item.sr;
+      if (qField) {
+        qField.value = data.q;
+        qField.dataset.sampleKey = key;
+        autoResizeQ();
+      }
+      if (typeof lastQ !== 'undefined') lastQ = data.q;
+      ansBox.innerHTML = `<h3>${data.q}</h3><div class="answer-body">${formatAiText(data.a)}</div>`;
+      ansBox.classList.add('show', 'open', 'visible');
+      ansBox.hidden = false;
     }
 
     document.querySelectorAll('.sample-chip').forEach(btn => {
       btn.addEventListener('click', () => {
-        const key = btn.getAttribute('data-i18n');
-        showSampleAnswer(key);
+        showSampleAnswer(btn.getAttribute('data-i18n'));
       });
     });
-  </script>
 
+    async function askPitajPrnjavorAI(questionText) {
+      if (!ansBox || !questionText) return;
+      const thinkingText = lang === 'en'
+        ? 'PitajPrnjavor is checking the database and preparing your answer'
+        : 'PitajPrnjavor pretražuje bazu i priprema odgovor';
 
+      ansBox.innerHTML = `
+        <div class="ai-thinking">
+          <span>${thinkingText}</span>
+          <span class="ai-dots"><span></span><span></span><span></span></span>
+        </div>`;
+      ansBox.classList.add('show', 'open', 'visible');
+      ansBox.hidden = false;
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 14000);
+
+      try {
+                const res = await fetch(AI_WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: JSON.stringify({ question: questionText, lang }),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        const data = await res.json();
+
+        if (!res.ok || !data.answer) {
+          throw new Error(data.error || 'AI error');
+        }
+
+        const safeQ = questionText.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        ansBox.innerHTML = `<h3>${safeQ}</h3><div class="answer-body">${formatAiText(data.answer)}</div>`;
+      } catch (err) {
+        clearTimeout(timer);
+        const errMsg = lang === 'en'
+          ? 'The AI service is momentarily busy. Please try again in a few seconds or call City Hall at **051/660-588**.'
+          : 'AI servis je trenutno preopterećen. Pokušajte ponovo za nekoliko sekundi ili pozovite centralu Gradske uprave na **051/660-588**.';
+        ansBox.innerHTML = `<div class="answer-body">${formatAiText(errMsg)}</div>`;
+      }
+    }
+
+    if (searchForm) {
+      searchForm.addEventListener('submit', e => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const text = (qField ? qField.value : '').trim();
+        if (!text) return;
+        if (typeof lastQ !== 'undefined') lastQ = text;
+        if (qField && qField.dataset.sampleKey) {
+          showSampleAnswer(qField.dataset.sampleKey);
+          return;
+        }
+        askPitajPrnjavorAI(text);
+      }, true);
+    }
   </script>
-</body>
-</html>
