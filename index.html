@@ -4630,15 +4630,15 @@ setupVoiceReader(actionsEl, cleanPlain);
             : { cls: 'closed', txt: isEn ? 'Closed (opens 07:00)' : 'Zatvoreno (otvara 07:00h)' };
         }
       },
-      {
+            {
         id: 'tax',
         sr: 'Poreska uprava:',
         en: 'Tax Office:',
         getStatus(day, mins, isEn) {
-          if (day === 'Sat' || day === 'Sun') return { cls: 'closed', txt: isEn ? 'Closed (opens Mon 07:30)' : 'Zatvoreno (pon 07:30h)' };
-          return (mins >= 450 && mins < 930)
-            ? { cls: 'open', txt: isEn ? 'Open until 15:30' : 'Otvoreno (do 15:30h)' }
-            : { cls: 'closed', txt: isEn ? 'Closed (opens 07:30)' : 'Zatvoreno (otvara 07:30h)' };
+          if (day === 'Sat' || day === 'Sun') return { cls: 'closed', txt: isEn ? 'Closed (opens Mon 07:00)' : 'Zatvoreno (pon 07:00h)' };
+          return (mins >= 420 && mins < 900)
+            ? { cls: 'open', txt: isEn ? 'Open until 15:00' : 'Otvoreno (do 15:00h)' }
+            : { cls: 'closed', txt: isEn ? 'Closed (opens 07:00)' : 'Zatvoreno (otvara 07:00h)' };
         }
       }
     ];
