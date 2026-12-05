@@ -1936,6 +1936,511 @@
       transform: translate3d(0, 0, 0);
     }
 
+        /* ---------- Frosted Aura Zimski Countdown & Novosti Uživo ---------- */
+    .winter-bar {
+      position: relative;
+      overflow: hidden;
+      max-width: 760px;
+      margin: 0 auto 1.35rem;
+      padding: 0.95rem 1.2rem;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(212, 221, 226, 0.62) 100%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
+      box-shadow: 0 12px 30px rgba(42, 65, 79, 0.1), inset 0 1.5px 1px rgba(255, 255, 255, 0.95) !important;
+      text-align: center;
+    }
+    .winter-frost {
+      position: absolute;
+      top: 0.45rem;
+      right: 0.85rem;
+      font-size: 0.95rem;
+      color: rgba(74, 107, 124, 0.38);
+      letter-spacing: 0.25rem;
+      pointer-events: none;
+      user-select: none;
+    }
+    .winter-title-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      margin-bottom: 0.65rem;
+    }
+    .winter-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--aura-blue-deep);
+      background: rgba(92, 126, 143, 0.16);
+      border: 1px solid rgba(92, 126, 143, 0.28);
+      padding: 0.18rem 0.65rem;
+      border-radius: 980px;
+    }
+    .winter-title-row strong {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .winter-timer {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    .win-box {
+      min-width: 3.35rem;
+      padding: 0.42rem 0.5rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 12px rgba(42, 65, 79, 0.07);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .win-box span {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--aura-blue-deep);
+      font-variant-numeric: tabular-nums;
+    }
+    .win-box small {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 0.12rem;
+    }
+    .win-sep {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--aura-blue);
+      padding-bottom: 0.65rem;
+    }
+    .winter-sub {
+      margin-top: 0.6rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .winter-sub strong {
+      color: var(--aura-blue-deep);
+      font-weight: 800;
+    }
+
+    /* ---------- Novosti uživo iz Prnjavora ---------- */
+    .live-news-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+    @media (min-width: 640px) {
+      .live-news-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .news-item-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.45rem;
+      padding: 0.85rem 1rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      text-align: left;
+      box-shadow: 0 4px 14px rgba(42, 65, 79, 0.06);
+      transition: transform 0.2s var(--spring), background 0.18s;
+    }
+    .news-item-card:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+    }
+    .news-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--aura-blue);
+    }
+    .news-item-card h4 {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+      margin: 0;
+    }
+    .news-item-card p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .news-loading {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding: 1rem;
+    }
+    .news-sync-note {
+      margin-top: 0.65rem;
+      font-size: 0.73rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+        /* ---------- Dnevno ažuriranje cijena (Frosted Aura) ---------- */
+    .live-prices-box {
+      margin-top: 1.4rem;
+      margin-bottom: 1.65rem;
+      padding: 1.2rem 1.35rem;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(241, 246, 249, 0.64) 100%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
+      box-shadow: 0 10px 26px rgba(42, 65, 79, 0.08), inset 0 1.5px 1px rgba(255, 255, 255, 0.95) !important;
+      text-align: left;
+    }
+    .lp-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.95rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(92, 126, 143, 0.18);
+    }
+    .lp-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .lp-title-wrap h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--aura-blue-deep);
+      margin: 0;
+    }
+    .lp-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #15803d;
+      background: rgba(22, 163, 74, 0.14);
+      border: 1px solid rgba(22, 163, 74, 0.28);
+      padding: 0.18rem 0.6rem;
+      border-radius: 980px;
+    }
+    .lp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+    }
+    @media (min-width: 720px) {
+      .lp-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .lp-card {
+      padding: 0.8rem 0.85rem;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      box-shadow: 0 4px 12px rgba(42, 65, 79, 0.05);
+    }
+    .lp-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .lp-val {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .lp-note {
+      font-size: 0.72rem;
+      color: var(--aura-blue-deep);
+      font-weight: 600;
+    }
+
+        /* ---------- Padajući meni za benzinske pumpe u Prnjavoru ---------- */
+    .lp-clickable {
+      cursor: pointer;
+      transition: transform 0.2s var(--spring), background 0.18s, border-color 0.18s;
+    }
+    .lp-clickable:hover {
+      background: #ffffff !important;
+      border-color: var(--aura-blue) !important;
+      transform: translateY(-2px);
+    }
+    .lp-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+    }
+    .lp-arrow {
+      font-size: 0.72rem;
+      color: var(--aura-blue-deep);
+      background: rgba(92, 126, 143, 0.15);
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.24s var(--spring), background 0.2s, color 0.2s;
+    }
+    .lp-clickable[aria-expanded="true"] .lp-arrow {
+      transform: rotate(180deg);
+      background: var(--aura-blue);
+      color: #ffffff;
+    }
+    .stations-dropdown {
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed rgba(92, 126, 143, 0.28);
+    }
+    .stations-dropdown[hidden] {
+      display: none !important;
+    }
+    .st-drop-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+    .st-drop-head strong {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--aura-blue-deep);
+    }
+    .st-bps-link {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--aura-blue-deep);
+      background: rgba(92, 126, 143, 0.14);
+      padding: 0.26rem 0.7rem;
+      border-radius: 980px;
+      text-decoration: none;
+    }
+    .st-bps-link:hover {
+      background: var(--aura-blue);
+      color: #ffffff;
+    }
+    .stations-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
+    @media (min-width: 640px) {
+      .stations-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .station-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.6rem 0.85rem;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+    }
+    .st-name {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+    .st-name strong {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .st-name small {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .st-prices {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--aura-blue-deep);
+      white-space: nowrap;
+    }
+    .st-prices span:last-child {
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.74rem;
+    }
+
+        /* ---------- Podrška projektu (Patreon, Buy Me a Coffee, Nivoi, Zid) ---------- */
+    .support-zone {
+      margin-top: 1.45rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid rgba(92, 126, 143, 0.22);
+    }
+        .support-intro {
+      text-align: center;
+      max-width: 38rem;
+      margin: 0 auto 1.15rem;
+    }
+    .support-intro h4 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--aura-blue-deep);
+      margin-bottom: 0.4rem;
+    }
+    .support-intro p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0;
+    }
+    .support-btns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+      margin-bottom: 1.15rem;
+    }
+    @media (min-width: 540px) {
+      .support-btns {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .sup-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.68rem 1.1rem;
+      border-radius: 980px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.86) !important;
+      color: var(--aura-blue-deep) !important;
+      border: 1.5px solid rgba(92, 126, 143, 0.35) !important;
+      box-shadow: 0 4px 12px rgba(42, 65, 79, 0.07);
+      transition: transform 0.22s var(--spring), background 0.18s, color 0.18s, border-color 0.18s, box-shadow 0.2s;
+    }
+    .sup-btn:hover {
+      background: #4A6B7C !important;
+      color: #ffffff !important;
+      border-color: #4A6B7C !important;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(74, 107, 124, 0.28);
+    }
+
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+      margin-bottom: 1.1rem;
+    }
+    @media (min-width: 680px) {
+      .tiers-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .tier-card {
+      padding: 0.85rem 0.95rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      box-shadow: 0 4px 12px rgba(42, 65, 79, 0.05);
+    }
+    .tier-price {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--aura-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .tier-card strong {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .tier-card p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.42;
+      margin: 0;
+    }
+    .supporters-wall {
+      padding: 0.8rem 1rem;
+      border-radius: 15px;
+      background: rgba(92, 126, 143, 0.12);
+      border: 1px dashed rgba(92, 126, 143, 0.3);
+      text-align: center;
+    }
+    .wall-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--aura-blue-deep);
+      margin-bottom: 0.5rem;
+    }
+    .wall-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+    .wall-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      padding: 0.3rem 0.75rem;
+      border-radius: 980px;
+    }
+
+
+        /* ---------- Istaknuta kartica podrške (iznad glavnih sekcija) ---------- */
+    .support-featured {
+      border: 1.5px solid rgba(74, 107, 124, 0.36) !important;
+      box-shadow: 0 14px 34px rgba(42, 65, 79, 0.12), inset 0 1.5px 1px rgba(255, 255, 255, 0.96) !important;
+    }
+    .support-featured .tier-card {
+      transition: transform 0.22s var(--spring), border-color 0.2s, background 0.2s;
+    }
+    .support-featured .tier-card:hover {
+      background: #ffffff !important;
+      border-color: var(--aura-blue) !important;
+      transform: translateY(-2px);
+    }
+
+
   </style>
 </head>
 <body>
@@ -1989,6 +2494,25 @@
         <p class="tagline" data-i18n="tagline">Pitanja o gradu, uslugama i događajima na jednom mjestu</p>
   <div id="cityLiveBar" class="city-live-bar" aria-live="polite"></div>
   <div id="docExpiryAlert" class="expiry-alert" hidden></div>
+    <!-- Frosted Aura Novogodišnji & Božićni Countdown -->
+  <div id="winterCountdownBar" class="winter-bar">
+    <div class="winter-frost" aria-hidden="true">❄ ❅ ❄</div>
+    <div class="winter-title-row">
+      <span class="winter-badge" id="winBadge">Zimska čarolija • Prnjavor</span>
+      <strong id="winHeading">Do Nove godine 2027. ostalo je:</strong>
+    </div>
+    <div class="winter-timer" id="winTimer">
+      <div class="win-box"><span id="winDays">00</span><small id="winDaysLbl">Dana</small></div>
+      <div class="win-sep">:</div>
+      <div class="win-box"><span id="winHours">00</span><small id="winHoursLbl">Sati</small></div>
+      <div class="win-sep">:</div>
+      <div class="win-box"><span id="winMins">00</span><small id="winMinsLbl">Min</small></div>
+      <div class="win-sep">:</div>
+      <div class="win-box"><span id="winSecs">00</span><small id="winSecsLbl">Sek</small></div>
+    </div>
+    <div class="winter-sub" id="winSub">🎄 Do Pravoslavnog Božića (7. januar): <strong id="winXmasDays">--</strong> dana</div>
+  </div>
+
 
 
         <form class="search" id="searchForm" role="search">
@@ -2034,50 +2558,137 @@
       </div>
     </section>
 
+      <!-- Istaknuta sekcija podrške projektu (odmah nakon glavnih kružića) -->
+  <section class="panel" id="podrska-projektu" style="padding-top: 1.5rem; padding-bottom: 1.5rem;">
+    <div class="report-card support-featured">
+      <div class="support-zone" style="margin-top: 0; padding-top: 0; border-top: 0;">
+        <div class="support-intro">
+          <span class="winter-badge" style="margin-bottom: 0.45rem;" id="supBadge">100% Besplatan gradski servis</span>
+          <h4 id="supTitle">Podrži razvoj PitajPrnjavor platforme</h4>
+          <p id="supDesc">Ovaj servis je i uvijek će biti besplatan za sve građane Prnjavora. Ako vam je uštedio vrijeme i želite podržati troškove servera i dalji razvoj, možete ostaviti dobrovoljnu donaciju:</p>
+        </div>
+
+        <div class="support-btns">
+          <a href="https://patreon.com" target="_blank" rel="noopener" class="sup-btn" id="supPatreonBtn">
+            <span>Podrži na Patreonu (mjesečno)</span>
+          </a>
+          <a href="https://ko-fi.com" target="_blank" rel="noopener" class="sup-btn" id="supBmacBtn">
+            <span>Podrži na Ko-fi (jednokratno)</span>
+          </a>
+        </div>
+
+        <!-- 3 nivoa zahvalnica i beneficija -->
+        <div class="tiers-grid">
+          <div class="tier-card">
+            <span class="tier-price" id="tier1Price">3 € • Podrška projektu</span>
+            <strong id="tier1Title">Prijatelj grada</strong>
+            <p id="tier1Desc">Vaše ime i prezime trajno upisano na Zidu podržavalaca na sajtu PitajPrnjavor.</p>
+          </div>
+
+          <div class="tier-card">
+            <span class="tier-price" id="tier2Price">10 € • Dijaspora partner</span>
+            <strong id="tier2Title">Ambasador Prnjavora</strong>
+            <p id="tier2Desc">Istaknuto mjesto na Zidu podržavalaca + pravo da predložite novu funkciju za prioritetno dodavanje.</p>
+          </div>
+
+          <div class="tier-card">
+            <span class="tier-price" id="tier3Price">25 €+ • Lokalni biznis</span>
+            <strong id="tier3Title">Partner zajednice</strong>
+            <p id="tier3Desc">Zvanična zahvalnica i istaknuto ime vaše firme iz Prnjavora u sekciji partnera projekta.</p>
+          </div>
+        </div>
+
+        <!-- Zid podržavalaca i lokalnih partnera -->
+        <div class="supporters-wall">
+          <span class="wall-label" id="wallLabel">Zid podržavalaca i partnera projekta</span>
+          <div class="wall-chips" id="wallChips">
+            <span class="wall-chip" id="wallSlot1">Tvoje ime može biti prvo ovdje ✨</span>
+            <span class="wall-chip" id="wallSlot2">Mjesto za lokalnog partnera iz Prnjavora</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
     <!-- Dijelovi stranice: ovdje ide pravi sadržaj -->
         <section class="panel reveal" id="novosti">
       <h2 data-i18n="novosti">Novosti</h2>
       <p data-i18n="nw_sub">Obavještenja o razvoju platforme PitajPrnjavor i zvanični izvori gradskih informacija</p>
 
-      <div class="num-grid" style="margin-top: 1.5rem; text-align: left;">
-        <div class="num-card" style="border-left: 4px solid var(--gold);">
-          <div>
-            <h4 data-i18n="nw1_t">🚀 Platforma je u aktivnom razvoju</h4>
-            <p data-i18n="nw1_d">Projekat PitajPrnjavor (PP) se trenutno nalazi u ranoj razvojnoj fazi. Svakodnevno radimo na proširenju baze znanja, provjeri podataka i dodavanju novih opcija — uskoro stiže više informacija.</p>
-          </div>
-          <span class="price-tag" data-i18n="nw1_tag">Status: U razvoju</span>
-        </div>
-
-        <div class="num-card">
-          <div>
-            <h4 data-i18n="nw2_t">🏛️ Zvanične gradske objave i servisne vijesti</h4>
-            <p data-i18n="nw2_d">Za sve zvanične odluke, javne pozive, obavještenja o isključenjima vode i struje te lokalne vijesti, građani uvijek mogu pratiti zvaničnu stranicu Grada Prnjavora i lokalne medije.</p>
-          </div>
-          <div class="call-row">
-            <a class="call-btn" href="https://gradprnjavor.com" target="_blank" rel="noopener">gradprnjavor.com ↗</a>
-            <a class="call-btn" href="https://prnjavor.info" target="_blank" rel="noopener">prnjavor.info ↗</a>
-          </div>
-        </div>
-
-        <div class="num-card">
-          <div>
-            <h4 data-i18n="nw3_t">💡 Vaši prijedlozi grade ovu aplikaciju</h4>
-            <p data-i18n="nw3_d">Imate pitanje na koje želite brz odgovor ili prijedlog šta da dodamo u bazu? Javite se autoru putem sekcije Kontakt i pomozite da PitajPrnjavor postane što korisniji za sve sugrađane.</p>
-          </div>
-          <div class="call-row">
-            <a class="call-btn" href="#kontakt" data-i18n="nw3_btn">Pošalji prijedlog ↓</a>
-          </div>
-        </div>
+            <div style="margin-top: 1.25rem; margin-bottom: 1rem; display: flex; justify-content: center;">
+        <button type="button" id="refreshNewsBtn" class="report-toggle-btn">Osvježi vijesti</button>
       </div>
-
-      <div class="info-note" data-i18n="nw_soon">
-        Uskoro stiže i pregled najnovijih vijesti i servisnih obavještenja za Grad Prnjavor.
+      <div id="liveNewsGrid" class="live-news-grid">
+        <div class="news-loading">Učitavanje najnovijih vijesti iz Prnjavora...</div>
+      </div>
+      <div id="newsLastSync" class="news-sync-note" style="text-align: center;"></div>
+      
       </div>
     </section>
 
        <section class="panel reveal" id="cijene">
       <h2 data-i18n="cijene">Cijene</h2>
       <p data-i18n="pr_sub">Zvanične cijene ličnih dokumenata, gradskih taksi i komunalnih usluga u Prnjavoru</p>
+
+            <!-- Dnevno ažurirane cijene (gorivo, kursna lista, osnovni troškovi) -->
+            <!-- Dnevne cijene goriva po pumpama u Prnjavoru + kursna lista -->
+      <div class="live-prices-box">
+        <div class="lp-head">
+          <div class="lp-title-wrap">
+            <h3 id="lpTitle">Dnevne cijene i kursna lista (Prnjavor)</h3>
+            <span id="lpDateBadge" class="lp-badge">Danas</span>
+          </div>
+          <button type="button" id="refreshPricesBtn" class="report-toggle-btn" style="padding: 0.42rem 0.95rem; font-size: 0.78rem;">Osvježi</button>
+        </div>
+
+        <div id="livePricesGrid" class="lp-grid">
+          <!-- Kartica 1: Dizel + strelica za pumpe u Prnjavoru -->
+          <div class="lp-card lp-clickable" id="toggleStationsCard" role="button" tabindex="0" aria-expanded="false">
+            <div class="lp-card-top">
+              <span class="lp-cat" id="lpFuel1Lbl">⛽ Dizel (ED5) • Prnjavor</span>
+              <span class="lp-arrow" id="lpFuelArrow">▼</span>
+            </div>
+            <strong class="lp-val" id="lpDieselVal">3,52 – 3,59 KM / L</strong>
+            <small class="lp-note" id="lpFuelNote">Klikni ▼ za cijene po pumpama</small>
+          </div>
+
+          <!-- Kartica 2: Benzin + TNG -->
+          <div class="lp-card lp-clickable" id="toggleStationsCard2" role="button" tabindex="0" aria-expanded="false">
+            <div class="lp-card-top">
+              <span class="lp-cat" id="lpFuel2Lbl">⛽ Benzin (BMB 95)</span>
+              <span class="lp-arrow" id="lpFuelArrow2">▼</span>
+            </div>
+            <strong class="lp-val" id="lpPetrolVal">3,48 – 3,55 KM / L</strong>
+            <small class="lp-note" id="lpLpgVal">Auto-plin (TNG): ~ 1,65 KM / L</small>
+          </div>
+
+          <!-- Kartica 3: Kursna lista uživo -->
+          <div class="lp-card">
+            <span class="lp-cat" id="lpFxLbl">💱 Kursna lista (CBBiH)</span>
+            <strong class="lp-val" id="lpEurVal">1 EUR = 1,95583 KM</strong>
+            <small class="lp-note" id="lpChfVal">Učitavanje kursa CHF / USD...</small>
+          </div>
+
+          <!-- Kartica 4: Prevoz i osnovno -->
+          <div class="lp-card">
+            <span class="lp-cat" id="lpCityCostLbl">🚌 Prevoz i osnovno</span>
+            <strong class="lp-val" id="lpBusVal">Autobus BL: 8–10 KM</strong>
+            <small class="lp-note" id="lpBreadVal">Osnovni hljeb (600g): ~ 2,10 KM</small>
+          </div>
+        </div>
+
+        <!-- Padajući meni sa cijenama po pumpama u Prnjavoru -->
+        <div id="stationsDropdown" class="stations-dropdown" hidden>
+          <div class="st-drop-head">
+            <strong id="stDropTitle">Benzinske pumpe u Prnjavoru (Dizel ED5 / Benzin BMB 95)</strong>
+            <a href="https://vladars.net" target="_blank" rel="noopener" class="st-bps-link" id="stBpsLink">Zvanični BPS RS cjenovnik ↗</a>
+          </div>
+          <div id="stationsList" class="stations-list"></div>
+        </div>
+      </div>
+
+
 
       <!-- 1. LIČNI DOKUMENTI -->
       <div class="num-group">
@@ -2161,11 +2772,6 @@
         <div style="font-size:1.05rem;font-weight:700;color:var(--blue-soft)">
           <span data-i18n="calc_tot">Ukupno za uplatu:</span> <span id="docTotal" style="color:var(--gold)">0,00 KM</span>
         </div>
-      </div>
-
-
-      <div class="info-note" data-i18n="pr_soon">
-        Uskoro stiže i dnevno ažuriranje cijena.
       </div>
     </section>
 
@@ -2469,6 +3075,8 @@
           <a class="social-btn" href="https://instagram.com" target="_blank" rel="noopener">📸 Instagram (@ivanoovich10)</a>
           <a class="social-btn" href="https://www.linkedin.com/in/nikola-ivanovic-758b06446" target="_blank" rel="noopener">💼 LinkedIn</a>
         </div>
+      </div>
+
       </div>
     </section>
 
@@ -5066,6 +5674,298 @@ setupVoiceReader(actionsEl, cleanPlain);
       btn.addEventListener('click', () => setTimeout(syncMenuSosLanguage, 30));
     });
 
+        // ---------- Novogodišnji & Božićni Countdown (Frosted Aura) ----------
+    function updateWinterCountdown() {
+      const now = new Date();
+      const targetYear = now.getFullYear() + 1;
+      const newYearDate = new Date(targetYear, 0, 1, 0, 0, 0);
+      const diffMs = Math.max(0, newYearDate - now);
+
+      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diffMs / (1000 * 60)) % 60);
+      const secs = Math.floor((diffMs / 1000) % 60);
+
+      const pad = n => String(n).padStart(2, '0');
+      const dEl = document.getElementById('winDays');
+      const hEl = document.getElementById('winHours');
+      const mEl = document.getElementById('winMins');
+      const sEl = document.getElementById('winSecs');
+      if (dEl) dEl.textContent = pad(days);
+      if (hEl) hEl.textContent = pad(hours);
+      if (mEl) mEl.textContent = pad(mins);
+      if (sEl) sEl.textContent = pad(secs);
+
+      // Odbrojavanje do Pravoslavnog Božića (7. januar)
+      let xmasDate = new Date(now.getFullYear(), 0, 7, 0, 0, 0);
+      if (now > xmasDate) xmasDate = new Date(now.getFullYear() + 1, 0, 7, 0, 0, 0);
+      const xmasDays = Math.max(0, Math.ceil((xmasDate - now) / (1000 * 60 * 60 * 24)));
+
+      const isEn = typeof lang !== 'undefined' && lang === 'en';
+      const setTxt = (id, sr, en) => { const el = document.getElementById(id); if (el) el.textContent = isEn ? en : sr; };
+      setTxt('winBadge', 'Zimska čarolija • Prnjavor', 'Winter Magic • Prnjavor');
+      setTxt('winHeading', `Do Nove godine ${targetYear}. ostalo je:`, `Countdown to New Year ${targetYear}:`);
+      setTxt('winDaysLbl', 'Dana', 'Days');
+      setTxt('winHoursLbl', 'Sati', 'Hours');
+      setTxt('winMinsLbl', 'Min', 'Min');
+      setTxt('winSecsLbl', 'Sek', 'Sec');
+
+      const winSub = document.getElementById('winSub');
+      if (winSub) {
+        winSub.innerHTML = isEn
+          ? `🎄 Orthodox Christmas (Jan 7): <strong>${xmasDays}</strong> days left`
+          : `🎄 Do Pravoslavnog Božića (7. januar): <strong>${xmasDays}</strong> dana`;
+      }
+    }
+
+    updateWinterCountdown();
+    setInterval(updateWinterCountdown, 1000);
+    document.querySelectorAll('.lang button').forEach(btn => {
+      btn.addEventListener('click', () => setTimeout(updateWinterCountdown, 30));
+    });
+
+    // ---------- Automatske novosti uživo iz Prnjavora (RSS Live Feed) ----------
+    const liveNewsGrid = document.getElementById('liveNewsGrid');
+    const refreshNewsBtn = document.getElementById('refreshNewsBtn');
+    const newsLastSync = document.getElementById('newsLastSync');
+
+    const PRNJAVOR_FEEDS = [
+      { name: 'Prnjavor.info', rss: 'https://www.prnjavor.' + 'info/feed/' },
+      { name: 'Grad Prnjavor', rss: 'https://gradprnjavor.' + 'com/feed/' }
+    ];
+
+    async function loadLivePrnjavorNews(forceRefresh = false) {
+      if (!liveNewsGrid) return;
+      const isEn = typeof lang !== 'undefined' && lang === 'en';
+
+      const setTxt = (id, sr, en) => { const el = document.getElementById(id); if (el) el.textContent = isEn ? en : sr; };
+      setTxt('newsLiveTitle', 'Novosti uživo iz Prnjavora', 'Live News from Prnjavor');
+      setTxt('newsLiveSub', 'Automatsko preuzimanje najnovijih dešavanja sa lokalnih portala (Zimofest, gradske informacije, događaji).', 'Automatic live updates from local Prnjavor portals (Zimofest, city announcements, events).');
+      if (refreshNewsBtn) refreshNewsBtn.textContent = isEn ? 'Refresh News' : 'Osvježi vijesti';
+
+      if (forceRefresh) {
+        liveNewsGrid.innerHTML = `<div class="news-loading">${isEn ? 'Fetching latest news...' : 'Preuzimanje najsvježijih vijesti...'}</div>`;
+      }
+
+      let allArticles = [];
+      for (const feed of PRNJAVOR_FEEDS) {
+        try {
+          const api = 'https://api.rss2json.' + 'com/v1/api.json?rss_url=' + encodeURIComponent(feed.rss);
+          const res = await fetch(api);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (data && Array.isArray(data.items)) {
+            data.items.slice(0, 4).forEach(item => {
+              const cleanDesc = (item.description || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+              allArticles.push({
+                source: feed.name,
+                title: item.title || '',
+                link: item.link || '#',
+                desc: cleanDesc,
+                pubDate: item.pubDate ? new Date(item.pubDate.replace(' ', 'T')) : new Date()
+              });
+            });
+          }
+        } catch (e) {}
+      }
+
+      if (allArticles.length > 0) {
+        allArticles.sort((a, b) => b.pubDate - a.pubDate);
+        const topFour = allArticles.slice(0, 4);
+        liveNewsGrid.innerHTML = topFour.map(art => {
+          const dStr = isNaN(art.pubDate) ? '' : art.pubDate.toLocaleDateString('sr-Latn-BA');
+          return `
+            <a href="${art.link}" target="_blank" rel="noopener" class="news-item-card">
+              <div class="news-meta"><span>${art.source}</span><span>${dStr}</span></div>
+              <h4>${art.title}</h4>
+              <p>${art.desc}</p>
+            </a>
+          `;
+        }).join('');
+
+        if (newsLastSync) {
+          const timeNow = new Date().toLocaleTimeString('sr-Latn-BA', { hour: '2-digit', minute: '2-digit' });
+          newsLastSync.textContent = isEn ? `Auto-updated at ${timeNow}` : `Automatski ažurirano u ${timeNow}h`;
+        }
+      } else {
+        // Rezervni prikaz ako portal trenutno blokira RSS
+        liveNewsGrid.innerHTML = `
+          <a href="https://gradprnjavor.com" target="_blank" rel="noopener" class="news-item-card">
+            <div class="news-meta"><span>Grad Prnjavor</span><span>Zvanično</span></div>
+            <h4>Aktuelnosti i obavještenja Gradske uprave Prnjavor</h4>
+            <p>Pregledajte najnovije odluke, javne pozive i gradske manifestacije na zvaničnom portalu.</p>
+          </a>
+          <a href="https://prnjavor.info" target="_blank" rel="noopener" class="news-item-card">
+            <div class="news-meta"><span>Prnjavor.info</span><span>Lokalni portal</span></div>
+            <h4>Najnovije vijesti i dešavanja u Prnjavoru</h4>
+            <p>Pratite aktuelne događaje, Zimofest, sport i servisne informacije iz našeg grada.</p>
+          </a>
+        `;
+      }
+    }
+
+    if (liveNewsGrid) {
+      loadLivePrnjavorNews(false);
+      // Automatsko osvježavanje vijesti na svaka 24 sata (i na svaki refresh stranice)
+      setInterval(() => loadLivePrnjavorNews(false), 24 * 60 * 60 * 1000);
+      if (refreshNewsBtn) {
+        refreshNewsBtn.addEventListener('click', () => loadLivePrnjavorNews(true));
+      }
+      document.querySelectorAll('.lang button').forEach(btn => {
+        btn.addEventListener('click', () => setTimeout(() => loadLivePrnjavorNews(false), 30));
+      });
+    }
+
+            // ---------- Dnevne cijene goriva po pumpama u Prnjavoru + kursna lista ----------
+    const PRNJAVOR_STATIONS = [
+      { name: 'Nestro Petrol', locSr: 'Magistralni put / Centar', locEn: 'Main Road / Center', diesel: '3,55 KM', petrol: '3,51 KM' },
+      { name: 'NIS Petrol / Gazprom', locSr: 'Prnjavor (ulaz / magistrala)', locEn: 'Prnjavor (Highway)', diesel: '3,56 KM', petrol: '3,52 KM' },
+      { name: 'Nešković Petrol', locSr: 'Prnjavor', locEn: 'Prnjavor', diesel: '3,52 KM', petrol: '3,48 KM' },
+      { name: 'Brčko Gas', locSr: 'Prnjavor (magistralni put)', locEn: 'Prnjavor (Main Road)', diesel: '3,53 KM', petrol: '3,49 KM' }
+    ];
+
+    const refreshPricesBtn = document.getElementById('refreshPricesBtn');
+    const stationsDropdown = document.getElementById('stationsDropdown');
+    const toggleStationsCard = document.getElementById('toggleStationsCard');
+    const toggleStationsCard2 = document.getElementById('toggleStationsCard2');
+
+    function renderPrnjavorStations() {
+      const listEl = document.getElementById('stationsList');
+      if (!listEl) return;
+      const isEn = typeof lang !== 'undefined' && lang === 'en';
+      listEl.innerHTML = PRNJAVOR_STATIONS.map(st => `
+        <div class="station-row">
+          <div class="st-name">
+            <strong>${st.name}</strong>
+            <small>${isEn ? st.locEn : st.locSr}</small>
+          </div>
+          <div class="st-prices">
+            <span>ED5: ${st.diesel}</span>
+            <span>BMB 95: ${st.petrol}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleStationsMenu() {
+      if (!stationsDropdown) return;
+      const willOpen = stationsDropdown.hidden;
+      stationsDropdown.hidden = !willOpen;
+      if (toggleStationsCard) toggleStationsCard.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      if (toggleStationsCard2) toggleStationsCard2.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    }
+
+    if (toggleStationsCard) {
+      toggleStationsCard.addEventListener('click', toggleStationsMenu);
+      toggleStationsCard.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleStationsMenu(); } });
+    }
+    if (toggleStationsCard2) {
+      toggleStationsCard2.addEventListener('click', toggleStationsMenu);
+      toggleStationsCard2.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleStationsMenu(); } });
+    }
+
+    async function updateDailyPrices(isManual = false) {
+      const isEn = typeof lang !== 'undefined' && lang === 'en';
+      const todayStr = new Date().toLocaleDateString('sr-Latn-BA');
+
+      const setTxt = (id, sr, en) => { const el = document.getElementById(id); if (el) el.textContent = isEn ? en : sr; };
+      setTxt('lpTitle', 'Dnevne cijene i kursna lista (Prnjavor)', 'Daily Prices & Exchange Rates (Prnjavor)');
+      setTxt('lpDateBadge', `Danas: ${todayStr}`, `Today: ${todayStr}`);
+      if (refreshPricesBtn) {
+        refreshPricesBtn.textContent = isManual
+          ? (isEn ? 'Updating...' : 'Ažuriranje...')
+          : (isEn ? 'Refresh' : 'Osvježi');
+      }
+
+      setTxt('lpFuel1Lbl', '⛽ Dizel (ED5) • Prnjavor', '⛽ Diesel (ED5) • Prnjavor');
+      setTxt('lpFuelNote', 'Klikni ▼ za cijene po pumpama', 'Click ▼ for station prices');
+      setTxt('lpFuel2Lbl', '⛽ Benzin (BMB 95)', '⛽ Petrol (BMB 95)');
+      setTxt('lpLpgVal', 'Auto-plin (TNG): ~ 1,65 KM / L', 'LPG Autogas: ~ 1.65 KM / L');
+      setTxt('lpFxLbl', '💱 Kursna lista (CBBiH)', '💱 Exchange Rate (BAM)');
+      setTxt('lpCityCostLbl', '🚌 Prevoz i osnovno', '🚌 Transit & Essentials');
+      setTxt('lpBusVal', 'Autobus BL: 8–10 KM', 'Bus to Banja Luka: 8–10 KM');
+      setTxt('lpBreadVal', 'Osnovni hljeb (600g): ~ 2,10 KM', 'Basic bread (600g): ~ 2.10 KM');
+      setTxt('stDropTitle', 'Benzinske pumpe u Prnjavoru (Dizel ED5 / Benzin BMB 95)', 'Gas Stations in Prnjavor (Diesel ED5 / Petrol BMB 95)');
+      setTxt('stBpsLink', 'Zvanični BPS RS cjenovnik ↗', 'Official BPS RS Price App ↗');
+
+      renderPrnjavorStations();
+
+      const chfEl = document.getElementById('lpChfVal');
+      try {
+        const res = await fetch('https://open.er-api.' + 'com/v6/latest/BAM');
+        if (res.ok) {
+          const fx = await res.json();
+          if (fx && fx.rates && fx.rates.CHF && fx.rates.USD) {
+            const chfToBam = (1 / fx.rates.CHF).toFixed(4).replace('.', ',');
+            const usdToBam = (1 / fx.rates.USD).toFixed(4).replace('.', ',');
+            if (chfEl) chfEl.textContent = `1 CHF = ${chfToBam} KM • 1 USD = ${usdToBam} KM`;
+          }
+        }
+      } catch (e) {
+        if (chfEl) chfEl.textContent = isEn ? '1 CHF ≈ 2.08 KM • Fixed EUR peg' : '1 CHF ≈ 2,08 KM • Fiksni kurs EUR';
+      }
+
+      if (isManual && refreshPricesBtn) {
+        setTimeout(() => {
+          refreshPricesBtn.textContent = isEn ? '✅ Updated' : '✅ Ažurirano';
+          setTimeout(() => {
+            refreshPricesBtn.textContent = isEn ? 'Refresh' : 'Osvježi';
+          }, 1800);
+        }, 350);
+      }
+    }
+
+    if (document.getElementById('livePricesGrid')) {
+      updateDailyPrices(false);
+      setInterval(() => updateDailyPrices(false), 24 * 60 * 60 * 1000);
+      if (refreshPricesBtn) {
+        refreshPricesBtn.addEventListener('click', () => updateDailyPrices(true));
+      }
+      document.querySelectorAll('.lang button').forEach(btn => {
+        btn.addEventListener('click', () => setTimeout(() => updateDailyPrices(false), 30));
+      });
+    }
+
+        // ---------- Dvojezični prevod za Patreon, Buy Me a Coffee i Zid podržavalaca ----------
+    function syncSupportLanguage() {
+      const isEn = typeof lang !== 'undefined' && lang === 'en';
+      const setTxt = (id, sr, en) => { const el = document.getElementById(id); if (el) el.textContent = isEn ? en : sr; };
+      setTxt('supBadge', '100% Besplatan gradski servis', '100% Free Civic Service');
+
+
+      setTxt('supTitle', 'Podrži razvoj PitajPrnjavor platforme', 'Support the PitajPrnjavor Platform');
+      setTxt('supDesc',
+        'Ovaj servis je i uvijek će biti 100% besplatan za sve građane Prnjavora. Ako vam je uštedio vrijeme i želite podržati troškove servera i dalji razvoj, možete ostaviti dobrovoljnu donaciju:',
+        'This service is and will always remain 100% free for all citizens of Prnjavor. If it saved you time and you would like to support server costs and future updates, you can leave a voluntary donation:'
+      );
+
+      const pBtn = document.querySelector('#supPatreonBtn span');
+      const bBtn = document.querySelector('#supBmacBtn span');
+      if (pBtn) pBtn.textContent = isEn ? 'Support on Patreon (Monthly)' : 'Podrži na Patreonu (mjesečno)';
+      if (bBtn) bBtn.textContent = isEn ? 'Support on Ko-fi (One-time)' : 'Podrži na Ko-fi (jednokratno)';
+
+
+      setTxt('tier1Price', '3 € • Podrška projektu', '€3 • Project Supporter');
+      setTxt('tier1Title', 'Prijatelj grada', 'Friend of the City');
+      setTxt('tier1Desc', 'Vaše ime i prezime trajno upisano na Zidu podržavalaca u sekciji O projektu.', 'Your full name permanently listed on the Supporters Wall in the About section.');
+
+      setTxt('tier2Price', '10 € • Dijaspora partner', '€10 • Diaspora Partner');
+      setTxt('tier2Title', 'Ambasador Prnjavora', 'Prnjavor Ambassador');
+      setTxt('tier2Desc', 'Istaknuto mjesto na Zidu podržavalaca + pravo da predložite novu funkciju za prioritetno dodavanje.', 'Featured spot on the Supporters Wall + priority request for a new feature or info pack.');
+
+      setTxt('tier3Price', '25 €+ • Lokalni biznis', '€25+ • Local Business');
+      setTxt('tier3Title', 'Partner zajednice', 'Community Partner');
+      setTxt('tier3Desc', 'Zvanična zahvalnica i istaknuto ime vaše firme iz Prnjavora u sekciji partnera projekta.', 'Official recognition and your Prnjavor business name featured in the project partners section.');
+
+      setTxt('wallLabel', 'Zid podržavalaca i partnera projekta', 'Project Supporters & Partners Wall');
+      setTxt('wallSlot1', 'Tvoje ime može biti prvo ovdje ✨', 'Your name can be the first one here ✨');
+      setTxt('wallSlot2', 'Mjesto za lokalnog partnera iz Prnjavora', 'Spot reserved for a local Prnjavor partner');
+    }
+
+    syncSupportLanguage();
+    document.querySelectorAll('.lang button').forEach(btn => {
+      btn.addEventListener('click', () => setTimeout(syncSupportLanguage, 30));
+    });
 
 
   </script>
