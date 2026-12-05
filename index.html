@@ -1279,6 +1279,663 @@
       line-height: 1.4;
     }
 
+        /* ==========================================================================
+       60 FPS MOBILE HARDWARE ACCELERATION + UKLANJANJE PLAVOG TAP OKVIRA
+       ========================================================================== */
+
+    /* 1. Uklanja plavi kvadrat prilikom dodira na telefonu (Android / iPhone) */
+    *, *::before, *::after {
+      -webkit-tap-highlight-color: transparent !important;
+    }
+    button, a, select, input, textarea {
+      touch-action: manipulation;
+    }
+
+    /* 2. Glatka GPU animacija samo na transform i opacity (bez skupog filter: blur) */
+    .js .reveal {
+      filter: none !important;
+      will-change: transform, opacity;
+      transition:
+        opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .js .reveal.in {
+      opacity: 1 !important;
+      transform: translate3d(0, 0, 0) !important;
+    }
+
+    .logo, h1, .tagline, .city-live-bar, .search, .demo-guide, .shortcuts {
+      filter: none !important;
+    }
+
+    /* 3. Na telefonima i tabletima: stakleni izgled preko gradijenta bez opterećenja GPU-a */
+    @media (max-width: 900px) {
+      body {
+        background-attachment: scroll !important;
+      }
+
+      /* Umjesto 5 ogromnih blur(75px) kugli koje guše mobilni GPU, koristimo brzi statični GPU sloj */
+      .liquid-ambient .orb {
+        animation: none !important;
+        filter: blur(45px) !important;
+        opacity: 0.45 !important;
+      }
+      .orb-3, .orb-4, .orb-5 {
+        display: none !important;
+      }
+
+      /* Zaglavlje i pop-up zadržavaju pravi blur, a 30+ kartica dobija brzi mliječni glass efekat */
+      header {
+        backdrop-filter: blur(14px) !important;
+        -webkit-backdrop-filter: blur(14px) !important;
+      }
+
+      .search,
+      .answer.show,
+      .demo-guide,
+      .circle,
+      .info-card,
+      .num-card,
+      .cal-box,
+      .exempt-box,
+      .author-box,
+      .report-card,
+      .live-pill,
+      .sample-chip,
+      .act-btn,
+      .lang button,
+      .menu-btn,
+      .dia-item {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.74) 0%,
+          rgba(240, 245, 248, 0.62) 100%
+        ) !important;
+      }
+
+      /* Zadržava aktivna dugmad u punoj Frosted Aura boji */
+      .lang button[aria-pressed="true"],
+      .search button[type="submit"],
+      .report-toggle-btn,
+      .rep-submit-btn,
+      .hol-close {
+        background: #4A6B7C !important;
+        color: #ffffff !important;
+      }
+
+      /* Ubrzava otvaranje centralnih pop-up prozora bez lag-a */
+      .hol-modal {
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+        transition: opacity 0.2s ease, visibility 0.2s ease !important;
+      }
+      .hol-card {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(246, 249, 251, 0.96) !important;
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      }
+    }
+
+        /* ---------- Nova Ideja 1: Kontrolna lista dokumenata ---------- */
+    .doc-checklist {
+      margin-top: 1.05rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(92, 126, 143, 0.28);
+      box-shadow: 0 6px 18px rgba(42, 65, 79, 0.06);
+    }
+    .doc-cl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid rgba(92, 126, 143, 0.18);
+    }
+    .doc-cl-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--aura-blue-deep);
+    }
+    .doc-cl-total {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--aura-blue);
+      padding: 0.22rem 0.65rem;
+      border-radius: 980px;
+    }
+    .doc-cl-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .doc-cl-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--text);
+      cursor: pointer;
+      padding: 0.32rem 0.45rem;
+      border-radius: 10px;
+      transition: background 0.15s ease;
+    }
+    .doc-cl-item:hover {
+      background: rgba(92, 126, 143, 0.1);
+    }
+    .doc-cl-item input[type="checkbox"] {
+      width: 1.05rem;
+      height: 1.05rem;
+      accent-color: var(--aura-blue);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .doc-cl-item.checked span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+        /* ---------- Nova Ideja 2: Instant GPS Navigacija ---------- */
+    .nav-route-bar {
+      margin-top: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.65rem 0.95rem;
+      border-radius: 14px;
+      background: rgba(92, 126, 143, 0.14);
+      border: 1px solid rgba(92, 126, 143, 0.28);
+    }
+    .nav-route-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      text-align: left;
+    }
+    .nav-route-info strong {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--aura-blue-deep);
+    }
+    .nav-route-info span {
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+    .nav-route-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 980px;
+      background: var(--aura-blue);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(74, 107, 124, 0.25);
+      transition: transform 0.2s var(--spring), background 0.18s;
+    }
+    .nav-route-btn:hover {
+      background: var(--aura-blue-deep);
+      transform: translateY(-1px);
+    }
+
+        /* ---------- Nova Ideja 3: Kalkulator taksi i uplatnica ---------- */
+    .calc-body {
+      margin-top: 0.9rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid rgba(92, 126, 143, 0.2);
+    }
+    .calc-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      max-height: 14.5rem;
+      overflow-y: auto;
+      padding-right: 0.2rem;
+    }
+    .calc-check {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem;
+      padding: 0.52rem 0.75rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      font-size: 0.83rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .calc-check input[type="checkbox"] {
+      width: 1rem;
+      height: 1rem;
+      accent-color: var(--aura-blue);
+      flex-shrink: 0;
+    }
+    .calc-check span {
+      flex: 1;
+      text-align: left;
+    }
+    .calc-p {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--aura-blue-deep);
+      white-space: nowrap;
+    }
+    .calc-summary {
+      margin-top: 0.85rem;
+      padding: 0.8rem 0.95rem;
+      border-radius: 14px;
+      background: rgba(92, 126, 143, 0.14);
+      border: 1px solid rgba(92, 126, 143, 0.28);
+    }
+    .calc-total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    .calc-total-row strong {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--aura-blue-deep);
+    }
+    .calc-slip {
+      margin-top: 0.4rem;
+      font-size: 0.77rem;
+      line-height: 1.45;
+      color: var(--muted);
+      text-align: left;
+    }
+
+        /* ---------- Nova Ideja 4: Privatni podsjetnik za dokumenta ---------- */
+    .expiry-alert {
+      max-width: 760px;
+      margin: 0 auto 1.25rem;
+      padding: 0.65rem 1.05rem;
+      border-radius: 16px;
+      background: rgba(217, 119, 6, 0.14);
+      border: 1px solid rgba(217, 119, 6, 0.42);
+      color: #78350f;
+      font-size: 0.83rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      text-align: left;
+    }
+    .expiry-alert[hidden] {
+      display: none !important;
+    }
+    .expiry-alert button {
+      background: #b45309;
+      color: #ffffff;
+      border: 0;
+      border-radius: 980px;
+      padding: 0.35rem 0.85rem;
+      font: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .rem-list {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(92, 126, 143, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .rem-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.8rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      font-size: 0.83rem;
+    }
+    .rem-item-info {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+    .rem-item-info strong {
+      color: var(--aura-blue-deep);
+      font-weight: 800;
+    }
+    .rem-item-info span {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .rem-del-btn {
+      background: rgba(217, 72, 72, 0.14);
+      color: #b82e2e;
+      border: 1px solid rgba(217, 72, 72, 0.3);
+      border-radius: 980px;
+      padding: 0.28rem 0.65rem;
+      font: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+        /* ---------- Nova Ideja 5: Dnevni gradski bilten ---------- */
+    .bul-wrap {
+      margin-top: 0.95rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid rgba(92, 126, 143, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .bul-highlight {
+      padding: 0.9rem 1.05rem;
+      border-radius: 16px;
+      background: rgba(92, 126, 143, 0.15);
+      border: 1px solid rgba(92, 126, 143, 0.32);
+      text-align: left;
+    }
+    .bul-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      background: var(--aura-blue);
+      padding: 0.2rem 0.65rem;
+      border-radius: 980px;
+      margin-bottom: 0.4rem;
+    }
+    .bul-highlight h5 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--aura-blue-deep);
+      margin-bottom: 0.2rem;
+    }
+    .bul-highlight p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .bul-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      text-align: left;
+    }
+    .bul-row-info {
+      display: flex;
+      flex-direction: column;
+    }
+    .bul-row-info strong {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .bul-row-info span {
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+    .bul-ask-btn {
+      background: rgba(92, 126, 143, 0.14);
+      color: var(--aura-blue-deep);
+      border: 1px solid rgba(92, 126, 143, 0.3);
+      border-radius: 980px;
+      padding: 0.35rem 0.75rem;
+      font: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .bul-ask-btn:hover {
+      background: var(--aura-blue);
+      color: #ffffff;
+    }
+
+        /* ---------- Legendary Ideja 1: A+ Režim za starije i visok kontrast ---------- */
+    .a11y-btn {
+      font-weight: 800 !important;
+      letter-spacing: -0.02em;
+      min-width: 2.35rem;
+      padding: 0.25rem 0.65rem !important;
+    }
+    .a11y-btn[aria-pressed="true"] {
+      background: #1A242B !important;
+      border-color: #1A242B !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 12px rgba(26, 36, 43, 0.28) !important;
+    }
+
+    html.large-text {
+      font-size: 124% !important;
+    }
+    html.large-text body {
+      --text: #0B1217;
+      --muted: #24333D;
+    }
+    html.large-text .info-card,
+    html.large-text .num-card,
+    html.large-text .report-card,
+    html.large-text .answer.show,
+    html.large-text .demo-guide,
+    html.large-text .cal-box,
+    html.large-text .exempt-box,
+    html.large-text .author-box {
+      background: rgba(255, 255, 255, 0.92) !important;
+      border-color: rgba(44, 70, 84, 0.35) !important;
+    }
+    html.large-text .call-btn,
+    html.large-text .act-btn,
+    html.large-text .sample-chip,
+    html.large-text .followup-pill {
+      padding-top: 0.62rem !important;
+      padding-bottom: 0.62rem !important;
+      font-size: 0.95rem !important;
+    }
+
+        /* ---------- Legendary Ideja 2: Glasovni čitač odgovora ---------- */
+    .act-btn.speaking {
+      background: var(--aura-blue) !important;
+      color: #ffffff !important;
+      border-color: var(--aura-blue) !important;
+      box-shadow: 0 4px 14px rgba(74, 107, 124, 0.35) !important;
+    }
+
+        /* ---------- Legendary Ideja 3: Hitni SOS Panel u hamburger meniju ---------- */
+    .menu-sos-box {
+      padding: 0.55rem 0.6rem 0.65rem;
+      margin-bottom: 0.45rem;
+      border-radius: 13px;
+      background: rgba(217, 72, 72, 0.11);
+      border: 1px solid rgba(217, 72, 72, 0.28);
+    }
+    .menu-sos-lbl {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #a62626;
+      margin-bottom: 0.4rem;
+      text-align: center;
+    }
+    .menu-sos-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.35rem;
+    }
+    .menu-sos-btn {
+      display: flex !important;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.4rem 0.25rem !important;
+      border-radius: 10px !important;
+      background: rgba(255, 255, 255, 0.85) !important;
+      border: 1px solid rgba(217, 72, 72, 0.25) !important;
+      text-align: center;
+      line-height: 1.15;
+      transition: transform 0.2s var(--spring), background 0.18s, color 0.18s !important;
+    }
+    .menu-sos-btn strong {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #b82e2e;
+    }
+    .menu-sos-btn span {
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 0.12rem;
+    }
+    .menu-sos-btn:hover {
+      background: #dc2626 !important;
+      border-color: #dc2626 !important;
+      transform: scale(1.04);
+    }
+    .menu-sos-btn:hover strong,
+    .menu-sos-btn:hover span {
+      color: #ffffff !important;
+    }
+
+        /* ==========================================================================
+       LOCKED 60–120 FPS ENGINE (DESKTOP + MOBILE)
+       ========================================================================== */
+
+    /* 1. Zamjena 5 teških blur(75px) kugli jednim ultra-brzim GPU gradijent slojem */
+    .liquid-ambient {
+      transform: translateZ(0);
+      backface-visibility: hidden;
+    }
+    .liquid-ambient .orb {
+      filter: blur(42px) !important;
+      animation: floatAuraFast 18s ease-in-out infinite alternate !important;
+      will-change: transform;
+    }
+    .orb-3, .orb-4, .orb-5 {
+      display: none !important;
+    }
+    @keyframes floatAuraFast {
+      0%   { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(28px, -22px, 0); }
+    }
+
+    /* 2. Pravi backdrop-filter ostaje samo na glavnim slojevima (Header, Search, Modal),
+          dok 40+ kartica koristi brzi mliječni Frosted Aura glass bez GPU zagušenja */
+    header {
+      backdrop-filter: blur(16px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+      transform: translateZ(0);
+    }
+
+    .search {
+      backdrop-filter: blur(18px) saturate(165%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
+      transform: translateZ(0);
+    }
+
+    .hol-modal {
+      backdrop-filter: blur(10px) !important;
+      -webkit-backdrop-filter: blur(10px) !important;
+    }
+
+    .answer.show,
+    .demo-guide,
+    .circle,
+    .info-card,
+    .num-card,
+    .cal-box,
+    .exempt-box,
+    .author-box,
+    .report-card,
+    .live-pill,
+    .sample-chip,
+    .act-btn,
+    .lang button,
+    .menu-btn,
+    .dia-item,
+    .hol-card,
+    .menu,
+    .doc-checklist,
+    .source-verify,
+    .calc-check,
+    .rem-item,
+    .bul-row {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.76) 0%,
+        rgba(241, 246, 249, 0.64) 100%
+      ) !important;
+      box-shadow:
+        0 10px 26px rgba(42, 65, 79, 0.08),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.92) !important;
+      transform: translateZ(0);
+    }
+
+    /* Aktivna dugmad zadržavaju punu Frosted Aura boju */
+    .lang button[aria-pressed="true"],
+    .search button[type="submit"],
+    .report-toggle-btn,
+    .rep-submit-btn,
+    .hol-close,
+    .nav-route-btn {
+      background: #4A6B7C !important;
+      color: #ffffff !important;
+    }
+
+    /* 3. Pretraživač iscrtava donje sekcije tek kad korisnik skroluje blizu njih (60 FPS skrol) */
+    .panel {
+      content-visibility: auto;
+      contain-intrinsic-size: 1px 420px;
+    }
+
+    /* 4. Čiste 60 FPS GPU animacije bez ikakvog trzanja */
+    .info-card,
+    .num-card,
+    .circle,
+    .report-card,
+    .live-pill,
+    .sample-chip,
+    .act-btn,
+    .followup-pill,
+    .dia-item {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease !important;
+    }
+
+    .js .reveal {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+    .js .reveal.in {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
   </style>
 </head>
 <body>
@@ -1298,6 +1955,15 @@
     <div class="menu-wrap">
       <button class="menu-btn" id="menuBtn" data-label="menu" aria-label="Meni" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <ul class="menu" id="menu">
+                <li class="menu-sos-box">
+          <span class="menu-sos-lbl" id="menuSosLbl">HITNI POZIVI (0–24h)</span>
+          <div class="menu-sos-row">
+            <a href="tel:124" class="menu-sos-btn" title="Hitna pomoć Prnjavor"><strong>124</strong><span id="sos124Lbl">Hitna</span></a>
+            <a href="tel:123" class="menu-sos-btn" title="Vatrogasci Prnjavor"><strong>123</strong><span id="sos123Lbl">Vatrogasci</span></a>
+            <a href="tel:122" class="menu-sos-btn" title="Policija Prnjavor"><strong>122</strong><span id="sos122Lbl">Policija</span></a>
+          </div>
+        </li>
+
         <li><a href="#kontakt" data-i18n="kontakt">Kontakt</a></li>
         <li><a href="#informacije" data-i18n="informacije">Informacije</a></li>
         <li><a href="#sponzori" data-i18n="sponzori">Sponzori</a></li>
@@ -1305,6 +1971,7 @@
     </div>
 
     <div class="lang" role="group" data-label="langLabel" aria-label="Odabir jezika">
+      <button type="button" id="a11ySizeBtn" class="a11y-btn" aria-pressed="false" title="Uvećaj slova i kontrast" aria-label="Uvećaj slova i kontrast">A+</button>
       <button type="button" data-lang="sr" aria-pressed="true">SRP</button>
       <button type="button" data-lang="en" aria-pressed="false">ENG</button>
     </div>
@@ -1321,6 +1988,8 @@
         <h1>Pitaj Prnjavor</h1>
         <p class="tagline" data-i18n="tagline">Pitanja o gradu, uslugama i događajima na jednom mjestu</p>
   <div id="cityLiveBar" class="city-live-bar" aria-live="polite"></div>
+  <div id="docExpiryAlert" class="expiry-alert" hidden></div>
+
 
         <form class="search" id="searchForm" role="search">
           <textarea id="q" rows="1" maxlength="5000" placeholder="Pitaj Prnjavor ovdje..." data-ph="ph" aria-label="Pitaj Prnjavor"></textarea>
@@ -1831,6 +2500,166 @@
 
     <section class="panel reveal" id="sponzori"><h2 data-i18n="sponzori">Sponzori</h2><p data-i18n="soon">Sadržaj za ovaj dio stiže uskoro.</p></section>
   </main>
+
+    <section class="panel" id="gradski-bilten" style="padding-top: 2rem; padding-bottom: 0.5rem;">
+    <div class="report-card">
+      <div class="report-head">
+        <div class="report-title-wrap">
+          <h3 id="bulTitle">Gradski puls i sljedeći praznik u Prnjavoru</h3>
+          <p id="bulSub">Odbrojavanje do narednog neradnog dana, gradskih manifestacija i servisnih najava.</p>
+        </div>
+        <button type="button" id="openBulBtn" class="report-toggle-btn">Otvori bilten</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Centralni Liquid Glass Pop-up za Gradski bilten -->
+  <div id="bulModal" class="hol-modal" role="dialog" aria-modal="true" aria-labelledby="bulModalTitle">
+    <div class="hol-card rep-modal-card">
+      <div class="rep-modal-top">
+        <h4 id="bulModalTitle">Dnevni gradski bilten — Prnjavor</h4>
+        <button type="button" id="closeBulBtn" class="rep-x-btn" aria-label="Zatvori">✕</button>
+      </div>
+      <p id="bulModalDesc" class="rep-modal-sub">Pregled predstojećih neradnih dana, manifestacija i servisnih informacija:</p>
+
+      <div id="bulContent" class="bul-wrap"></div>
+    </div>
+  </div>
+
+
+    <section class="panel" id="podsjetnik-dokumenata" style="padding-top: 2rem; padding-bottom: 0.5rem;">
+    <div class="report-card">
+      <div class="report-head">
+        <div class="report-title-wrap">
+          <h3 id="remTitle">Moj podsjetnik za dokumenta i registraciju</h3>
+          <p id="remSub">Sačuvajte datume isteka lične karte, pasoša, vozačke ili registracije — 100% privatno u vašem telefonu.</p>
+        </div>
+        <button type="button" id="openRemBtn" class="report-toggle-btn">Podesi podsjetnik</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Centralni Liquid Glass Pop-up za Podsjetnik dokumenata -->
+  <div id="remModal" class="hol-modal" role="dialog" aria-modal="true" aria-labelledby="remModalTitle">
+    <div class="hol-card rep-modal-card">
+      <div class="rep-modal-top">
+        <h4 id="remModalTitle">Podsjetnik za dokumenta</h4>
+        <button type="button" id="closeRemBtn" class="rep-x-btn" aria-label="Zatvori">✕</button>
+      </div>
+      <p id="remModalDesc" class="rep-modal-sub">Podaci se čuvaju isključivo lokalno u vašem pretraživaču (bez slanja na internet).</p>
+
+      <form id="remForm" class="report-form">
+        <div class="report-grid">
+          <div class="rep-field">
+            <label for="remDocType" id="remTypeLbl">Dokument / Vozilo</label>
+            <select id="remDocType">
+              <option value="lk">Lična karta</option>
+              <option value="pasos">Pasoš</option>
+              <option value="vozacka">Vozačka dozvola</option>
+              <option value="registracija">Registracija vozila</option>
+            </select>
+          </div>
+          <div class="rep-field">
+            <label for="remDate" id="remDateLbl">Datum isteka</label>
+            <input type="date" id="remDate" required />
+          </div>
+        </div>
+
+        <div class="report-actions" style="margin-top: 0.85rem; display: block;">
+          <button type="submit" class="rep-submit-btn" id="remSaveBtn" style="width: 100%; display: block; text-align: center;">Sačuvaj datum u telefonu</button>
+        </div>
+      </form>
+
+      <div id="remSavedList" class="rem-list"></div>
+    </div>
+  </div>
+
+
+    <section class="panel" id="kalkulator-taksi" style="padding-top: 2rem; padding-bottom: 0.5rem;">
+    <div class="report-card">
+      <div class="report-head">
+        <div class="report-title-wrap">
+          <h3 id="calcTitle">Kalkulator taksi i uplatnica</h3>
+          <p id="calcSub">Izračunajte ukupan trošak dokumenata i provjerite oslobađanje od opštinskih taksi.</p>
+        </div>
+        <button type="button" id="openCalcBtn" class="report-toggle-btn">Izračunaj taksu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Centralni Liquid Glass Pop-up za Kalkulator taksi i uplatnica -->
+  <div id="calcModal" class="hol-modal" role="dialog" aria-modal="true" aria-labelledby="calcModalTitle">
+    <div class="hol-card rep-modal-card">
+      <div class="rep-modal-top">
+        <h4 id="calcModalTitle">Kalkulator taksi i uplatnica</h4>
+        <button type="button" id="closeCalcBtn" class="rep-x-btn" aria-label="Zatvori">✕</button>
+      </div>
+      <p id="calcModalDesc" class="rep-modal-sub">Označite dokumenta i vaš status za tačan obračun u KM:</p>
+
+      <div class="calc-body">
+        <div class="calc-items" id="calcItemsList">
+          <label class="calc-check">
+            <input type="checkbox" data-price="2" data-type="municipal" data-name-sr="Rodni / vjenčani list (domaći)" data-name-en="Birth / Marriage Certificate (Domestic)">
+            <span id="cItem1">Rodni ili vjenčani list (domaći obrazac)</span>
+            <strong class="calc-p" data-base="2">2 KM</strong>
+          </label>
+          <label class="calc-check">
+            <input type="checkbox" data-price="15" data-type="municipal" data-name-sr="Internacionalni izvod (za inostranstvo)" data-name-en="International Certificate (Abroad)">
+            <span id="cItem2">Internacionalni izvod iz matične knjige</span>
+            <strong class="calc-p" data-base="15">15 KM</strong>
+          </label>
+          <label class="calc-check">
+            <input type="checkbox" data-price="5" data-type="municipal" data-name-sr="Uvjerenje o državljanstvu" data-name-en="Citizenship Certificate">
+            <span id="cItem3">Uvjerenje o državljanstvu</span>
+            <strong class="calc-p" data-base="5">5 KM</strong>
+          </label>
+          <label class="calc-check">
+            <input type="checkbox" data-price="2" data-type="municipal" data-name-sr="Ovjera potpisa / prepisa (po primjerku)" data-name-en="Signature / Copy Verification">
+            <span id="cItem4">Ovjera potpisa ili prepisa u Šalter sali</span>
+            <strong class="calc-p" data-base="2">2 KM</strong>
+          </label>
+          <label class="calc-check">
+            <input type="checkbox" data-price="18" data-type="republic" data-name-sr="Lična karta (MUP RS)" data-name-en="ID Card (Ministry of Interior)">
+            <span id="cItem5">Lična karta (MUP RS — PS Prnjavor)</span>
+            <strong class="calc-p" data-base="18">18 KM</strong>
+          </label>
+          <label class="calc-check">
+            <input type="checkbox" data-price="50" data-type="republic" data-name-sr="Pasoš — redovni postupak (MUP RS)" data-name-en="Passport — Regular (Ministry of Interior)">
+            <span id="cItem6">Pasoš — redovni postupak (MUP RS)</span>
+            <strong class="calc-p" data-base="50">50 KM</strong>
+          </label>
+          <label class="calc-check">
+            <input type="checkbox" data-price="60" data-type="republic" data-name-sr="Vozačka dozvola (MUP RS)" data-name-en="Driver License (Ministry of Interior)">
+            <span id="cItem7">Vozačka dozvola (MUP RS)</span>
+            <strong class="calc-p" data-base="60">60 KM</strong>
+          </label>
+        </div>
+
+        <div class="rep-field" style="margin-top: 0.85rem;">
+          <label for="calcStatus" id="calcStatusLbl">Status podnosioca (oslobođenje od gradske takse)</label>
+          <select id="calcStatus">
+            <option value="none">Standardni građanin (puna cijena)</option>
+            <option value="exempt">Učenik / Student / Nezaposleni / Penzioner / RVI (0 KM gradska taksa)</option>
+          </select>
+        </div>
+
+        <div class="calc-summary">
+          <div class="calc-total-row">
+            <span id="calcTotalLbl">Ukupno za uplatu:</span>
+            <strong id="calcTotalVal">0 KM</strong>
+          </div>
+          <div id="calcSlipInfo" class="calc-slip">Izaberite bar jednu stavku iznad za pregled uplatnice.</div>
+        </div>
+
+        <div class="report-actions" style="margin-top: 0.85rem; display: block;">
+  <button type="button" class="rep-submit-btn" id="copyCalcBtn" style="width: 100%; display: block; text-align: center;">Kopiraj podatke za uplatnicu</button>
+</div>
+
+        <div id="calcFeedback" class="rep-feedback" style="margin-top: 0.45rem; text-align:center;"></div>
+      </div>
+    </div>
+  </div>
+
 
     <section class="panel" id="dijaspora-vodic" style="padding-top: 2rem; padding-bottom: 0.5rem;">
     <div class="report-card">
@@ -2718,8 +3547,25 @@
         ? `<div class="source-verify"><span class="verify-left"><span class="verify-dot"></span><span>Source: ${sourceHtml}</span></span><span class="verify-date">Verified: Dec 4, 2026</span></div>`
         : `<div class="source-verify"><span class="verify-left"><span class="verify-dot"></span><span>Izvor: ${sourceHtml}</span></span><span class="verify-date">Provjereno: 4. 12. 2026.</span></div>`;
 
-      const followUpsBlock = buildFollowUpsHtml(rawMarkdown, isEn);
-ansBox.innerHTML = `<div class="answer-body">${formatAiText(rawMarkdown)}</div>${followUpsBlock}${verifyBlock}${buildActionsHtml(rawMarkdown)}`;
+      const navRouteBlock = buildNavRouteHtml(rawMarkdown, isEn);
+const checklistBlock = buildDocChecklistHtml(rawMarkdown, isEn);
+const followUpsBlock = buildFollowUpsHtml(rawMarkdown, isEn);
+ansBox.innerHTML = `<div class="answer-body">${formatAiText(rawMarkdown)}</div>${navRouteBlock}${checklistBlock}${followUpsBlock}${verifyBlock}${buildActionsHtml(rawMarkdown)}`;
+
+
+ansBox.querySelectorAll('.doc-cl-item input[type="checkbox"]').forEach(cb => {
+  cb.addEventListener('change', () => {
+    const key = cb.dataset.clKey;
+    const idx = cb.dataset.clIdx;
+    cb.closest('.doc-cl-item').classList.toggle('checked', cb.checked);
+    try {
+      const current = JSON.parse(localStorage.getItem('pp_cl_' + key) || '{}');
+      current[idx] = cb.checked;
+      localStorage.setItem('pp_cl_' + key, JSON.stringify(current));
+    } catch (e) {}
+  });
+});
+
 
 ansBox.querySelectorAll('.followup-pill').forEach(pill => {
   pill.addEventListener('click', () => {
@@ -2739,6 +3585,8 @@ ansBox.querySelectorAll('.followup-pill').forEach(pill => {
       const actionsEl = ansBox.querySelector('.answer-actions');
       if (!actionsEl) return;
       const cleanPlain = decodeURIComponent(actionsEl.dataset.raw || '').replace(/\*\*/g, '');
+      stopAllSpeech();
+setupVoiceReader(actionsEl, cleanPlain);
       const noteEl = actionsEl.querySelector('.feedback-note');
       const upBtn = actionsEl.querySelector('.rate-up');
       const downBtn = actionsEl.querySelector('.rate-down');
@@ -3500,6 +4348,723 @@ ansBox.querySelectorAll('.followup-pill').forEach(pill => {
         banner.remove();
       });
     }
+
+        // ---------- Nova Ideja 1: Kontrolna lista dokumenata sa štrikliranjem ----------
+    function buildDocChecklistHtml(rawMarkdown, isEn) {
+      const txt = (rawMarkdown || '').toLowerCase();
+      let pack = null;
+
+      if (txt.includes('lična karta') || txt.includes('ličnu kartu') || txt.includes('id card')) {
+        pack = {
+          key: 'lk_prnjavor',
+          title: isEn ? 'Checklist: ID Card (PS Prnjavor)' : 'Kontrolna lista: Lična karta (PS Prnjavor)',
+          total: isEn ? 'Total: 18 KM' : 'Ukupno: 18 KM',
+          items: isEn
+            ? ['Birth certificate & Citizenship certificate (if first time / old ID)', 'Payment slip of 18 KM (post office or bank)', 'Old ID card (for renewal) or police loss report']
+            : ['Rodni list i Uvjerenje o državljanstvu (ako se vadi prvi put)', 'Uplatnica od 18 KM (pošta ili banka)', 'Stara lična karta (kod zamjene) ili potvrda o gubitku']
+        };
+      } else if (txt.includes('pasoš') || txt.includes('putn') || txt.includes('passport')) {
+        pack = {
+          key: 'pasos_prnjavor',
+          title: isEn ? 'Checklist: Passport (PS Prnjavor)' : 'Kontrolna lista: Pasoš (PS Prnjavor)',
+          total: isEn ? 'Regular: 50 KM | Urgent: 250 KM' : 'Redovno: 50 KM | Hitno: 250 KM',
+          items: isEn
+            ? ['Valid ID card (or birth certificate for minors)', 'Payment slip: 50 KM regular (or 250 KM within 72h)', 'Old passport (if renewing)']
+            : ['Važeća lična karta (za maloljetnike rodni list i prisustvo oba roditelja)', 'Uplatnica: 50 KM redovno (ili 250 KM brzi postupak do 72h)', 'Stari pasoš na uvid (ukoliko ga posjedujete)']
+        };
+      } else if (txt.includes('vozačk') || txt.includes('driver')) {
+        pack = {
+          key: 'vozacka_prnjavor',
+          title: isEn ? 'Checklist: Driver License' : 'Kontrolna lista: Vozačka dozvola',
+          total: isEn ? 'Fee: 60 KM + Medical' : 'Taksa: 60 KM + Ljekarsko',
+          items: isEn
+            ? ['Valid ID card', 'Medical certificate (not older than 6 months)', 'Payment slip of 60 KM + old driver license']
+            : ['Važeća lična karta', 'Ljekarsko uvjerenje (ne starije od 6 mjeseci)', 'Uplatnica od 60 KM + stara vozačka dozvola']
+        };
+      } else if (txt.includes('rodni list') || txt.includes('matičn') || txt.includes('vjenčan') || txt.includes('državljanstv') || txt.includes('birth certificate')) {
+        pack = {
+          key: 'maticni_prnjavor',
+          title: isEn ? 'Checklist: Registry Certificates (City Hall)' : 'Kontrolna lista: Matični ured (Šalter sala)',
+          total: isEn ? 'Domestic: 2–5 KM | Intl: 15 KM' : 'Domaći: 2–5 KM | Intl: 15 KM',
+          items: isEn
+            ? ['Valid ID card or passport', 'Fee payment (or proof of exemption for students/pensioners)', 'Note if you need a multilingual international form']
+            : ['Važeća lična karta ili pasoš', 'Uplata takse (ili indeks/ček penzije za oslobađanje)', 'Napomenuti na šalteru ako treba internacionalni obrazac']
+        };
+      }
+
+      if (!pack) return '';
+
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem('pp_cl_' + pack.key) || '{}'); } catch (e) {}
+
+      const listHtml = pack.items.map((label, idx) => {
+        const isChecked = !!saved[idx];
+        return `<label class="doc-cl-item ${isChecked ? 'checked' : ''}"><input type="checkbox" data-cl-key="${pack.key}" data-cl-idx="${idx}" ${isChecked ? 'checked' : ''}><span>${label}</span></label>`;
+      }).join('');
+
+      return `<div class="doc-checklist"><div class="doc-cl-head"><span class="doc-cl-title">${pack.title}</span><span class="doc-cl-total">${pack.total}</span></div><div class="doc-cl-list">${listHtml}</div></div>`;
+    }
+
+        // ---------- Nova Ideja 2: Instant GPS Navigacija do ustanova u Prnjavoru ----------
+    function buildNavRouteHtml(rawMarkdown, isEn) {
+      const txt = (rawMarkdown || '').toLowerCase();
+      const places = [
+        {
+          keys: ['gradska uprava', 'opština', 'šalter sala', 'matični', 'city hall', 'municipality'],
+          nameSr: 'Gradska uprava Grada Prnjavora',
+          nameEn: 'City Hall of Prnjavor',
+          addr: 'Karađorđeva 2, Prnjavor',
+          q: 'Gradska uprava Prnjavor Karadjordjeva 2'
+        },
+        {
+          keys: ['dom zdravlja', 'hitna', 'ambulanta', 'pedijatrija', 'health center', 'emergency'],
+          nameSr: 'JZU Dom zdravlja Prnjavor',
+          nameEn: 'Prnjavor Health Center',
+          addr: 'Laze Lazarevića 5, Prnjavor',
+          q: 'Dom zdravlja Prnjavor Laze Lazarevica 5'
+        },
+        {
+          keys: ['policijska stanica', 'ps prnjavor', 'mup', 'lična karta', 'pasoš', 'vozačka', 'cips', 'police', 'passport'],
+          nameSr: 'Policijska stanica Prnjavor (MUP RS)',
+          nameEn: 'Prnjavor Police Station (ID & Passports)',
+          addr: 'Svetog Save, Prnjavor',
+          q: 'Policijska stanica Prnjavor'
+        },
+        {
+          keys: ['pošta', '78430', 'post office'],
+          nameSr: 'Pošte Srpske — Pošta 78430 Prnjavor',
+          nameEn: 'Post Office 78430 Prnjavor',
+          addr: 'Svetog Save 16, Prnjavor',
+          q: 'Posta 78430 Prnjavor'
+        },
+        {
+          keys: ['katastar', 'rugipp', 'gruntovnica', 'cadastre'],
+          nameSr: 'RUGIPP — Područna jedinica Prnjavor (Katastar)',
+          nameEn: 'RUGIPP Cadastre Office Prnjavor',
+          addr: 'Karađorđeva, Prnjavor',
+          q: 'RUGIPP Katastar Prnjavor'
+        },
+        {
+          keys: ['vodovod', 'water utility'],
+          nameSr: 'KP „Vodovod“ a.d. Prnjavor',
+          nameEn: 'Water Utility KP Vodovod Prnjavor',
+          addr: 'Beogradska, Prnjavor',
+          q: 'KP Vodovod Prnjavor'
+        },
+        {
+          keys: ['elektrokrajina', 'struj', 'power grid'],
+          nameSr: 'Elektrokrajina — TJ Prnjavor',
+          nameEn: 'Elektrokrajina Power Utility Prnjavor',
+          addr: 'Živojina Preradovića, Prnjavor',
+          q: 'Elektrokrajina Prnjavor'
+        },
+        {
+          keys: ['autobuska', 'prevoz', 'bus station'],
+          nameSr: 'Autobuska stanica Prnjavor',
+          nameEn: 'Prnjavor Bus Station',
+          addr: 'Magistralni put, Prnjavor',
+          q: 'Autobuska stanica Prnjavor'
+        },
+        {
+          keys: ['biblioteka', 'library'],
+          nameSr: 'JU Narodna biblioteka Prnjavor',
+          nameEn: 'Public Library Prnjavor',
+          addr: 'Hilandarska, Prnjavor',
+          q: 'Narodna biblioteka Prnjavor'
+        },
+        {
+          keys: ['centar za kulturu', 'dom kulture', 'cultural center'],
+          nameSr: 'JU Centar za kulturu i turizam Prnjavor',
+          nameEn: 'Center for Culture and Tourism Prnjavor',
+          addr: 'Beogradska, Prnjavor',
+          q: 'Centar za kulturu Prnjavor'
+        }
+      ];
+
+      const match = places.find(p => p.keys.some(k => txt.includes(k)));
+      if (!match) return '';
+
+      const title = isEn ? match.nameEn : match.nameSr;
+      const btnText = isEn ? 'Navigate (Maps)' : 'Navigiraj (Mapa)';
+            const mapsUrl = 'https://www.google.' + 'com/maps/search/?api=1&query=' + encodeURIComponent(match.q);
+
+
+
+      return `<div class="nav-route-bar"><div class="nav-route-info"><strong>${title}</strong><span>${match.addr}</span></div><a href="${mapsUrl}" target="_blank" rel="noopener" class="nav-route-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>${btnText}</a></div>`;
+    }
+
+
+        // ---------- Nova Ideja 3: Kalkulator taksi i uplatnica ----------
+    const openCalcBtn = document.getElementById('openCalcBtn');
+    const calcModal = document.getElementById('calcModal');
+    const closeCalcBtn = document.getElementById('closeCalcBtn');
+    const calcStatus = document.getElementById('calcStatus');
+    const copyCalcBtn = document.getElementById('copyCalcBtn');
+    const calcFeedback = document.getElementById('calcFeedback');
+
+    function recalculateFees() {
+      if (!calcModal) return;
+      const isEn = typeof lang !== 'undefined' && lang === 'en';
+      const isExempt = calcStatus && calcStatus.value === 'exempt';
+      const boxes = calcModal.querySelectorAll('#calcItemsList input[type="checkbox"]');
+      let total = 0;
+      let municipalSum = 0;
+      let republicSum = 0;
+      const selectedNames = [];
+
+      boxes.forEach(cb => {
+        const base = parseFloat(cb.dataset.price || '0');
+        const type = cb.dataset.type;
+        const effective = (isExempt && type === 'municipal') ? 0 : base;
+        const badge = cb.closest('.calc-check').querySelector('.calc-p');
+        if (badge) badge.textContent = `${effective} KM`;
+
+        if (cb.checked) {
+          total += effective;
+          if (type === 'municipal') municipalSum += effective;
+          else republicSum += effective;
+          selectedNames.push(`${isEn ? cb.dataset.nameEn : cb.dataset.nameSr} (${effective} KM)`);
+        }
+      });
+
+      const totalVal = document.getElementById('calcTotalVal');
+      const slipInfo = document.getElementById('calcSlipInfo');
+      if (totalVal) totalVal.textContent = `${total} KM`;
+
+      if (slipInfo) {
+        if (selectedNames.length === 0) {
+          slipInfo.textContent = isEn
+            ? 'Select at least one item above to view payment slip details.'
+            : 'Izaberite bar jednu stavku iznad za pregled uplatnice.';
+        } else {
+          const parts = [];
+          if (municipalSum > 0) {
+            parts.push(isEn
+              ? `City Hall Fee (${municipalSum} KM): Recipient "Grad Prnjavor — Budžet grada"`
+              : `Gradska taksa (${municipalSum} KM): Primalac „Grad Prnjavor — Budžet grada“`);
+          } else if (isExempt && Array.from(boxes).some(b => b.checked && b.dataset.type === 'municipal')) {
+            parts.push(isEn
+              ? 'Municipal fee waived (0 KM) — bring student ID / pension check / unemployment certificate.'
+              : 'Gradska taksa 0 KM (oslobođeno) — ponijeti indeks / ček penzije / potvrdu biroa.');
+          }
+          if (republicSum > 0) {
+            parts.push(isEn
+              ? `ID/Passport Fee (${republicSum} KM): Recipient "JRT Budžet RS" (pay at Post/Bank)`
+              : `Republička naknada (${republicSum} KM): Primalac „JRT Budžet RS“ (uplatnica u pošti/banci)`);
+          }
+          slipInfo.innerHTML = parts.join('<br>');
+        }
+      }
+      return { total, selectedNames };
+    }
+
+    function syncCalcLanguage() {
+      const isEn = typeof lang !== 'undefined' && lang === 'en';
+      const setTxt = (id, sr, en) => { const el = document.getElementById(id); if (el) el.textContent = isEn ? en : sr; };
+      setTxt('calcTitle', 'Kalkulator taksi i uplatnica', 'Fee & Payment Slip Calculator');
+      setTxt('calcSub', 'Izračunajte ukupan trošak dokumenata i provjerite oslobađanje od opštinskih taksi.', 'Calculate total document fees and check municipal tax exemptions.');
+      if (openCalcBtn) openCalcBtn.textContent = isEn ? 'Calculate Fee' : 'Izračunaj taksu';
+      setTxt('calcModalTitle', 'Kalkulator taksi i uplatnica', 'Fee & Payment Slip Calculator');
+      setTxt('calcModalDesc', 'Označite dokumenta i vaš status za tačan obračun u KM:', 'Select documents and your status for an exact calculation in KM:');
+      setTxt('cItem1', 'Rodni ili vjenčani list (domaći obrazac)', 'Birth or marriage certificate (domestic)');
+      setTxt('cItem2', 'Internacionalni izvod iz matične knjige', 'International registry certificate');
+      setTxt('cItem3', 'Uvjerenje o državljanstvu', 'Citizenship certificate');
+      setTxt('cItem4', 'Ovjera potpisa ili prepisa u Šalter sali', 'Signature or copy verification at City Hall');
+      setTxt('cItem5', 'Lična karta (MUP RS — PS Prnjavor)', 'ID Card (Ministry of Interior — PS Prnjavor)');
+      setTxt('cItem6', 'Pasoš — redovni postupak (MUP RS)', 'Passport — regular procedure (Ministry of Interior)');
+      setTxt('cItem7', 'Vozačka dozvola (MUP RS)', 'Driver license (Ministry of Interior)');
+      setTxt('calcStatusLbl', 'Status podnosioca (oslobođenje od gradske takse)', 'Applicant status (municipal fee exemption)');
+      setTxt('calcTotalLbl', 'Ukupno za uplatu:', 'Total payable:');
+      if (copyCalcBtn) copyCalcBtn.textContent = isEn ? 'Copy Payment Details' : 'Kopiraj podatke za uplatnicu';
+      if (calcStatus && calcStatus.options.length >= 2) {
+        calcStatus.options[0].text = isEn ? 'Standard citizen (full fee)' : 'Standardni građanin (puna cijena)';
+        calcStatus.options[1].text = isEn ? 'Student / Unemployed / Pensioner / Veteran (0 KM city fee)' : 'Učenik / Student / Nezaposleni / Penzioner / RVI (0 KM gradska taksa)';
+      }
+      recalculateFees();
+    }
+
+    if (openCalcBtn && calcModal) {
+      openCalcBtn.addEventListener('click', () => {
+        calcModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+      const closeCalc = () => {
+        calcModal.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+      if (closeCalcBtn) closeCalcBtn.addEventListener('click', closeCalc);
+      calcModal.addEventListener('click', e => { if (e.target === calcModal) closeCalc(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && calcModal.classList.contains('open')) closeCalc(); });
+
+      calcModal.querySelectorAll('#calcItemsList input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', recalculateFees);
+      });
+      if (calcStatus) calcStatus.addEventListener('change', recalculateFees);
+
+      if (copyCalcBtn) {
+        copyCalcBtn.addEventListener('click', async () => {
+          const isEn = typeof lang !== 'undefined' && lang === 'en';
+          const res = recalculateFees();
+          if (!res || res.selectedNames.length === 0) {
+            calcFeedback.textContent = isEn ? 'Select at least one document first.' : 'Prvo označite bar jedan dokument.';
+            return;
+          }
+          const summary = `OBRAČUN TAKSI (PitajPrnjavor)\nStavke: ${res.selectedNames.join(', ')}\nUkupno za uplatu: ${res.total} KM`;
+          try {
+            await navigator.clipboard.writeText(summary);
+            calcFeedback.textContent = isEn ? '✅ Payment details copied!' : '✅ Obračun kopiran u memoriju!';
+            setTimeout(() => { calcFeedback.textContent = ''; }, 3000);
+          } catch (e) {}
+        });
+      }
+
+      syncCalcLanguage();
+      document.querySelectorAll('.lang button').forEach(btn => {
+        btn.addEventListener('click', () => setTimeout(syncCalcLanguage, 30));
+      });
+    }
+
+        // ---------- Nova Ideja 4: Privatni podsjetnik za dokumenta (localStorage) ----------
+    const openRemBtn = document.getElementById('openRemBtn');
+    const remModal = document.getElementById('remModal');
+    const closeRemBtn = document.getElementById('closeRemBtn');
+    const remForm = document.getElementById('remForm');
+    const remSavedList = document.getElementById('remSavedList');
+    const docExpiryAlert = document.getElementById('docExpiryAlert');
+
+    const DOC_NAMES = {
+      lk: { sr: 'Lična karta', en: 'ID Card', qSr: 'Kako produžiti ličnu kartu u Prnjavoru?', qEn: 'How to renew an ID card in Prnjavor?' },
+      pasos: { sr: 'Pasoš', en: 'Passport', qSr: 'Koja dokumenta trebaju za produženje pasoša?', qEn: 'What documents are needed to renew a passport?' },
+      vozacka: { sr: 'Vozačka dozvola', en: 'Driver License', qSr: 'Kako produžiti vozačku dozvolu u Prnjavoru?', qEn: 'How to renew a driver license in Prnjavor?' },
+      registracija: { sr: 'Registracija vozila', en: 'Vehicle Registration', qSr: 'Gdje uraditi tehnički pregled i registraciju u Prnjavoru?', qEn: 'Where to do vehicle inspection and registration in Prnjavor?' }
+    };
+
+    function getSavedReminders() {
+      try { return JSON.parse(localStorage.getItem('pp_doc_reminders') || '{}'); } catch (e) { return {}; }
+    }
+
+    function renderReminders() {
+      if (!remSavedList) return;
+      const isEn = typeof lang !== 'undefined' && lang === 'en';
+      const data = getSavedReminders();
+      const keys = Object.keys(data);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      if (keys.length === 0) {
+        remSavedList.innerHTML = `<div style="font-size:0.8rem;color:var(--muted);text-align:center;">${isEn ? 'No saved dates yet.' : 'Još nema sačuvanih datuma.'}</div>`;
+        if (docExpiryAlert) docExpiryAlert.hidden = true;
+        return;
+      }
+
+      let urgentDoc = null;
+      let urgentDays = 9999;
+
+      remSavedList.innerHTML = keys.map(k => {
+        const expDate = new Date(data[k] + 'T00:00:00');
+        const diffDays = Math.ceil((expDate - today) / (1000 * 60 * 60 * 24));
+        const label = DOC_NAMES[k] ? (isEn ? DOC_NAMES[k].en : DOC_NAMES[k].sr) : k;
+        const formatted = expDate.toLocaleDateString('sr-Latn-BA');
+
+        if (diffDays <= 45 && diffDays < urgentDays) {
+          urgentDays = diffDays;
+          urgentDoc = k;
+        }
+
+        const statusTxt = diffDays < 0
+          ? (isEn ? `Expired (${formatted})` : `Isteklo (${formatted})`)
+          : (isEn ? `Expires ${formatted} (in ${diffDays} days)` : `Ističe ${formatted} (za ${diffDays} dana)`);
+
+        return `<div class="rem-item"><div class="rem-item-info"><strong>${label}</strong><span>${statusTxt}</span></div><button type="button" class="rem-del-btn" data-del-doc="${k}">${isEn ? 'Remove' : 'Obriši'}</button></div>`;
+      }).join('');
+
+      remSavedList.querySelectorAll('.rem-del-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cur = getSavedReminders();
+          delete cur[btn.dataset.delDoc];
+          localStorage.setItem('pp_doc_reminders', JSON.stringify(cur));
+          renderReminders();
+        });
+      });
+
+      if (docExpiryAlert) {
+        if (urgentDoc) {
+          const docObj = DOC_NAMES[urgentDoc];
+          const docLabel = isEn ? docObj.en : docObj.sr;
+          const msg = urgentDays < 0
+            ? (isEn ? `Reminder: Your ${docLabel} has expired!` : `Podsjetnik: Vaš dokument (${docLabel}) je istekao!`)
+            : (isEn ? `Reminder: Your ${docLabel} expires in ${urgentDays} days.` : `Podsjetnik: Vaš dokument (${docLabel}) ističe za ${urgentDays} dana.`);
+          docExpiryAlert.innerHTML = `<span>${msg}</span><button type="button" id="checkDocBtn">${isEn ? 'Check Procedure' : 'Provjeri proceduru'}</button>`;
+          docExpiryAlert.hidden = false;
+          document.getElementById('checkDocBtn').addEventListener('click', () => {
+            if (qField && searchForm) {
+              qField.value = isEn ? docObj.qEn : docObj.qSr;
+              qField.dataset.sampleKey = '';
+              autoResizeQ();
+              searchForm.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+            }
+          });
+        } else {
+          docExpiryAlert.hidden = true;
+        }
+      }
+    }
+
+    function syncReminderLanguage() {
+      const isEn = typeof lang !== 'undefined' && lang === 'en';
+      const setTxt = (id, sr, en) => { const el = document.getElementById(id); if (el) el.textContent = isEn ? en : sr; };
+      setTxt('remTitle', 'Moj podsjetnik za dokumenta i registraciju', 'My Document & Registration Reminder');
+      setTxt('remSub', 'Sačuvajte datume isteka lične karte, pasoša, vozačke ili registracije — 100% privatno u vašem telefonu.', 'Save expiry dates for your ID, passport, driver license, or registration — 100% private on your device.');
+      if (openRemBtn) openRemBtn.textContent = isEn ? 'Set Reminder' : 'Podesi podsjetnik';
+      setTxt('remModalTitle', 'Podsjetnik za dokumenta', 'Document Expiry Reminder');
+      setTxt('remModalDesc', 'Podaci se čuvaju isključivo lokalno u vašem pretraživaču (bez slanja na internet).', 'Dates are stored locally in your browser only (never sent to any server).');
+      setTxt('remTypeLbl', 'Dokument / Vozilo', 'Document / Vehicle');
+      setTxt('remDateLbl', 'Datum isteka', 'Expiry Date');
+      setTxt('remSaveBtn', 'Sačuvaj datum u telefonu', 'Save Date on Device');
+      const sel = document.getElementById('remDocType');
+      if (sel && sel.options.length >= 4) {
+        sel.options[0].text = isEn ? 'ID Card' : 'Lična karta';
+        sel.options[1].text = isEn ? 'Passport' : 'Pasoš';
+        sel.options[2].text = isEn ? 'Driver License' : 'Vozačka dozvola';
+        sel.options[3].text = isEn ? 'Vehicle Registration' : 'Registracija vozila';
+      }
+      renderReminders();
+    }
+
+    if (openRemBtn && remModal && remForm) {
+      openRemBtn.addEventListener('click', () => {
+        remModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+      const closeRem = () => {
+        remModal.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+      if (closeRemBtn) closeRemBtn.addEventListener('click', closeRem);
+      remModal.addEventListener('click', e => { if (e.target === remModal) closeRem(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && remModal.classList.contains('open')) closeRem(); });
+
+      remForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const docType = document.getElementById('remDocType').value;
+        const dateVal = document.getElementById('remDate').value;
+        if (!dateVal) return;
+        const cur = getSavedReminders();
+        cur[docType] = dateVal;
+        localStorage.setItem('pp_doc_reminders', JSON.stringify(cur));
+        renderReminders();
+      });
+
+      syncReminderLanguage();
+      document.querySelectorAll('.lang button').forEach(btn => {
+        btn.addEventListener('click', () => setTimeout(syncReminderLanguage, 30));
+      });
+    }
+
+        // ---------- Nova Ideja 5: Dnevni gradski i praznični bilten ----------
+    const openBulBtn = document.getElementById('openBulBtn');
+    const bulModal = document.getElementById('bulModal');
+    const closeBulBtn = document.getElementById('closeBulBtn');
+    const bulContent = document.getElementById('bulContent');
+
+    const PRNJAVOR_EVENTS = [
+      { month: 12, day: 19, sr: 'Sveti Nikola (Krsna slava)', en: 'St. Nicholas Day', noteSr: 'Vjerski praznik — pojačane gužve u trgovinama i pošti.', noteEn: 'Religious holiday — busy retail and postal hours.' },
+      { month: 1, day: 1, sr: 'Nova godina (Neradni dan u RS)', en: 'New Year’s Day (Public Holiday)', noteSr: '1. i 2. januar su republički neradni dani u Republici Srpskoj.', noteEn: 'Jan 1 & 2 are official non-working holidays in Republika Srpska.' },
+      { month: 1, day: 7, sr: 'Pravoslavni Božić (Neradni dan)', en: 'Orthodox Christmas (Non-working)', noteSr: '6. januar (Badnji dan) i 7. januar (Božić) — neradni dani.', noteEn: 'Jan 6 (Christmas Eve) & Jan 7 (Christmas) — non-working days.' },
+      { month: 1, day: 9, sr: 'Dan Republike Srpske (Neradni dan)', en: 'Republic Day (Public Holiday)', noteSr: 'Republički praznik — gradske službe i banke ne rade.', noteEn: 'Public holiday — city offices and banks are closed.' },
+      { month: 3, day: 24, sr: 'Dan Grada Prnjavora', en: 'City of Prnjavor Day', noteSr: 'Svečana akademija, kulturni i sportski program u Prnjavoru.', noteEn: 'Ceremonial academy, cultural and sports events in Prnjavor.' },
+      { month: 5, day: 1, sr: 'Međunarodni praznik rada (Neradni dan)', en: 'International Labor Day (Holiday)', noteSr: '1. i 2. maj su neradni dani u Republici Srpskoj.', noteEn: 'May 1 & 2 are non-working holidays in Republika Srpska.' },
+      { month: 5, day: 9, sr: 'Dan pobjede nad fašizmom (Neradni dan)', en: 'Victory Day (Public Holiday)', noteSr: 'Republički praznik — neradni dan u javnim ustanovama.', noteEn: 'Public holiday — non-working day in public institutions.' },
+      { month: 8, day: 19, sr: 'Preobraženje Gospodnje — Slava Grada', en: 'Transfiguration — Prnjavor Patron Day', noteSr: 'Krsna slava Grada Prnjavora i hrama Svetog velikomučenika Georgija.', noteEn: 'Patron Saint Day of the City of Prnjavor.' },
+      { month: 11, day: 21, sr: 'Dan uspostavljanja Opšteg okvirnog sporazuma za mir', en: 'Dayton Peace Agreement Day (Holiday)', noteSr: 'Republički neradni dan u Republici Srpskoj.', noteEn: 'Official non-working holiday in Republika Srpska.' }
+    ];
+
+    function getNextPrnjavorEvent() {
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      const year = now.getFullYear();
+      let best = null;
+      let bestDiff = 9999;
+
+      PRNJAVOR_EVENTS.forEach(ev => {
+        let candidate = new Date(year, ev.month - 1, ev.day);
+        if (candidate < now) {
+          candidate = new Date(year + 1, ev.month - 1, ev.day);
+        }
+        const diff = Math.ceil((candidate - now) / (1000 * 60 * 60 * 24));
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          best = { ...ev, dateObj: candidate, daysLeft: diff };
+        }
+      });
+      return best;
+    }
+
+    function renderBulletin() {
+      const isEn = typeof lang !== 'undefined' && lang === 'en';
+      const nextEv = getNextPrnjavorEvent();
+      const t = document.getElementById('bulTitle');
+      const s = document.getElementById('bulSub');
+      const mT = document.getElementById('bulModalTitle');
+      const mD = document.getElementById('bulModalDesc');
+
+      if (nextEv && t && s) {
+        const evName = isEn ? nextEv.en : nextEv.sr;
+        const daysStr = nextEv.daysLeft === 0
+          ? (isEn ? 'Today' : 'Danas')
+          : (isEn ? `In ${nextEv.daysLeft} days` : `Za ${nextEv.daysLeft} dana`);
+        t.textContent = isEn ? `City Pulse • Next: ${evName} (${daysStr})` : `Gradski puls • Sljedeće: ${evName} (${daysStr})`;
+        s.textContent = isEn ? nextEv.noteEn : nextEv.noteSr;
+      }
+      if (openBulBtn) openBulBtn.textContent = isEn ? 'Open Bulletin' : 'Otvori bilten';
+      if (mT) mT.textContent = isEn ? 'Daily City Bulletin — Prnjavor' : 'Dnevni gradski bilten — Prnjavor';
+      if (mD) mD.textContent = isEn ? 'Upcoming holidays, events, and utility service checks:' : 'Predstojeći praznici, događaji i provjera komunalnih službi:';
+
+      if (!bulContent || !nextEv) return;
+      const dateStr = nextEv.dateObj.toLocaleDateString('sr-Latn-BA');
+      const countdownBadge = nextEv.daysLeft === 0
+        ? (isEn ? 'TODAY' : 'DANAS')
+        : (isEn ? `IN ${nextEv.daysLeft} DAYS • ${dateStr}` : `ZA ${nextEv.daysLeft} DANA • ${dateStr}`);
+
+      bulContent.innerHTML = `
+        <div class="bul-highlight">
+          <span class="bul-badge">${countdownBadge}</span>
+          <h5>${isEn ? nextEv.en : nextEv.sr}</h5>
+          <p>${isEn ? nextEv.noteEn : nextEv.noteSr}</p>
+        </div>
+
+        <div class="bul-row">
+          <div class="bul-row-info">
+            <strong>${isEn ? 'Water & Power Supply Check' : 'Snabdijevanje vodom i strujom'}</strong>
+            <span>${isEn ? '24/7 fault hotlines & planned maintenance info' : 'Dežurni brojevi za kvarove i servisne informacije'}</span>
+          </div>
+          <button type="button" class="bul-ask-btn" data-bq="${encodeURIComponent(isEn ? 'What are the emergency numbers for water and power outages in Prnjavor?' : 'Koji su brojevi za prijavu kvara na vodi i struji u Prnjavoru?')}">${isEn ? 'Check' : 'Provjeri'}</button>
+        </div>
+
+        <div class="bul-row">
+          <div class="bul-row-info">
+            <strong>${isEn ? 'Culture & Events in Prnjavor' : 'Kultura i dešavanja u Prnjavoru'}</strong>
+            <span>${isEn ? 'Center for Culture, Library & local events' : 'JU Centar za kulturu i Narodna biblioteka Prnjavor'}</span>
+          </div>
+          <button type="button" class="bul-ask-btn" data-bq="${encodeURIComponent(isEn ? 'What cultural institutions and events exist in Prnjavor?' : 'Koje kulturne ustanove i manifestacije postoje u Prnjavoru?')}">${isEn ? 'Explore' : 'Pogledaj'}</button>
+        </div>
+      `;
+
+      bulContent.querySelectorAll('.bul-ask-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = decodeURIComponent(btn.dataset.bq || '');
+          if (bulModal) {
+            bulModal.classList.remove('open');
+            document.body.style.overflow = '';
+          }
+          if (q && qField && searchForm) {
+            qField.value = q;
+            qField.dataset.sampleKey = '';
+            autoResizeQ();
+            searchForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            searchForm.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+          }
+        });
+      });
+    }
+
+    if (openBulBtn && bulModal) {
+      openBulBtn.addEventListener('click', () => {
+        renderBulletin();
+        bulModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+      const closeBul = () => {
+        bulModal.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+      if (closeBulBtn) closeBulBtn.addEventListener('click', closeBul);
+      bulModal.addEventListener('click', e => { if (e.target === bulModal) closeBul(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && bulModal.classList.contains('open')) closeBul(); });
+
+      renderBulletin();
+      document.querySelectorAll('.lang button').forEach(btn => {
+        btn.addEventListener('click', () => setTimeout(renderBulletin, 30));
+      });
+    }
+
+        // ---------- Legendary Ideja 1: A+ Režim velikih slova i kontrasta ----------
+    const a11ySizeBtn = document.getElementById('a11ySizeBtn');
+
+    function applyLargeTextState(enabled) {
+      document.documentElement.classList.toggle('large-text', enabled);
+      if (a11ySizeBtn) {
+        a11ySizeBtn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+        const isEn = typeof lang !== 'undefined' && lang === 'en';
+        a11ySizeBtn.title = enabled
+          ? (isEn ? 'Standard text size' : 'Vrati standardnu veličinu slova')
+          : (isEn ? 'Larger text & high contrast' : 'Uvećaj slova i kontrast');
+      }
+    }
+
+    if (a11ySizeBtn) {
+      let isLarge = false;
+      try { isLarge = localStorage.getItem('pp_large_text') === '1'; } catch (e) {}
+      applyLargeTextState(isLarge);
+
+      a11ySizeBtn.addEventListener('click', () => {
+        isLarge = !isLarge;
+        try { localStorage.setItem('pp_large_text', isLarge ? '1' : '0'); } catch (e) {}
+        applyLargeTextState(isLarge);
+      });
+    }
+
+            // ---------- Legendary Ideja 2: Prirodni Glasovni Čitač (Domaći glas + Cloud Fallback) ----------
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    let activeAudioPlayer = null;
+
+    function stopAllSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (activeAudioPlayer) {
+        try {
+          activeAudioPlayer.pause();
+          activeAudioPlayer.src = '';
+        } catch (e) {}
+        activeAudioPlayer = null;
+      }
+      document.querySelectorAll('.speak-ans').forEach(btn => {
+        btn.classList.remove('speaking');
+        const isEn = typeof lang !== 'undefined' && lang === 'en';
+        btn.innerHTML = isEn ? '🔊 Listen' : '🔊 Slušaj';
+      });
+    }
+
+    function splitTextIntoChunks(text, maxLen = 170) {
+      const sentences = text.match(/[^.!?]+[.!?]*/g) || [text];
+      const chunks = [];
+      let current = '';
+      sentences.forEach(s => {
+        const clean = s.trim();
+        if (!clean) return;
+        if ((current + ' ' + clean).trim().length <= maxLen) {
+          current = (current + ' ' + clean).trim();
+        } else {
+          if (current) chunks.push(current);
+          if (clean.length <= maxLen) {
+            current = clean;
+          } else {
+            const words = clean.split(/\s+/);
+            let part = '';
+            words.forEach(w => {
+              if ((part + ' ' + w).trim().length <= maxLen) {
+                part = (part + ' ' + w).trim();
+              } else {
+                if (part) chunks.push(part);
+                part = w;
+              }
+            });
+            current = part;
+          }
+        }
+      });
+      if (current) chunks.push(current);
+      return chunks;
+    }
+
+    function playNaturalCloudTTS(chunks, langCode, onDone) {
+      let idx = 0;
+      function playNext() {
+        if (idx >= chunks.length) {
+          onDone();
+          return;
+        }
+        const q = encodeURIComponent(chunks[idx]);
+        const url = `https://translate.google.` + `com/translate_tts?ie=UTF-8&client=tw-ob&tl=${langCode}&q=${q}`;
+        const audio = new Audio(url);
+        activeAudioPlayer = audio;
+        audio.onended = () => {
+          idx++;
+          playNext();
+        };
+        audio.onerror = () => {
+          onDone();
+        };
+        audio.play().catch(() => {
+          onDone();
+        });
+      }
+      playNext();
+    }
+
+    function setupVoiceReader(actionsEl, plainText) {
+      if (!actionsEl) return;
+      const rightGroup = actionsEl.querySelectorAll('.action-group')[1] || actionsEl.querySelector('.action-group');
+      if (!rightGroup) return;
+
+      const isEn = typeof lang !== 'undefined' && lang === 'en';
+      const speakBtn = document.createElement('button');
+      speakBtn.type = 'button';
+      speakBtn.className = 'act-btn speak-ans';
+      speakBtn.innerHTML = isEn ? '🔊 Listen' : '🔊 Slušaj';
+      rightGroup.prepend(speakBtn);
+
+      speakBtn.addEventListener('click', () => {
+        const alreadySpeaking = speakBtn.classList.contains('speaking');
+        stopAllSpeech();
+        if (alreadySpeaking) return;
+
+        // Priprema teksta da zvuči prirodno kao ljudski govor
+        const cleanSpeech = (plainText || '')
+          .replace(/[#*_`>•-]/g, ' ')
+          .replace(/(\d{3})\/(\d{3})-(\d{3})/g, '$1, $2, $3')
+          .replace(/\b0–24h\b|\b0-24h\b/gi, 'non-stop, 24 sata')
+          .replace(/\bKM\b/g, 'konvertibilnih maraka')
+          .replace(/\bRS\b/g, 'Republike Srpske')
+          .replace(/\s+/g, ' ')
+          .trim();
+
+        if (!cleanSpeech) return;
+
+        const curEn = typeof lang !== 'undefined' && lang === 'en';
+        speakBtn.classList.add('speaking');
+        speakBtn.innerHTML = curEn ? '⏹ Stop' : '⏹ Zaustavi';
+
+        // 1. Provjeri da li sistem ima ugrađen prirodan domaći glas (Nikola, Gabrijela, Srećko, Google SR/HR/BS)
+        const voices = ('speechSynthesis' in window) ? window.speechSynthesis.getVoices() : [];
+        const localVoice = curEn
+          ? voices.find(v => /Natural|Neural|Google/i.test(v.name) && /en-(US|GB)/i.test(v.lang)) || voices.find(v => /en-(US|GB)/i.test(v.lang))
+          : voices.find(v => /^(sr|hr|bs)/i.test(v.lang) && /Natural|Neural|Google|Nikola|Gabrijela|Srecko|Srećko/i.test(v.name))
+            || voices.find(v => /^(sr|hr|bs)/i.test(v.lang));
+
+        if (localVoice && 'speechSynthesis' in window) {
+          const utter = new SpeechSynthesisUtterance(cleanSpeech);
+          utter.voice = localVoice;
+          utter.lang = localVoice.lang;
+          utter.rate = 0.96;
+          utter.pitch = 1.0;
+          utter.onend = stopAllSpeech;
+          utter.onerror = stopAllSpeech;
+          window.speechSynthesis.speak(utter);
+        } else {
+          // 2. Ako uređaj nema domaći glas (čest slučaj na Windowsu), koristi prirodni cloud glas sa naših prostora
+          const chunks = splitTextIntoChunks(cleanSpeech, 165);
+          playNaturalCloudTTS(chunks, curEn ? 'en' : 'sr', stopAllSpeech);
+        }
+      });
+    }
+
+        // ---------- Legendary Ideja 3: SOS Panel prevod (SRP / ENG) ----------
+    function syncMenuSosLanguage() {
+      const isEn = typeof lang !== 'undefined' && lang === 'en';
+      const setTxt = (id, sr, en) => { const el = document.getElementById(id); if (el) el.textContent = isEn ? en : sr; };
+      setTxt('menuSosLbl', 'HITNI POZIVI (0–24h)', 'EMERGENCY CALLS (24/7)');
+      setTxt('sos124Lbl', 'Hitna', 'Ambulance');
+      setTxt('sos123Lbl', 'Vatrogasci', 'Fire');
+      setTxt('sos122Lbl', 'Policija', 'Police');
+    }
+    syncMenuSosLanguage();
+    document.querySelectorAll('.lang button').forEach(btn => {
+      btn.addEventListener('click', () => setTimeout(syncMenuSosLanguage, 30));
+    });
 
 
 
