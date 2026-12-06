@@ -2440,6 +2440,70 @@
       transform: translateY(-2px);
     }
 
+        #stipModalOverlay[hidden] { display: none !important; }
+    #stipModalOverlay {
+      animation: stipFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #stipModalCard {
+      animation: stipSpringPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
+    }
+    @keyframes stipFadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes stipSpringPop {
+      0%   { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.93); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+        /* Pop-up za Gradsku stipendiju — full-screen Frosted blur + 60 FPS Spring animacija */
+    #stipModalOverlay[hidden] {
+      display: none !important;
+    }
+    #stipModalOverlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 99999;
+      background: rgba(235, 242, 247, 0.35);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #stipModalOverlay.is-open {
+      opacity: 1;
+    }
+    #stipModalCard {
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(238, 244, 248, 0.94) 100%);
+      border: 1.5px solid #ffffff;
+      border-radius: 26px;
+      padding: 1.5rem 1.6rem;
+      box-shadow: 0 24px 60px rgba(22, 33, 39, 0.18);
+      color: #162127;
+      transform: translate3d(0, 22px, 0) scale(0.92);
+      opacity: 0;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+    #stipModalOverlay.is-open #stipModalCard {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+    }
+
+
+
+
 
   </style>
 </head>
@@ -2494,6 +2558,15 @@
         <p class="tagline" data-i18n="tagline">Pitanja o gradu, uslugama i događajima na jednom mjestu</p>
   <div id="cityLiveBar" class="city-live-bar" aria-live="polite"></div>
   <div id="docExpiryAlert" class="expiry-alert" hidden></div>
+
+        <!-- Trenutno vrijeme u Prnjavoru uživo -->
+      <div id="prnjavorWeatherBar" style="display: flex; justify-content: center; margin: 0.55rem auto;">
+        <span id="prnjavorWeatherPill" style="display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.36rem 0.95rem; border-radius: 980px; background: rgba(255, 255, 255, 0.78); border: 1.5px solid rgba(255, 255, 255, 0.95); box-shadow: 0 6px 16px rgba(42, 65, 79, 0.08); font-weight: 800; font-size: 0.84rem; color: #2C4654;">
+          🌡️ Prnjavor: učitavam vrijeme...
+        </span>
+      </div>
+
+
     <!-- Frosted Aura Novogodišnji & Božićni Countdown -->
   <div id="winterCountdownBar" class="winter-bar">
     <div class="winter-frost" aria-hidden="true">❄ ❅ ❄</div>
@@ -2527,7 +2600,7 @@
         <div class="answer" id="answer" aria-live="polite"><h2 id="answerTitle"></h2><p id="answerText"></p></div>
 
                 <div class="demo-guide">
-          <div class="demo-guide-title" data-i18n="dg_title">💡 Primjeri pitanja koja trenutno funkcionišu (kliknite za test):</div>
+          <div class="demo-guide-title" data-i18n="dg_title">💡 Primjeri pitanja(kliknite za test):</div>
           <div class="sample-chips">
             <button type="button" class="sample-chip" data-i18n="sq1">Koje je radno vrijeme Gradske uprave?</button>
             <button type="button" class="sample-chip" data-i18n="sq2">Kako izvaditi rodni list u Prnjavoru?</button>
@@ -2644,24 +2717,26 @@
 
         <div id="livePricesGrid" class="lp-grid">
           <!-- Kartica 1: Dizel + strelica za pumpe u Prnjavoru -->
-          <div class="lp-card lp-clickable" id="toggleStationsCard" role="button" tabindex="0" aria-expanded="false">
+                    <!-- Kartica 1: Dizel — BPS RS cjenovnik uživo -->
+          <a href="https://www.cijenegoriva.ba/republika-srpska" target="_blank" rel="noopener" class="lp-card lp-clickable" style="text-decoration: none;">
             <div class="lp-card-top">
               <span class="lp-cat" id="lpFuel1Lbl">⛽ Dizel (ED5) • Prnjavor</span>
-              <span class="lp-arrow" id="lpFuelArrow">▼</span>
+              <span class="lp-arrow">↗</span>
             </div>
-            <strong class="lp-val" id="lpDieselVal">3,52 – 3,59 KM / L</strong>
-            <small class="lp-note" id="lpFuelNote">Klikni ▼ za cijene po pumpama</small>
-          </div>
+            <strong class="lp-val" id="lpDieselVal">BPS RS cjenovnik ↗</strong>
+            <small class="lp-note" id="lpFuelNote">Zvanične cijene na pumpama (RS)</small>
+          </a>
 
-          <!-- Kartica 2: Benzin + TNG -->
-          <div class="lp-card lp-clickable" id="toggleStationsCard2" role="button" tabindex="0" aria-expanded="false">
+          <!-- Kartica 2: Benzin i TNG — BPS RS cjenovnik uživo -->
+          <a href="https://www.cijenegoriva.ba/republika-srpska" target="_blank" rel="noopener" class="lp-card lp-clickable" style="text-decoration: none;">
             <div class="lp-card-top">
-              <span class="lp-cat" id="lpFuel2Lbl">⛽ Benzin (BMB 95)</span>
-              <span class="lp-arrow" id="lpFuelArrow2">▼</span>
+              <span class="lp-cat" id="lpFuel2Lbl">⛽ Benzin (BMB 95) i TNG</span>
+              <span class="lp-arrow">↗</span>
             </div>
-            <strong class="lp-val" id="lpPetrolVal">3,48 – 3,55 KM / L</strong>
-            <small class="lp-note" id="lpLpgVal">Auto-plin (TNG): ~ 1,65 KM / L</small>
-          </div>
+            <strong class="lp-val" id="lpPetrolVal">BPS RS cjenovnik ↗</strong>
+            <small class="lp-note" id="lpLpgVal">Pregled po pumpama u Prnjavoru</small>
+          </a>
+
 
           <!-- Kartica 3: Kursna lista uživo -->
           <div class="lp-card">
@@ -2688,6 +2763,20 @@
         </div>
       </div>
 
+          <!-- Kartica za Gradsku stipendiju -->
+    <section class="section-block" id="stipendija-sec" style="max-width: 960px; margin: 1.5rem auto; padding: 0 1rem;">
+      <div style="background: linear-gradient(145deg, rgba(255,255,255,0.82) 0%, rgba(241,246,249,0.68) 100%); border: 1.5px solid rgba(255,255,255,0.92); border-radius: 24px; padding: 1.35rem 1.5rem; box-shadow: 0 12px 28px rgba(42,65,79,0.08); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+        <div style="flex: 1; min-width: 240px;">
+          <span style="display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #2C4654; background: rgba(92,126,143,0.16); padding: 0.2rem 0.65rem; border-radius: 980px; margin-bottom: 0.35rem;" id="stipBadge">Gradska uprava • Taksa: 0,00 KM</span>
+          <h2 style="font-size: 1.22rem; font-weight: 800; color: #162127; margin-bottom: 0.2rem;" id="stipCardTitle">🎓 Gradska stipendija — Prnjavor</h2>
+          <p style="font-size: 0.85rem; color: #3B4C56; margin: 0;" id="stipCardSub">Provjerite spisak potrebnih dokumenata i uslove za srednjoškolce i studente</p>
+        </div>
+        <button type="button" id="openStipModalBtn" style="border: 0; background: #4A6B7C; color: #ffffff; font: inherit; font-size: 0.88rem; font-weight: 800; padding: 0.72rem 1.35rem; border-radius: 980px; cursor: pointer; box-shadow: 0 6px 16px rgba(74,107,124,0.28); transition: transform 0.2s, background 0.18s;">
+          Otvori vodič i dokumenta
+        </button>
+      </div>
+    </section>
+
 
 
       <!-- 1. LIČNI DOKUMENTI -->
@@ -2704,7 +2793,7 @@
           </div>
           <div class="num-card">
             <div><h4 data-i18n="pr_voz">Vozačka dozvola</h4><p data-i18n="pr_voz_d">Izdavanje / produženje • Stariji od 65 god: 30,00 KM</p></div>
-            <span class="price-tag">60,00 KM</span>
+            <span class="price-tag">70,00 KM</span>
           </div>
         </div>
       </div>
@@ -2762,7 +2851,7 @@
         <div style="display:flex;flex-wrap:wrap;gap:0.75rem 1.25rem;margin:0.75rem 0;font-size:0.92rem;color:var(--text)">
           <label><input type="checkbox" class="doc-chk" value="18"> <span data-i18n="pr_lk">Lična karta</span> (18 KM)</label>
           <label><input type="checkbox" class="doc-chk" value="50"> <span data-i18n="pr_pas">Pasoš</span> (50 KM)</label>
-          <label><input type="checkbox" class="doc-chk" value="60"> <span data-i18n="pr_voz">Vozačka dozvola</span> (60 KM)</label>
+          <label><input type="checkbox" class="doc-chk" value="60"> <span data-i18n="pr_voz">Vozačka dozvola</span> (70 KM)</label>
           <label><input type="checkbox" class="doc-chk" value="5" data-tax="1"> <span data-i18n="pr_izv">Izvod iz matične knjige</span> (5 KM)</label>
           <label><input type="checkbox" class="doc-chk" value="5" data-tax="1"> <span data-i18n="calc_cit">Uvjerenje o državljanstvu</span> (5 KM)</label>
         </div>
@@ -2987,7 +3076,7 @@
           <div class="num-card">
             <div><h4 data-i18n="nb_por">Poreska uprava RS — PJ Prnjavor</h4><p data-i18n="nb_por_d">Područna jedinica Prnjavor</p></div>
             <div class="call-row">
-              <a class="call-btn" href="tel:051663411">051/663-411</a>
+              <a class="call-btn" href="tel:051663411">051/660-661</a>
             </div>
           </div>
           <div class="num-card">
@@ -3012,11 +3101,11 @@
             <div class="call-row"><a class="call-btn" href="tel:051660358">051/660-358</a></div>
           </div>
           <div class="num-card">
-            <div><h4>JU Muzička škola „Konstantin Babić“</h4><p>Beogradska bb</p></div>
+            <div><h4>JU Muzička škola „Konstantin Babić“</h4><p>Vladike Platona</p></div>
             <div class="call-row"><a class="call-btn" href="tel:051663061">051/663-061</a></div>
           </div>
           <div class="num-card">
-            <div><h4>JU Dječiji vrtić „Naša radost“</h4><p>Beogradska br. 10</p></div>
+            <div><h4>JU Dječiji vrtić „Naša radost“</h4><p>Karađorđeva br. 1</p></div>
             <div class="call-row"><a class="call-btn" href="tel:051660108">051/660-108</a></div>
           </div>
           <div class="num-card">
@@ -3233,9 +3322,9 @@
             <strong class="calc-p" data-base="50">50 KM</strong>
           </label>
           <label class="calc-check">
-            <input type="checkbox" data-price="60" data-type="republic" data-name-sr="Vozačka dozvola (MUP RS)" data-name-en="Driver License (Ministry of Interior)">
+            <input type="checkbox" data-price="70" data-type="republic" data-name-sr="Vozačka dozvola (MUP RS)" data-name-en="Driver License (Ministry of Interior)">
             <span id="cItem7">Vozačka dozvola (MUP RS)</span>
-            <strong class="calc-p" data-base="60">60 KM</strong>
+            <strong class="calc-p" data-base="60">70 KM</strong>
           </label>
         </div>
 
@@ -3362,9 +3451,44 @@
     </div>
   </div>
 
+      <!-- Dugme za dijeljenje aplikacije (Viber / WhatsApp / Kopiranje linka) -->
+    <div style="text-align: center; margin: 1.5rem auto 0.5rem; padding: 0 1rem;">
+      <button type="button" id="shareAppBtn" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.68rem 1.35rem; border-radius: 980px; background: rgba(255, 255, 255, 0.84); border: 1.5px solid #ffffff; color: #2C4654; font: inherit; font-size: 0.88rem; font-weight: 800; cursor: pointer; box-shadow: 0 8px 22px rgba(42, 65, 79, 0.1); transition: transform 0.2s, background 0.18s;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <span id="shareAppLbl">Podijeli PitajPrnjavor sa sugrađanima</span>
+      </button>
+    </div>
+
+
 
 
   <footer data-i18n="footer">Odgovori su informativne prirode. Za zvanične podatke obratite se Gradu Prnjavoru.</footer>
+
+      <!-- Pop-up (Modal) za Gradsku stipendiju -->
+    <div id="stipModalOverlay" hidden>
+      <div id="stipModalCard" role="dialog" aria-modal="true" aria-labelledby="stipModalHeading">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.9rem;">
+          <h3 id="stipModalHeading" style="font-size: 1.2rem; font-weight: 800; color: #2C4654; margin: 0;">🎓 Stipendija Grada Prnjavora</h3>
+          <button type="button" id="closeStipModalBtn" aria-label="Zatvori" style="width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1px solid rgba(92,126,143,0.3); background: rgba(255,255,255,0.85); color: #162127; font-size: 1.1rem; font-weight: 800; cursor: pointer;">✕</button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; background: rgba(92,126,143,0.14); padding: 0.3rem; border-radius: 980px; margin-bottom: 1rem;">
+          <button type="button" id="stipTabHs" style="border: 0; border-radius: 980px; padding: 0.5rem 0.8rem; font: inherit; font-size: 0.84rem; font-weight: 800; cursor: pointer; background: #4A6B7C; color: #ffffff;">Srednjoškolci</button>
+          <button type="button" id="stipTabUni" style="border: 0; border-radius: 980px; padding: 0.5rem 0.8rem; font: inherit; font-size: 0.84rem; font-weight: 800; cursor: pointer; background: transparent; color: #2C4654;">Studenti</button>
+        </div>
+
+        <div id="stipInfoBox" style="font-size: 0.83rem; color: #2C4654; background: rgba(92,126,143,0.12); border-radius: 14px; padding: 0.75rem 0.95rem; margin-bottom: 0.95rem; line-height: 1.45;"></div>
+
+        <p style="font-size: 0.82rem; font-weight: 800; color: #3B4C56; margin-bottom: 0.5rem;" id="stipListLbl">Potrebna dokumentacija (označite šta ste pripremili):</p>
+        <div id="stipChecklistItems" style="display: flex; flex-direction: column; gap: 0.45rem; margin-bottom: 1.1rem;"></div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+          <a href="https://gradprnjavor.com" target="_blank" rel="noopener" id="stipPortalLink" style="flex: 1; min-width: 180px; text-align: center; text-decoration: none; background: #4A6B7C; color: #ffffff; font-size: 0.84rem; font-weight: 800; padding: 0.65rem 1rem; border-radius: 980px;">Konkursi na gradprnjavor.com ↗</a>
+          <a href="tel:051660588" id="stipCallLink" style="text-align: center; text-decoration: none; background: rgba(255,255,255,0.9); border: 1px solid rgba(92,126,143,0.35); color: #2C4654; font-size: 0.84rem; font-weight: 800; padding: 0.65rem 1rem; border-radius: 980px;">📞 051/660-588</a>
+        </div>
+      </div>
+    </div>
+
 
     <script>
     document.documentElement.classList.add('js');
@@ -5813,12 +5937,14 @@ setupVoiceReader(actionsEl, cleanPlain);
     }
 
             // ---------- Dnevne cijene goriva po pumpama u Prnjavoru + kursna lista ----------
-    const PRNJAVOR_STATIONS = [
-      { name: 'Nestro Petrol', locSr: 'Magistralni put / Centar', locEn: 'Main Road / Center', diesel: '3,55 KM', petrol: '3,51 KM' },
-      { name: 'NIS Petrol / Gazprom', locSr: 'Prnjavor (ulaz / magistrala)', locEn: 'Prnjavor (Highway)', diesel: '3,56 KM', petrol: '3,52 KM' },
-      { name: 'Nešković Petrol', locSr: 'Prnjavor', locEn: 'Prnjavor', diesel: '3,52 KM', petrol: '3,48 KM' },
-      { name: 'Brčko Gas', locSr: 'Prnjavor (magistralni put)', locEn: 'Prnjavor (Main Road)', diesel: '3,53 KM', petrol: '3,49 KM' }
+        const PRNJAVOR_STATIONS = [
+      { name: 'Nestro Petrol Prnjavor', locSr: 'Provjeri današnju cijenu na BPS RS ↗', locEn: 'Check today’s price on BPS RS ↗', diesel: 'BPS RS', petrol: 'Uživo' },
+      { name: 'NIS / Gazprom Prnjavor', locSr: 'Provjeri današnju cijenu na BPS RS ↗', locEn: 'Check today’s price on BPS RS ↗', diesel: 'BPS RS', petrol: 'Uživo' },
+      { name: 'Nešković Petrol Prnjavor', locSr: 'Provjeri današnju cijenu na BPS RS ↗', locEn: 'Check today’s price on BPS RS ↗', diesel: 'BPS RS', petrol: 'Uživo' },
+      { name: 'Brčko Gas Prnjavor', locSr: 'Provjeri današnju cijenu na BPS RS ↗', locEn: 'Check today’s price on BPS RS ↗', diesel: 'BPS RS', petrol: 'Uživo' },
+      { name: 'Hifa Petrol Prnjavor', locSr: 'Provjeri današnju cijenu na BPS RS ↗', locEn: 'Check today’s price on BPS RS ↗', diesel: 'BPS RS', petrol: 'Uživo' }
     ];
+
 
     const refreshPricesBtn = document.getElementById('refreshPricesBtn');
     const stationsDropdown = document.getElementById('stationsDropdown');
@@ -5860,11 +5986,12 @@ setupVoiceReader(actionsEl, cleanPlain);
       toggleStationsCard2.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleStationsMenu(); } });
     }
 
-    async function updateDailyPrices(isManual = false) {
+        async function updateDailyPrices(isManual = false) {
       const isEn = typeof lang !== 'undefined' && lang === 'en';
       const todayStr = new Date().toLocaleDateString('sr-Latn-BA');
-
       const setTxt = (id, sr, en) => { const el = document.getElementById(id); if (el) el.textContent = isEn ? en : sr; };
+
+
       setTxt('lpTitle', 'Dnevne cijene i kursna lista (Prnjavor)', 'Daily Prices & Exchange Rates (Prnjavor)');
       setTxt('lpDateBadge', `Danas: ${todayStr}`, `Today: ${todayStr}`);
       if (refreshPricesBtn) {
@@ -5962,6 +6089,182 @@ setupVoiceReader(actionsEl, cleanPlain);
     document.querySelectorAll('.lang button').forEach(btn => {
       btn.addEventListener('click', () => setTimeout(syncSupportLanguage, 30));
     });
+
+        // ---------- Vrijeme u Prnjavoru uživo (Open-Meteo API) ----------
+    async function loadPrnjavorWeather() {
+      const pill = document.getElementById('prnjavorWeatherPill');
+      if (!pill) return;
+      try {
+        const wUrl = 'https://api.open-meteo.' + 'com/v1/forecast?latitude=44.8703&longitude=17.6628&current=temperature_2m,weather_code&timezone=Europe%2FSarajevo';
+        const res = await fetch(wUrl);
+        if (!res.ok) return;
+        const data = await res.json();
+        const temp = Math.round(data?.current?.temperature_2m);
+        const code = data?.current?.weather_code ?? 0;
+        let icon = '☀️';
+        let descSr = 'Vedro';
+        let descEn = 'Clear';
+        if (code >= 71 && code <= 86) { icon = '❄️'; descSr = 'Snijeg'; descEn = 'Snow'; }
+        else if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) { icon = '🌧️'; descSr = 'Kiša'; descEn = 'Rain'; }
+        else if (code >= 95) { icon = '⛈️'; descSr = 'Pljusak'; descEn = 'Storm'; }
+        else if (code === 45 || code === 48) { icon = '🌫️'; descSr = 'Magla'; descEn = 'Fog'; }
+        else if (code >= 1 && code <= 3) { icon = '⛅'; descSr = 'Oblačno'; descEn = 'Cloudy'; }
+
+        const isEn = typeof lang !== 'undefined' && lang === 'en';
+        if (!Number.isNaN(temp)) {
+          pill.textContent = `${icon} Prnjavor: ${temp}°C • ${isEn ? descEn : descSr}`;
+        }
+      } catch (e) {}
+    }
+    loadPrnjavorWeather();
+
+        // ---------- Pop-up meni za Gradsku stipendiju (60 FPS animacija + Srednjoškolci / Studenti) ----------
+    const STIPENDIJA_DATA = {
+      hs: {
+        infoSr: '📍 Predaja: Šalter sala Gradske uprave (Karađorđeva 2, 07:00–15:00h) • 💰 Gradska taksa i ovjera kućne liste su <b>0,00 KM (besplatno za učenike)</b>.',
+        infoEn: '📍 Submit at: City Hall Service Hall (Karađorđeva 2, 07:00–15:00h) • 💰 Municipal fee & household list certification are <b>0.00 KM (free for students)</b>.',
+        docsSr: [
+          'Popunjen zahtjev za stipendiju (Šalter sala ili gradprnjavor.com)',
+          'Potvrda o redovnom pohađanju srednje škole',
+          'Svjedočanstva prethodnih razreda / potvrda o prosjeku ocjena',
+          'Uvjerenje o prebivalištu (CIPS — PS Prnjavor)',
+          'Kućna lista (ovjera u Šalter sali) i dokazi o primanjima domaćinstva',
+          'Izjava da učenik ne prima stipendiju iz drugih javnih izvora',
+          'Kopija kartice tekućeg/žiro računa u banci'
+        ],
+        docsEn: [
+          'Completed scholarship application form (Service Hall or gradprnjavor.com)',
+          'Certificate of regular high school attendance',
+          'Previous grade transcripts / GPA confirmation',
+          'Residence certificate (CIPS — Police Station Prnjavor)',
+          'Household list (certified at City Hall) & household income proof',
+          'Statement of not receiving another public scholarship',
+          'Copy of bank current account card'
+        ]
+      },
+      uni: {
+        infoSr: '📍 Predaja: Šalter sala Gradske uprave (Karađorđeva 2, 07:00–15:00h) • 💰 Gradska taksa i ovjera dokumenata za stipendiju su <b>0,00 KM (oslobođeno za studente)</b>.',
+        infoEn: '📍 Submit at: City Hall Service Hall (Karađorđeva 2, 07:00–15:00h) • 💰 Municipal fees for scholarship documents are <b>0.00 KM (exempt for students)</b>.',
+        docsSr: [
+          'Popunjen zahtjev za studentsku stipendiju (Šalter sala ili gradprnjavor.com)',
+          'Uvjerenje o redovnom studiranju na visokoškolskoj ustanovi',
+          'Uvjerenje o položenim ispitima i prosjeku ocjena (za brucoše svjedočanstva srednje škole)',
+          'Uvjerenje o prebivalištu (CIPS — PS Prnjavor)',
+          'Kućna lista (ovjera u Šalter sali) i dokazi o primanjima članova domaćinstva',
+          'Ovjerena izjava da student ne prima drugu javnu stipendiju',
+          'Kopija kartice tekućeg/žiro računa na ime studenta'
+        ],
+        docsEn: [
+          'Completed university scholarship application form',
+          'Certificate of regular university enrollment',
+          'Official exam transcript and GPA certificate',
+          'Residence certificate (CIPS — Police Station Prnjavor)',
+          'Household list (certified at City Hall) & household income proof',
+          'Certified statement of not receiving another public scholarship',
+          'Copy of student’s bank current account card'
+        ]
+      }
+    };
+
+    let activeStipTab = 'hs';
+    const stipOverlay = document.getElementById('stipModalOverlay');
+    const openStipBtn = document.getElementById('openStipModalBtn');
+    const closeStipBtn = document.getElementById('closeStipModalBtn');
+    const stipTabHs = document.getElementById('stipTabHs');
+    const stipTabUni = document.getElementById('stipTabUni');
+
+    function renderStipModal() {
+      const isEn = typeof lang !== 'undefined' && lang === 'en';
+      const data = STIPENDIJA_DATA[activeStipTab];
+      const infoBox = document.getElementById('stipInfoBox');
+      const listEl = document.getElementById('stipChecklistItems');
+      if (!infoBox || !listEl) return;
+
+      if (stipTabHs && stipTabUni) {
+        stipTabHs.style.background = activeStipTab === 'hs' ? '#4A6B7C' : 'transparent';
+        stipTabHs.style.color = activeStipTab === 'hs' ? '#ffffff' : '#2C4654';
+        stipTabHs.textContent = isEn ? 'High School Students' : 'Srednjoškolci';
+
+        stipTabUni.style.background = activeStipTab === 'uni' ? '#4A6B7C' : 'transparent';
+        stipTabUni.style.color = activeStipTab === 'uni' ? '#ffffff' : '#2C4654';
+        stipTabUni.textContent = isEn ? 'University Students' : 'Studenti';
+      }
+
+      infoBox.innerHTML = isEn ? data.infoEn : data.infoSr;
+      const docs = isEn ? data.docsEn : data.docsSr;
+
+      listEl.innerHTML = docs.map(item => `
+        <label style="display: flex; align-items: flex-start; gap: 0.6rem; background: rgba(255,255,255,0.85); border: 1px solid rgba(92,126,143,0.22); border-radius: 12px; padding: 0.6rem 0.8rem; cursor: pointer; font-size: 0.86rem; line-height: 1.4;">
+          <input type="checkbox" style="margin-top: 0.2rem; accent-color: #4A6B7C; width: 1rem; height: 1rem; flex-shrink: 0;" />
+          <span>${item}</span>
+        </label>
+      `).join('');
+    }
+
+    function openStipModal() {
+      if (!stipOverlay) return;
+      renderStipModal();
+      stipOverlay.hidden = false;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          stipOverlay.classList.add('is-open');
+        });
+      });
+    }
+
+    function closeStipModal() {
+      if (!stipOverlay) return;
+      stipOverlay.classList.remove('is-open');
+      setTimeout(() => {
+        stipOverlay.hidden = true;
+      }, 260);
+    }
+
+    if (openStipBtn) openStipBtn.addEventListener('click', openStipModal);
+    if (closeStipBtn) closeStipBtn.addEventListener('click', closeStipModal);
+    if (stipOverlay) {
+      stipOverlay.addEventListener('click', e => {
+        if (e.target === stipOverlay) closeStipModal();
+      });
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && stipOverlay && !stipOverlay.hidden) closeStipModal();
+    });
+    if (stipTabHs) stipTabHs.addEventListener('click', () => { activeStipTab = 'hs'; renderStipModal(); });
+    if (stipTabUni) stipTabUni.addEventListener('click', () => { activeStipTab = 'uni'; renderStipModal(); });
+
+        // ---------- Dugme Podijeli aplikaciju (Native Share + Clipboard fallback) ----------
+    const shareAppBtn = document.getElementById('shareAppBtn');
+    const shareAppLbl = document.getElementById('shareAppLbl');
+
+    if (shareAppBtn && shareAppLbl) {
+      shareAppBtn.addEventListener('click', async () => {
+        const isEn = typeof lang !== 'undefined' && lang === 'en';
+        const shareUrl = window.location.origin && window.location.origin.startsWith('http')
+          ? window.location.origin + window.location.pathname
+          : window.location.href;
+        const shareTitle = 'PitajPrnjavor — Digitalni informator Grada Prnjavora';
+        const shareText = isEn
+          ? 'Check out PitajPrnjavor — free digital city assistant for Prnjavor!'
+          : 'Isprobaj PitajPrnjavor — besplatni digitalni gradski informator za Prnjavor!';
+
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+            return;
+          } catch (e) {}
+        }
+
+        try {
+          await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
+          const oldText = shareAppLbl.textContent;
+          shareAppLbl.textContent = isEn ? 'Link copied! Ready to paste' : 'Link je kopiran! Spreman za slanje';
+          setTimeout(() => { shareAppLbl.textContent = oldText; }, 2500);
+        } catch (e) {}
+      });
+    }
+
+
 
 
   </script>
