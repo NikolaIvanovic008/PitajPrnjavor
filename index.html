@@ -4561,6 +4561,14 @@ setupVoiceReader(actionsEl, cleanPlain);
     });
 
     const data = await res.json();
+
+    if (res.status === 429) {
+      renderFinalAnswer(curLang === 'en'
+        ? 'Too many questions in a short time. Please wait a minute and try again.'
+        : 'Postavili ste previše pitanja u kratkom roku. Sačekajte minut pa pokušajte ponovo.');
+      return;
+    }
+
     if (!res.ok || !data.answer) {
       throw new Error(data.error || 'Worker error');
     }
@@ -5272,7 +5280,7 @@ setupVoiceReader(actionsEl, cleanPlain);
           q: 'Policijska stanica Prnjavor'
         },
         {
-          keys: ['pošta', '78430', 'post office'],
+          keys: ['pošta', 'post office'],
           nameSr: 'Pošte Srpske — Pošta 78430 Prnjavor',
           nameEn: 'Post Office 78430 Prnjavor',
           addr: 'Svetog Save 16, Prnjavor',
