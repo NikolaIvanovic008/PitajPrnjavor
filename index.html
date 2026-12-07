@@ -2897,9 +2897,10 @@
           <h2 style="font-size: 1.22rem; font-weight: 800; color: #162127; margin-bottom: 0.2rem;" id="stipCardTitle">🎓 Gradska stipendija — Prnjavor</h2>
           <p style="font-size: 0.85rem; color: #3B4C56; margin: 0;" id="stipCardSub">Provjerite spisak potrebnih dokumenata i uslove za srednjoškolce i studente</p>
         </div>
-        <button type="button" id="openStipModalBtn" style="border: 0; background: #4A6B7C; color: #ffffff; font: inherit; font-size: 0.88rem; font-weight: 800; padding: 0.72rem 1.35rem; border-radius: 980px; cursor: pointer; box-shadow: 0 6px 16px rgba(74,107,124,0.28); transition: transform 0.2s, background 0.18s;">
-          Otvori vodič i dokumenta
-        </button>
+        <button onclick="openStipendijaModal()" style="display: block; margin: 14px auto 0 auto; padding: 12px 24px; border-radius: 999px; border: none; background: #4a5d6e; color: #fff; font-weight: 700; font-size: 0.95rem; cursor: pointer;">
+  Otvori vodič i dokumenta
+</button>
+
       </div>
     </section>
 
@@ -4361,21 +4362,18 @@
       if (inList) html += '</ul>';
       return html || `<p>${bolded}</p>`;
     }
-    function buildActionsHtml(plainAnswer) {
+        function buildActionsHtml(plainAnswer) {
       const isEn = lang === 'en';
       return `
-        <div class="answer-actions" data-raw="${encodeURIComponent(plainAnswer)}">
-          <div class="action-group">
-            <button type="button" class="act-btn rate-up">👍 ${isEn ? 'Helpful' : 'Korisno'}</button>
-            <button type="button" class="act-btn rate-down">👎 ${isEn ? 'Not accurate' : 'Nije tačno'}</button>
-            <span class="feedback-note"></span>
-          </div>
-          <div class="action-group">
-            <button type="button" class="act-btn copy-ans">📋 ${isEn ? 'Copy' : 'Kopiraj'}</button>
-            <button type="button" class="act-btn share-ans">📤 ${isEn ? 'Share' : 'Podijeli'}</button>
-          </div>
+        <div class="answer-actions" data-raw="${encodeURIComponent(plainAnswer)}" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; max-width: 310px; margin: 16px auto 0 auto; width: 100%;">
+          <button type="button" class="act-btn rate-up" style="flex: 0 1 auto; min-width: 125px; justify-content: center;">👍 ${isEn ? 'Helpful' : 'Korisno'}</button>
+          <button type="button" class="act-btn rate-down" style="flex: 0 1 auto; min-width: 125px; justify-content: center;">👎 ${isEn ? 'Not accurate' : 'Nije tačno'}</button>
+          <button type="button" class="act-btn copy-ans" style="flex: 0 1 auto; min-width: 125px; justify-content: center;">📋 ${isEn ? 'Copy' : 'Kopiraj'}</button>
+          <button type="button" class="act-btn share-ans" style="flex: 0 1 auto; min-width: 125px; justify-content: center;">📤 ${isEn ? 'Share' : 'Podijeli'}</button>
+          <span class="feedback-note" style="width: 100%; text-align: center; display: block;"></span>
         </div>`;
     }
+
 
         function renderFinalAnswer(rawMarkdown) {
       if (!ansBox) return;
