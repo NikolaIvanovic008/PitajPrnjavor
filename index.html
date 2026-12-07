@@ -2768,10 +2768,10 @@
         </div>
 
         <div class="support-btns">
-          <a href="https://patreon.com" target="_blank" rel="noopener" class="sup-btn" id="supPatreonBtn">
+          <a href="https://www.patreon.com/cw/PitajPrnjavor" target="_blank" rel="noopener" class="sup-btn" id="supPatreonBtn">
             <span>Podrži na Patreonu (mjesečno)</span>
           </a>
-          <a href="https://ko-fi.com" target="_blank" rel="noopener" class="sup-btn" id="supBmacBtn">
+          <a href="https://ko-fi.com/pitajprnjavor" target="_blank" rel="noopener" class="sup-btn" id="supBmacBtn">
             <span>Podrži na Ko-fi (jednokratno)</span>
           </a>
         </div>
@@ -4542,12 +4542,43 @@ setupVoiceReader(actionsEl, cleanPlain);
 
     async function askPitajPrnjavorAI(questionText) {
   if (!questionText) return;
-  const lang = document.documentElement.lang === 'en' ? 'en' : 'sr';
-  const msg = lang === 'en'
-    ? 'The AI assistant is currently being upgraded. For official city information in Prnjavor, please call **051/660-588**.'
-    : 'AI asistent je trenutno u fazi nadogradnje. Za zvanične gradske informacije pozovite centralu Gradske uprave Prnjavor na **051/660-588**.';
-  if (typeof renderFinalAnswer === 'function') {
-    renderFinalAnswer(msg);
+  const WORKER_URL = "https://pitaj-prnjavor-api.ivanovicnikola008.workers.dev";
+  const curLang = document.documentElement.lang === 'en' ? 'en' : 'sr';
+  const btn = document.querySelector('#searchForm button[type="submit"]');
+
+  if (ansBox) {
+    ansBox.innerHTML = `<div class="ai-thinking"><span>${curLang === 'en' ? 'Searching Prnjavor database' : 'Provjeravam podatke za Prnjavor'}</span><span class="ai-dots"><span></span><span></span><span></span></span></div>`;
+    ansBox.classList.add('show', 'open', 'visible');
+    ansBox.hidden = false;
+  }
+  if (btn) btn.disabled = true;
+
+  try {
+    const res = await fetch(WORKER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: questionText, lang: curLang })
+    });
+
+    const data = await res.json();
+    if (!res.ok || !data.answer) {
+      throw new Error(data.error || 'Worker error');
+    }
+
+    renderFinalAnswer(data.answer);
+  } catch (err) {
+    // Rezerva ako je dnevna kvota potrošena ili je mreža nedostupna
+    const fallback = typeof findMatch === 'function' ? findMatch(questionText) : null;
+    if (fallback) {
+      renderFinalAnswer(`${fallback.o}\n\n*(Izvor: ${fallback.i})*`);
+    } else {
+      const msg = curLang === 'en'
+        ? 'The AI service is temporarily busy. For official info in Prnjavor, call City Hall at **051/660-588**.'
+        : 'AI servis je trenutno zauzet ili je dostignut dnevni limit. Za zvanične informacije pozovite centralu Gradske uprave Prnjavor na **051/660-588**.';
+      renderFinalAnswer(msg);
+    }
+  } finally {
+    if (btn) btn.disabled = false;
   }
 }
 
