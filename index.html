@@ -3641,11 +3641,17 @@
     </div>
   </div>
 
-      <!-- Dugme za dijeljenje aplikacije (Viber / WhatsApp / Kopiranje linka) -->
-    <div style="text-align: center; margin: 1.5rem auto 0.5rem; padding: 0 1rem;">
+      <!-- Dugmad za dijeljenje aplikacije i QR kod za Šalter salu -->
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; margin: 1.5rem auto 0.5rem; padding: 0 1rem;">
       <button type="button" id="shareAppBtn" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.68rem 1.35rem; border-radius: 980px; background: rgba(255, 255, 255, 0.84); border: 1.5px solid #ffffff; color: #2C4654; font: inherit; font-size: 0.88rem; font-weight: 800; cursor: pointer; box-shadow: 0 8px 22px rgba(42, 65, 79, 0.1); transition: transform 0.2s, background 0.18s;">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
         <span id="shareAppLbl">Podijeli PitajPrnjavor sa sugrađanima</span>
+      </button>
+      <button type="button" id="openQrBtn" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.68rem 1.35rem; border-radius: 980px; background: rgba(74, 107, 124, 0.14); border: 1.5px solid rgba(74, 107, 124, 0.35); color: #2C4654; font: inherit; font-size: 0.88rem; font-weight: 800; cursor: pointer; box-shadow: 0 8px 22px rgba(42, 65, 79, 0.08); transition: transform 0.2s, background 0.18s;">
+        <span id="openQrLbl">📱 QR kod za Šalter salu</span>
+      </button>
+      <button type="button" id="openStatsBtn" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.68rem 1.35rem; border-radius: 980px; background: rgba(74, 107, 124, 0.14); border: 1.5px solid rgba(74, 107, 124, 0.35); color: #2C4654; font: inherit; font-size: 0.88rem; font-weight: 800; cursor: pointer; box-shadow: 0 8px 22px rgba(42, 65, 79, 0.08); transition: transform 0.2s, background 0.18s;">
+        <span id="openStatsLbl">📊 Statistika pitanja</span>
       </button>
     </div>
 
@@ -3696,6 +3702,37 @@
       </div>
       <p id="outageModalDesc" class="rep-modal-sub">Najavljena planirana isključenja struje ili vode:</p>
       <div id="outageModalList" style="display:flex;flex-direction:column;gap:0.6rem;margin-top:0.9rem;"></div>
+    </div>
+  </div>
+
+
+  <!-- Liquid Glass Pop-up za QR kod (Šalter sala i mjesne kancelarije) -->
+  <div id="qrModal" class="hol-modal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="hol-card rep-modal-card" style="text-align: center;">
+      <div class="rep-modal-top">
+        <h4 id="qrModalTitle">📱 QR kod — Pitaj Prnjavor</h4>
+        <button type="button" id="closeQrBtn" class="rep-x-btn" aria-label="Zatvori">✕</button>
+      </div>
+      <p id="qrModalDesc" class="rep-modal-sub">Spremno za štampu i postavljanje u Šalter sali i mjesnim kancelarijama:</p>
+      <div style="margin: 1rem auto; padding: 1.15rem; border-radius: 20px; background: #ffffff; border: 1px solid rgba(92,126,143,0.22); max-width: 280px; box-shadow: 0 10px 24px rgba(42,65,79,0.08);">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https%3A%2F%2Fnikolaivanovic008.github.io%2FPitajPrnjavor%2F" alt="QR kod Pitaj Prnjavor" style="width: 200px; height: 200px; display: block; margin: 0 auto 0.65rem;" />
+        <strong style="display: block; font-size: 0.92rem; color: #2C4654;" id="qrPosterTitle">Skeniraj i pitaj PitajPrnjavor</strong>
+        <span style="display: block; font-size: 0.76rem; color: #52636E; margin-top: 0.2rem;" id="qrPosterSub">Dokumenta, takse, brojevi i radno vrijeme — bez čekanja u redu.</span>
+      </div>
+      <button type="button" id="printQrBtn" class="rep-submit-btn" style="width: 100%;">🖨️ Odštampaj karticu (PDF / Štampač)</button>
+    </div>
+  </div>
+
+
+  <!-- Liquid Glass Pop-up za anonimnu statistiku pitanja građana (Ideja 5) -->
+  <div id="statsModal" class="hol-modal" role="dialog" aria-modal="true" aria-labelledby="statsModalTitle">
+    <div class="hol-card rep-modal-card">
+      <div class="rep-modal-top">
+        <h4 id="statsModalTitle">📊 Šta građani najčešće pitaju</h4>
+        <button type="button" id="closeStatsBtn" class="rep-x-btn" aria-label="Zatvori">✕</button>
+      </div>
+      <p id="statsModalDesc" class="rep-modal-sub">Anonimni pregled tema radi unapređenja gradskih usluga (bez ličnih podataka):</p>
+      <div id="statsBody" style="margin-top: 0.85rem;"></div>
     </div>
   </div>
 
@@ -6078,6 +6115,23 @@ setupVoiceReader(actionsEl, cleanPlain);
       }
 
       let allArticles = [];
+      try {
+        const wRes = await fetch('https://pitaj-prnjavor-api.ivanovicnikola008.workers.dev/news');
+        if (wRes.ok) {
+          const wData = await wRes.json();
+          if (wData && Array.isArray(wData.vijesti) && wData.vijesti.length > 0) {
+            allArticles = wData.vijesti.map(v => ({
+              source: v.izvor || 'Prnjavor',
+              title: v.naslov || '',
+              link: v.link || '#',
+              desc: v.sazetak || '',
+              pubDate: v.datum ? new Date(v.datum) : new Date()
+            }));
+          }
+        }
+      } catch (e) {}
+
+      if (allArticles.length === 0) {
       for (const feed of PRNJAVOR_FEEDS) {
         try {
           const api = 'https://api.rss2json.' + 'com/v1/api.json?rss_url=' + encodeURIComponent(feed.rss);
@@ -6097,6 +6151,7 @@ setupVoiceReader(actionsEl, cleanPlain);
             });
           }
         } catch (e) {}
+      }
       }
 
       if (allArticles.length > 0) {
@@ -6597,4 +6652,146 @@ setupVoiceReader(actionsEl, cleanPlain);
         btn.addEventListener('click', () => setTimeout(renderOutageUI, 30));
       });
     })();
+
+    // ---------- Ideja 4: QR kod za Šalter salu i mjesne kancelarije ----------
+    (function initQrModal() {
+      const openBtn = document.getElementById('openQrBtn');
+      const modal = document.getElementById('qrModal');
+      const closeBtn = document.getElementById('closeQrBtn');
+      const printBtn = document.getElementById('printQrBtn');
+      if (!openBtn || !modal) return;
+
+      function syncQrLang() {
+        const isEn = typeof lang !== 'undefined' && lang === 'en';
+        const setTxt = (id, sr, en) => { const el = document.getElementById(id); if (el) el.textContent = isEn ? en : sr; };
+        setTxt('openQrLbl', '📱 QR kod za Šalter salu', '📱 QR Code for City Hall');
+        setTxt('qrModalTitle', '📱 QR kod — Pitaj Prnjavor', '📱 QR Code — Pitaj Prnjavor');
+        setTxt('qrModalDesc', 'Spremno za štampu i postavljanje u Šalter sali i mjesnim kancelarijama:', 'Ready to print and display at City Hall & local village offices:');
+        setTxt('qrPosterTitle', 'Skeniraj i pitaj PitajPrnjavor', 'Scan & Ask PitajPrnjavor');
+        setTxt('qrPosterSub', 'Dokumenta, takse, brojevi i radno vrijeme — bez čekanja u redu.', 'Documents, fees, contacts & working hours — no waiting in line.');
+        setTxt('printQrBtn', '🖨️ Odštampaj karticu (PDF / Štampač)', '🖨️ Print Card (PDF / Printer)');
+      }
+
+      openBtn.addEventListener('click', () => {
+        syncQrLang();
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+      const closeQr = () => {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+      if (closeBtn) closeBtn.addEventListener('click', closeQr);
+      modal.addEventListener('click', e => { if (e.target === modal) closeQr(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeQr(); });
+      if (printBtn) {
+        printBtn.addEventListener('click', () => {
+          const isEn = typeof lang !== 'undefined' && lang === 'en';
+          const w = window.open('', '_blank', 'width=480,height=620');
+          if (!w) { window.print(); return; }
+          w.document.write(`<!DOCTYPE html><html><head><title>QR - Pitaj Prnjavor</title><style>body{font-family:sans-serif;text-align:center;padding:40px;color:#162127;} .box{border:2px solid #4A6B7C;border-radius:24px;padding:32px;max-width:340px;margin:0 auto;} img{width:220px;height:220px;margin:16px auto;display:block;} h2{color:#2C4654;margin:0 0 8px;} p{color:#3B4C56;font-size:14px;}</style></head><body><div class="box"><h2>Pitaj Prnjavor</h2><p>${isEn ? 'Scan & Ask — City of Prnjavor Digital Guide' : 'Skeniraj i pitaj — Digitalni vodič Grada Prnjavora'}</p><img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=https%3A%2F%2Fnikolaivanovic008.github.io%2FPitajPrnjavor%2F" /><p><strong>nikolaivanovic008.github.io/PitajPrnjavor</strong></p><p>${isEn ? 'Documents, fees, contacts & working hours.' : 'Dokumenta, takse, brojevi telefona i radno vrijeme bez čekanja u redu.'}</p></div><script>window.onload=()=>window.print();<\/script></body></html>`);
+          w.document.close();
+        });
+      }
+      syncQrLang();
+      document.querySelectorAll('.lang button').forEach(btn => {
+        btn.addEventListener('click', () => setTimeout(syncQrLang, 30));
+      });
+    })();
+
+    // ---------- Ideja 5: Anonimna statistika pitanja za Gradsku upravu ----------
+    (function initStatsModal() {
+      const openBtn = document.getElementById('openStatsBtn');
+      const modal = document.getElementById('statsModal');
+      const closeBtn = document.getElementById('closeStatsBtn');
+      const bodyEl = document.getElementById('statsBody');
+      if (!openBtn || !modal || !bodyEl) return;
+
+      const CAT_EN = {
+        dokumenti: 'Documents & Civil Registry',
+        komunalije: 'Utilities, Water & Power',
+        poljoprivreda: 'Subsidies & Agriculture',
+        uprava: 'City Hall & Leadership',
+        zdravstvo: 'Healthcare & Pharmacies',
+        saobracaj: 'Transport, Traffic & Parking',
+        turizam: 'About Prnjavor & Tourism',
+        ostalo: 'Other Questions'
+      };
+
+      function syncStatsLang() {
+        const isEn = typeof lang !== 'undefined' && lang === 'en';
+        const setTxt = (id, sr, en) => { const el = document.getElementById(id); if (el) el.textContent = isEn ? en : sr; };
+        setTxt('openStatsLbl', '📊 Statistika pitanja', '📊 Question Analytics');
+        setTxt('statsModalTitle', '📊 Šta građani najčešće pitaju', '📊 Top Citizen Topics');
+        setTxt('statsModalDesc', 'Anonimni pregled tema radi unapređenja gradskih usluga (bez ličnih podataka):', 'Anonymous topic overview to improve city services (zero personal data):');
+      }
+
+      async function loadStats() {
+        const isEn = typeof lang !== 'undefined' && lang === 'en';
+        bodyEl.innerHTML = '<p style="text-align:center;color:#52636E;font-size:0.9rem;padding:1rem 0;">' + (isEn ? 'Loading analytics...' : 'Učitavanje statistike...') + '</p>';
+        try {
+          const res = await fetch(WORKER_URL + '/stats', { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          const total = data.total || 0;
+          const unanswered = data.unansweredCount || 0;
+          const cats = Array.isArray(data.categories) ? data.categories : [];
+
+          let html = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin-bottom:1rem;">' +
+            '<div style="padding:0.75rem;border-radius:14px;background:rgba(255,255,255,0.78);border:1px solid rgba(92,126,143,0.2);text-align:center;">' +
+              '<div style="font-size:1.4rem;font-weight:800;color:#2C4654;">' + total + '</div>' +
+              '<div style="font-size:0.74rem;font-weight:700;color:#52636E;">' + (isEn ? 'Total Questions' : 'Ukupno pitanja') + '</div>' +
+            '</div>' +
+            '<div style="padding:0.75rem;border-radius:14px;background:rgba(255,255,255,0.78);border:1px solid rgba(92,126,143,0.2);text-align:center;">' +
+              '<div style="font-size:1.4rem;font-weight:800;color:#4A6B7C;">' + unanswered + '</div>' +
+              '<div style="font-size:0.74rem;font-weight:700;color:#52636E;">' + (isEn ? 'Topics to Expand' : 'Za dopunu baze') + '</div>' +
+            '</div>' +
+          '</div>';
+
+          if (total === 0) {
+            html += '<p style="font-size:0.86rem;color:#52636E;text-align:center;padding:0.5rem 0;">' +
+              (isEn ? 'Analytics will populate automatically as citizens ask questions.' : 'Statistika se počinje prikupljati automatski čim građani postave prva pitanja.') +
+              '</p>';
+          } else {
+            html += '<div style="display:flex;flex-direction:column;gap:0.55rem;">';
+            cats.forEach((c) => {
+              const label = isEn ? (CAT_EN[c.key] || c.label) : c.label;
+              html += '<div>' +
+                '<div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;color:#2C4654;margin-bottom:0.2rem;">' +
+                  '<span>' + label + '</span>' +
+                  '<span>' + c.count + ' (' + c.percent + '%)</span>' +
+                '</div>' +
+                '<div style="height:8px;border-radius:99px;background:rgba(92,126,143,0.16);overflow:hidden;">' +
+                  '<div style="height:100%;width:' + c.percent + '%;background:linear-gradient(90deg,#4A6B7C,#7B9EB0);border-radius:99px;"></div>' +
+                '</div>' +
+              '</div>';
+            });
+            html += '</div>';
+          }
+          bodyEl.innerHTML = html;
+        } catch (err) {
+          bodyEl.innerHTML = '<p style="text-align:center;color:#b44;font-size:0.88rem;padding:0.75rem 0;">' +
+            (isEn ? 'Could not load analytics right now. Please try again shortly.' : 'Trenutno nije moguće učitati statistiku. Pokušajte ponovo za trenutak.') +
+            '</p>';
+        }
+      }
+
+      const closeStats = () => {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+
+      openBtn.addEventListener('click', () => {
+        syncStatsLang();
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        loadStats();
+      });
+      if (closeBtn) closeBtn.addEventListener('click', closeStats);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeStats(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeStats(); });
+      document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => setTimeout(syncStatsLang, 30)));
+      syncStatsLang();
+    })();
+
   </script>
