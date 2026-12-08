@@ -4332,7 +4332,7 @@
     };
 
     function linkifyPhones(htmlStr) {
-      return htmlStr.replace(/(\b0\d{2}[\/\-]\d{3}[\-\s]?\d{3,4}\b|\b0800\s?\d{2}\s?\d{3}\b)/g, match => {
+      return htmlStr.replace(/(\b0\d{2}[\/\-\s]\d{3}[\-\s]?\d{3,4}\b|\b0800\s?\d{2}\s?\d{3}\b)/g, match => {
         const cleanTel = match.replace(/[^\d+]/g, '');
         return `<a href="tel:${cleanTel}" class="inline-tel" title="Pozovi ${match}">📞 ${match}</a>`;
       });
@@ -4540,6 +4540,7 @@ setupVoiceReader(actionsEl, cleanPlain);
       });
     });
 
+    let chatHistory = [];
     async function askPitajPrnjavorAI(questionText) {
   if (!questionText) return;
   const WORKER_URL = "https://pitaj-prnjavor-api.ivanovicnikola008.workers.dev";
@@ -4557,7 +4558,7 @@ setupVoiceReader(actionsEl, cleanPlain);
     const res = await fetch(WORKER_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ question: questionText, lang: curLang })
+      body: JSON.stringify({ question: questionText, lang: curLang, history: chatHistory.slice(-4) })
     });
 
     const data = await res.json();
@@ -4572,6 +4573,10 @@ setupVoiceReader(actionsEl, cleanPlain);
     if (!res.ok || !data.answer) {
       throw new Error(data.error || 'Worker error');
     }
+
+    chatHistory.push({ role: 'user', text: questionText });
+    chatHistory.push({ role: 'model', text: data.answer });
+    if (chatHistory.length > 6) chatHistory = chatHistory.slice(-6);
 
     renderFinalAnswer(data.answer);
   } catch (err) {
@@ -5256,6 +5261,7 @@ setupVoiceReader(actionsEl, cleanPlain);
         // ---------- Nova Ideja 2: Instant GPS Navigacija do ustanova u Prnjavoru ----------
     function buildNavRouteHtml(rawMarkdown, isEn) {
       const txt = (rawMarkdown || '').toLowerCase();
+      if (txt.includes('najnovijih vijesti') || txt.includes('izvor: prnjavor') || (txt.match(/izvor:/g) || []).length >= 2) return '';
       const places = [
         {
           keys: ['gradska uprava', 'opština', 'šalter sala', 'matični', 'city hall', 'municipality'],
