@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gradska uprava i rukovodstvo | PitajPrnjavor</title>
+  <meta name="description" content="Rukovodstvo Grada Prnjavora — Gradonačelnik dr Darko Tomaš, Predsjednik Skupštine Dražen Mikić, Zamjenik gradonačelnika Milica Jusupović i odjeljenja Gradske uprave." />
+  <link rel="icon" type="image/png" href="novi logo.png" />
+  <meta name="theme-color" content="#4A6B7C" />
+
+  <style>
+    :root {
+      --aura-blue: #4A6B7C;
+      --aura-blue-deep: #2C4654;
+      --aura-mist: #D4DDE2;
+      --text: #162127;
+      --muted: #3B4C56;
+      --surface: rgba(255, 255, 255, 0.74);
+      --line-bright: rgba(255, 255, 255, 0.92);
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 100%;
+    }
+
+    html.large-text {
+      font-size: 120% !important;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(155deg, #CFD8DE 0%, #B8C4CC 48%, #A8B6C0 100%);
+      min-height: 100vh;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 60 FPS GPU pozadinska aura */
+    .liquid-ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      transform: translateZ(0);
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(45px);
+      opacity: 0.55;
+      will-change: transform;
+      animation: floatAura 18s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(255,255,255,0.85), rgba(212,221,226,0.1));
+      top: -120px;
+      left: -100px;
+    }
+    .orb-2 {
+      width: 460px;
+      height: 460px;
+      background: radial-gradient(circle, rgba(74,107,124,0.38), rgba(189,199,206,0.05));
+      bottom: -140px;
+      right: -120px;
+      animation-delay: -6s;
+    }
+    @keyframes floatAura {
+      0%   { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(26px, -20px, 0); }
+    }
+
+    /* Zaglavlje */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px) saturate(165%);
+      -webkit-backdrop-filter: blur(16px) saturate(165%);
+      background: rgba(235, 241, 245, 0.75);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+      transform: translateZ(0);
+    }
+    .nav-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.75rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 1rem;
+      border-radius: 980px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      color: var(--aura-blue-deep);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(42, 65, 79, 0.08);
+      transition: transform 0.2s var(--spring), background 0.18s, color 0.18s;
+    }
+    .back-btn:hover {
+      background: var(--aura-blue);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .lang {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: rgba(255, 255, 255, 0.58);
+      padding: 0.25rem;
+      border-radius: 980px;
+      border: 1px solid rgba(255, 255, 255, 0.88);
+    }
+    .lang button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.28rem 0.7rem;
+      border-radius: 980px;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+    }
+    .lang button[aria-pressed="true"] {
+      background: var(--aura-blue);
+      color: #ffffff;
+    }
+    .a11y-btn[aria-pressed="true"] {
+      background: #162127 !important;
+      color: #ffffff !important;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.2rem 1.2rem 4rem;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 2.25rem;
+      animation: fadeUp 0.5s var(--spring) both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translate3d(0, 14px, 0); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .hero-logo {
+      width: 5.2rem;
+      height: 5.2rem;
+      object-fit: contain;
+      margin: 0 auto 0.8rem;
+      display: block;
+      filter: drop-shadow(0 10px 20px rgba(42, 65, 79, 0.18));
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--aura-blue-deep);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      padding: 0.28rem 0.9rem;
+      border-radius: 980px;
+      margin-bottom: 0.65rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.95rem, 4.8vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      line-height: 1.14;
+      margin-bottom: 0.6rem;
+    }
+    .hero p {
+      max-width: 42rem;
+      margin: 0 auto;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(241, 246, 249, 0.68) 100%);
+      border: 1.5px solid var(--line-bright);
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(42, 65, 79, 0.09), inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
+      transform: translateZ(0);
+    }
+
+    /* Rukovodstvo — 3 simetrične kartice */
+    .leaders-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+    @media (min-width: 820px) {
+      .leaders-grid {
+        grid-template-columns: repeat(3, 1fr);
+        align-items: stretch;
+      }
+    }
+
+    .leader-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.26s var(--spring), box-shadow 0.24s ease;
+    }
+    .leader-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(42, 65, 79, 0.14), inset 0 1.5px 1px rgba(255, 255, 255, 0.98);
+    }
+    .leader-card.is-mayor {
+      border-color: rgba(74, 107, 124, 0.45);
+    }
+
+    .leader-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(145deg, #dfe7ec, #c8d4dc);
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+    }
+    .leader-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+      transition: transform 0.4s var(--spring);
+    }
+    .leader-card:hover .leader-photo-wrap img {
+      transform: scale(1.03);
+    }
+    .role-pill {
+      position: absolute;
+      left: 0.85rem;
+      bottom: 0.75rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      background: rgba(44, 70, 84, 0.88);
+      backdrop-filter: blur(8px);
+      padding: 0.28rem 0.75rem;
+      border-radius: 980px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .leader-body {
+      padding: 1.25rem 1.35rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 0.65rem;
+    }
+    .leader-body h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .leader-sub {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--aura-blue-deep);
+    }
+    .leader-summary {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .leader-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .hl-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--aura-blue-deep);
+      background: rgba(92, 126, 143, 0.13);
+      border: 1px solid rgba(92, 126, 143, 0.24);
+      padding: 0.2rem 0.58rem;
+      border-radius: 980px;
+    }
+
+    .leader-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+    }
+    .btn-primary {
+      border: 0;
+      border-radius: 980px;
+      padding: 0.62rem 1rem;
+      background: var(--aura-blue);
+      color: #ffffff;
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(74, 107, 124, 0.25);
+      transition: background 0.18s, transform 0.2s var(--spring);
+    }
+    .btn-primary:hover {
+      background: var(--aura-blue-deep);
+      transform: translateY(-1px);
+    }
+    .btn-call {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.62rem 0.95rem;
+      border-radius: 980px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(92, 126, 143, 0.32);
+      color: var(--aura-blue-deep);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background 0.18s, color 0.18s;
+    }
+    .btn-call:hover {
+      background: var(--aura-blue);
+      color: #ffffff;
+    }
+
+    /* Sekcija odjeljenja Gradske uprave */
+    .section-head {
+      text-align: center;
+      margin-bottom: 1.2rem;
+    }
+    .section-head h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--aura-blue-deep);
+      margin-bottom: 0.25rem;
+    }
+    .section-head p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .dept-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.95rem;
+      margin-bottom: 2rem;
+    }
+    @media (min-width: 680px) {
+      .dept-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .dept-card {
+      padding: 1.25rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .dept-card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--aura-blue-deep);
+    }
+    .dept-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .dept-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .dept-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.38rem 0.8rem;
+      border-radius: 980px;
+      background: rgba(92, 126, 143, 0.12);
+      border: 1px solid rgba(92, 126, 143, 0.28);
+      color: var(--aura-blue-deep);
+      text-decoration: none;
+      font-size: 0.79rem;
+      font-weight: 700;
+    }
+    .dept-pill:hover {
+      background: var(--aura-blue);
+      color: #ffffff;
+    }
+
+    /* Fokusirani Liquid Glass Pop-up Modal sa blur-om okolo */
+    .profile-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      background: rgba(22, 33, 39, 0.42);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+    .profile-modal.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .profile-modal-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.95) 0%, rgba(238, 244, 248, 0.92) 100%);
+      border: 1.5px solid #ffffff;
+      border-radius: 26px;
+      padding: 1.5rem 1.65rem;
+      box-shadow: 0 28px 70px rgba(22, 33, 39, 0.28);
+      transform: translateY(14px) scale(0.96);
+      transition: transform 0.28s var(--spring);
+    }
+    .profile-modal.open .profile-modal-card {
+      transform: none;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .modal-close {
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 50%;
+      border: 1px solid rgba(92, 126, 143, 0.3);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .modal-close:hover {
+      background: var(--aura-blue);
+      color: #ffffff;
+    }
+
+    .modal-hero-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+      margin-bottom: 1.15rem;
+    }
+    @media (min-width: 580px) {
+      .modal-hero-row {
+        grid-template-columns: 220px 1fr;
+        align-items: start;
+      }
+    }
+    .modal-main-img {
+      width: 100%;
+      aspect-ratio: 4 / 4.2;
+      object-fit: cover;
+      object-position: center 15%;
+      border-radius: 18px;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 10px 24px rgba(42, 65, 79, 0.14);
+      background: #dce5ea;
+    }
+    .modal-thumbs {
+      display: flex;
+      gap: 0.45rem;
+      margin-top: 0.55rem;
+    }
+    .modal-thumb {
+      width: 66px;
+      height: 52px;
+      object-fit: cover;
+      object-position: center 15%;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.18s, border-color 0.18s, transform 0.18s;
+    }
+    .modal-thumb:hover { opacity: 1; }
+    .modal-thumb.active {
+      opacity: 1;
+      border-color: var(--aura-blue);
+      transform: scale(1.04);
+    }
+
+    .modal-info h3 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+    }
+    .modal-role {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--aura-blue-deep);
+      margin-bottom: 0.75rem;
+    }
+    .modal-meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
+    .modal-meta-list a {
+      color: var(--aura-blue-deep);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .modal-meta-list a:hover { text-decoration: underline; }
+
+    .modal-bio {
+      font-size: 0.91rem;
+      color: var(--text);
+      line-height: 1.62;
+      padding-top: 0.9rem;
+      border-top: 1px solid rgba(92, 126, 143, 0.2);
+    }
+    .modal-bio ul {
+      margin: 0.55rem 0 0 1.2rem;
+    }
+    .modal-bio li {
+      margin-bottom: 0.35rem;
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 1.5rem 1rem 2.5rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--aura-blue-deep);
+      font-weight: 800;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="liquid-ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="back-btn" id="backHomeBtn">← Nazad na PitajPrnjavor</a>
+      <div class="lang">
+        <button type="button" id="a11ySizeBtn" class="a11y-btn" aria-pressed="false" title="Uvećaj slova">A+</button>
+        <button type="button" id="btnSr" aria-pressed="true">SRP</button>
+        <button type="button" id="btnEn" aria-pressed="false">ENG</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="novi logo.png" alt="Grb Grada Prnjavora" class="hero-logo" />
+      <span class="hero-badge" id="guBadge">Grad Prnjavor • Institucijski vodič</span>
+      <h1 id="guTitle">Gradska uprava i rukovodstvo Grada</h1>
+      <p id="guSubtitle">Upoznajte rukovodstvo Grada Prnjavora, ključna odjeljenja Gradske uprave i direktne kontakte za građane.</p>
+    </section>
+
+    <section class="leaders-grid" id="leadersGrid"></section>
+
+    <section>
+      <div class="section-head">
+        <h2 id="deptTitle">Odjeljenja i službe Gradske uprave</h2>
+        <p id="deptSub">Brzi pregled nadležnosti i direktni kontakti u Karađorđevoj br. 2 (radno vrijeme: pon–pet 07:00–15:00)</p>
+      </div>
+      <div class="dept-grid" id="deptGrid"></div>
+    </section>
+  </main>
+
+  <!-- Fokusirani Liquid Glass Pop-up sa zamućenom pozadinom -->
+  <div class="profile-modal" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <div class="profile-modal-card">
+      <div class="modal-top">
+        <span class="hl-chip" id="modalBadge">Grad Prnjavor</span>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Zatvori">✕</button>
+      </div>
+
+      <div class="modal-hero-row">
+        <div>
+          <img id="modalMainImg" class="modal-main-img" src="" alt="" />
+          <div id="modalThumbs" class="modal-thumbs"></div>
+        </div>
+        <div class="modal-info">
+          <h3 id="modalName"></h3>
+          <div class="modal-role" id="modalRole"></div>
+          <div class="modal-meta-list" id="modalMeta"></div>
+          <div class="leader-highlights" id="modalHighlights"></div>
+        </div>
+      </div>
+
+      <div class="modal-bio" id="modalBio"></div>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 PitajPrnjavor • <a href="index.html" id="footerBackLink">Povratak na digitalni informator</a>
+  </footer>
+
+  <script>
+    let lang = localStorage.getItem('pp_lang') || 'sr';
+    const btnSr = document.getElementById('btnSr');
+    const btnEn = document.getElementById('btnEn');
+    const a11yBtn = document.getElementById('a11ySizeBtn');
+
+    const LEADERS = [
+      {
+        id: 'tomas',
+        isMayor: true,
+        photos: ['darko 1.jpg', 'darko 2.jpg', 'darko 3.jpg'],
+        name: 'Dr Darko Tomaš',
+        roleSr: 'Gradonačelnik Grada Prnjavora',
+        roleEn: 'Mayor of the City of Prnjavor',
+        badgeSr: 'Gradonačelnik',
+        badgeEn: 'Mayor',
+        phone: '051/663-740',
+        email: 'kabinetgradonacelnika@gradprnjavor.com',
+        address: 'Karađorđeva br. 2, 78430 Prnjavor',
+        hoursSr: 'Ponedjeljak–petak 07:00–15:00',
+        hoursEn: 'Monday–Friday 07:00–15:00',
+        tagsSr: ['Doktor ekonomskih nauka', 'Student generacije UNIBL', 'Status Grada 2023.'],
+        tagsEn: ['PhD in Economics', 'UNIBL Gold Plaque', 'City Status 2023'],
+        summarySr: 'Doktor ekonomskih nauka, nekadašnji učenik i student generacije Univerziteta u Banjoj Luci. Na čelu Prnjavora u više mandata, tokom kojih je Prnjavor 2023. godine zvanično dobio status Grada.',
+        summaryEn: 'PhD in Economic Sciences and former Valedictorian at the University of Banja Luka. Serving multiple terms leading Prnjavor, during which Prnjavor officially gained City status in 2023.',
+        bioSr: `
+          <p><strong>Darko Tomaš</strong> rođen je 23. avgusta 1980. godine i po zvanju je doktor ekonomskih nauka. Osnovnu školu i Gimnaziju završio je u Prnjavoru kao učenik generacije, a dodiplomski studij na Ekonomskom fakultetu Univerziteta u Banjoj Luci kao student generacije, za šta je nagrađen Zlatnom plaketom Univerziteta i posebnim priznanjem fakulteta.</p>
+          <ul>
+            <li><strong>Akademski i stručni put:</strong> Tokom studija bio je student prodekan, magistrirao je 2008. iz oblasti finansijskog menadžmenta, a doktorirao 2016. godine na istom fakultetu. Autor je preko 20 naučnih i stručnih radova iz računovodstva i revizije.</li>
+            <li><strong>Rukovodeće funkcije:</strong> Bio je direktor Fonda zdravstvenog osiguranja Republike Srpske (2012–2016), kao i načelnik Prnjavora u mandatima 2008–2012. i 2016–2023.</li>
+            <li><strong>Razvoj Prnjavora:</strong> Pod njegovim rukovodstvom Prnjavor je 2023. godine zvanično dobio status Grada, uz snažan fokus na Poslovnu zonu „Vijaka“, infrastrukturne projekte i privlačenje investicija.</li>
+          </ul>`,
+        bioEn: `
+          <p><strong>Darko Tomaš</strong> was born on August 23, 1980, and holds a PhD in Economic Sciences. He finished elementary school and Gymnasium in Prnjavor as Valedictorian, and graduated from the Faculty of Economics, University of Banja Luka as the top student of his generation, receiving the University Gold Plaque.</p>
+          <ul>
+            <li><strong>Academic Career:</strong> Served as Vice-Dean for Student Affairs, earned his Master's degree in Financial Management in 2008, and completed his PhD in 2016. Author of over 20 scientific papers in accounting and auditing.</li>
+            <li><strong>Public Leadership:</strong> Served as Director of the RS Health Insurance Fund (2012–2016) and Mayor of Prnjavor (2008–2012, 2016–present).</li>
+            <li><strong>City Milestone:</strong> Under his leadership, Prnjavor officially achieved City status in 2023, alongside major infrastructure and Vijaka Business Zone development.</li>
+          </ul>`
+      },
+      {
+        id: 'mikic',
+        isMayor: false,
+        photos: ['drazen 1.jpg', 'drazen 2.jpg', 'drazen 3.jpg'],
+        name: 'Dražen Mikić',
+        roleSr: 'Predsjednik Skupštine Grada Prnjavora',
+        roleEn: 'President of the City Assembly',
+        badgeSr: 'Predsjednik Skupštine',
+        badgeEn: 'Assembly President',
+        phone: '051/660-340',
+        email: '',
+        address: 'Karađorđeva br. 2 / Svetog Save br. 10, Prnjavor',
+        hoursSr: 'Ponedjeljak–petak 07:00–15:00',
+        hoursEn: 'Monday–Friday 07:00–15:00',
+        tagsSr: ['Skupština Grada', 'Više mandata odbornik', 'Regionalna saradnja'],
+        tagsEn: ['City Assembly', 'Multi-term Councilor', 'Regional Cooperation'],
+        summarySr: 'Dugogodišnji odbornik u Skupštini opštine i Grada Prnjavor i raniji predsjednik Odbora za regionalnu i međunarodnu saradnju. Izabran za predsjednika Skupštine Grada u decembru 2024. godine.',
+        summaryEn: 'Long-serving councilor in the Prnjavor Assembly and former Chair of the Committee for Regional and International Cooperation. Elected President of the City Assembly in December 2024.',
+        bioSr: `
+          <p><strong>Dražen Mikić</strong> rođen je 12. juna 1980. godine, živi u Prnjavoru i završio je gimnaziju.</p>
+          <ul>
+            <li><strong>Skupštinsko iskustvo:</strong> Dugogodišnji je odbornik u Skupštini Prnjavora kroz više mandata i obavljao je dužnost predsjednika Odbora za regionalnu i međunarodnu saradnju.</li>
+            <li><strong>Aktuelna funkcija:</strong> Na konstitutivnoj sjednici Skupštine Grada Prnjavora održanoj 4. decembra 2024. godine izabran je za predsjednika Skupštine Grada.</li>
+            <li><strong>Nadležnost:</strong> Predsjedava sjednicama Skupštine Grada, koordinira rad radnih tijela i predstavlja gradski parlament.</li>
+          </ul>`,
+        bioEn: `
+          <p><strong>Dražen Mikić</strong> was born on June 12, 1980, resides in Prnjavor, and completed Gymnasium.</p>
+          <ul>
+            <li><strong>Assembly Experience:</strong> Multi-term councilor in the Prnjavor Assembly and former Chair of the Committee for Regional and International Cooperation.</li>
+            <li><strong>Current Role:</strong> Elected President of the City Assembly of Prnjavor at the constitutive session on December 4, 2024.</li>
+            <li><strong>Responsibilities:</strong> Chairs City Assembly sessions, coordinates parliamentary committees, and oversees legislative procedures.</li>
+          </ul>`
+      },
+      {
+        id: 'jusupovic',
+        isMayor: false,
+        photos: ['milica 1.jpg'],
+        name: 'Milica Jusupović',
+        roleSr: 'Zamjenik gradonačelnika Grada Prnjavora',
+        roleEn: 'Deputy Mayor of the City of Prnjavor',
+        badgeSr: 'Zamjenik gradonačelnika',
+        badgeEn: 'Deputy Mayor',
+        phone: '051/660-136',
+        email: '',
+        address: 'Karađorđeva br. 2, 78430 Prnjavor',
+        hoursSr: 'Ponedjeljak–petak 07:00–15:00',
+        hoursEn: 'Monday–Friday 07:00–15:00',
+        tagsSr: ['Ekonomski razvoj', 'Društvene djelatnosti', 'Uprava od 2018.'],
+        tagsEn: ['Economic Development', 'Social Affairs', 'City Hall since 2018'],
+        summarySr: 'Diplomirala na Filozofskom fakultetu u Banjoj Luci. Od 2018. godine zaposlena u Gradskoj upravi u Odjeljenju za lokalni ekonomski razvoj i društvene djelatnosti; izabrana za zamjenika gradonačelnika 2024. godine.',
+        summaryEn: 'Graduated from the Faculty of Philosophy in Banja Luka. Working at Prnjavor City Hall since 2018 in the Department for Local Economic Development; elected Deputy Mayor in December 2024.',
+        bioSr: `
+          <p><strong>Milica Jusupović</strong> rođena je 27. maja 1992. godine u Prnjavoru, gdje je završila osnovnu i srednju školu, a Filozofski fakultet u Banjoj Luci (zvanje profesora razredne nastave).</p>
+          <ul>
+            <li><strong>Rad u Gradskoj upravi:</strong> Od 2018. godine zaposlena je u Gradskoj upravi Grada Prnjavor u Odjeljenju za lokalni ekonomski razvoj i društvene djelatnosti.</li>
+            <li><strong>Aktuelna funkcija:</strong> Za zamjenika gradonačelnika Grada Prnjavora izabrana je 4. decembra 2024. godine.</li>
+            <li><strong>Fokus rada:</strong> Podrška projektima lokalnog razvoja, društvenim djelatnostima, obrazovanju, mladima i svakodnevnoj koordinaciji sa građanima.</li>
+          </ul>`,
+        bioEn: `
+          <p><strong>Milica Jusupović</strong> was born on May 27, 1992, in Prnjavor, where she completed primary and secondary school before graduating from the Faculty of Philosophy in Banja Luka.</p>
+          <ul>
+            <li><strong>City Administration Experience:</strong> Employed at the City Administration of Prnjavor since 2018 in the Department for Local Economic Development and Social Affairs.</li>
+            <li><strong>Current Role:</strong> Elected Deputy Mayor of the City of Prnjavor on December 4, 2024.</li>
+            <li><strong>Focus Areas:</strong> Supporting local development projects, education, social programs, youth initiatives, and citizen outreach.</li>
+          </ul>`
+      }
+    ];
+
+    const DEPARTMENTS = [
+      {
+        titleSr: 'Šalter sala i Matični ured',
+        titleEn: 'Citizen Desk & Registry Office',
+        descSr: 'Izvodi iz matičnih knjiga (0 KM u redovnom postupku), uvjerenja o državljanstvu, ovjera potpisa i predaja zahtjeva za stipendije.',
+        descEn: 'Birth/marriage/death certificates (0 KM regular), citizenship certificates, signature verification, and scholarship applications.',
+        phone: '051/660-845',
+        email: 'maticar@gradprnjavor.com'
+      },
+      {
+        titleSr: 'Kabinet gradonačelnika',
+        titleEn: 'Mayor’s Office',
+        descSr: 'Protokol, zakazivanje sastanaka, praćenje javnih poziva, međunarodni projekti i informisanje javnosti.',
+        descEn: 'Protocol, meeting scheduling, public calls monitoring, international projects, and public communications.',
+        phone: '051/663-740',
+        email: 'kabinetgradonacelnika@gradprnjavor.com'
+      },
+      {
+        titleSr: 'Inspekcijski poslovi i Komunalna policija',
+        titleEn: 'Inspection & Municipal Police',
+        descSr: 'Komunalni red, prijava buke, nepropisnog otpada, uzurpacije javnih površina, te tržišna, građevinska i saobraćajna inspekcija.',
+        descEn: 'Municipal order, noise complaints, illegal waste reporting, public space protection, and market/construction inspections.',
+        phone: '051/660-588',
+        email: 'inspekcija@gradprnjavor.com'
+      },
+      {
+        titleSr: 'Centrala i Odjeljenje za privredu / LER',
+        titleEn: 'Switchboard & Economy / LED Dept.',
+        descSr: 'Otvaranje samostalnih djelatnosti (s.p.), podsticaji u poljoprivredi i privredi, te informacije o radu svih 18 mjesnih kancelarija.',
+        descEn: 'Small business registration, agriculture and economy subsidies, and schedules for all 18 local village offices.',
+        phone: '051/660-588',
+        email: 'ler@gradprnjavor.com'
+      }
+    ];
+
+    function renderPage() {
+      const isEn = lang === 'en';
+      if (btnSr) btnSr.setAttribute('aria-pressed', isEn ? 'false' : 'true');
+      if (btnEn) btnEn.setAttribute('aria-pressed', isEn ? 'true' : 'false');
+
+      const setTxt = (id, sr, en) => { const el = document.getElementById(id); if (el) el.textContent = isEn ? en : sr; };
+      setTxt('backHomeBtn', '← Nazad na PitajPrnjavor', '← Back to PitajPrnjavor');
+      setTxt('footerBackLink', 'Povratak na digitalni informator', 'Back to Digital Information Portal');
+      setTxt('guBadge', 'Grad Prnjavor • Institucijski vodič', 'City of Prnjavor • Institutional Guide');
+      setTxt('guTitle', 'Gradska uprava i rukovodstvo Grada', 'City Administration & Leadership');
+      setTxt('guSubtitle',
+        'Upoznajte rukovodstvo Grada Prnjavora, ključna odjeljenja Gradske uprave i direktne kontakte za građane.',
+        'Meet the leadership of the City of Prnjavor, key municipal departments, and direct citizen contacts.'
+      );
+      setTxt('deptTitle', 'Odjeljenja i službe Gradske uprave', 'City Administration Departments');
+      setTxt('deptSub',
+        'Brzi pregled nadležnosti i direktni kontakti u Karađorđevoj br. 2 (radno vrijeme: pon–pet 07:00–15:00)',
+        'Quick overview of responsibilities and direct contacts at 2 Karađorđeva St. (Mon–Fri 07:00–15:00)'
+      );
+
+      const grid = document.getElementById('leadersGrid');
+      if (grid) {
+        grid.innerHTML = LEADERS.map(person => {
+          const tags = (isEn ? person.tagsEn : person.tagsSr)
+            .map(t => `<span class="hl-chip">${t}</span>`)
+            .join('');
+          const cleanTel = person.phone.replace(/[^\d+]/g, '');
+          return `
+            <article class="glass-card leader-card ${person.isMayor ? 'is-mayor' : ''}">
+              <div class="leader-photo-wrap">
+                <img src="${person.photos[0]}" alt="${person.name}" loading="lazy" />
+                <span class="role-pill">${isEn ? person.badgeEn : person.badgeSr}</span>
+              </div>
+              <div class="leader-body">
+                <div>
+                  <h2>${person.name}</h2>
+                  <div class="leader-sub">${isEn ? person.roleEn : person.roleSr}</div>
+                </div>
+                <p class="leader-summary">${isEn ? person.summaryEn : person.summarySr}</p>
+                <div class="leader-highlights">${tags}</div>
+                <div class="leader-actions">
+                  <button type="button" class="btn-primary open-profile-btn" data-id="${person.id}">
+                    ${isEn ? 'Biography & Details' : 'Biografija i detalji'}
+                  </button>
+                  <a href="tel:${cleanTel}" class="btn-call">📞 ${person.phone}</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.open-profile-btn').forEach(btn => {
+          btn.addEventListener('click', () => openProfileModal(btn.dataset.id));
+        });
+      }
+
+      const deptGrid = document.getElementById('deptGrid');
+      if (deptGrid) {
+        deptGrid.innerHTML = DEPARTMENTS.map(d => {
+          const cleanTel = d.phone.replace(/[^\d+]/g, '');
+          return `
+            <article class="glass-card dept-card">
+              <div>
+                <h3>${isEn ? d.titleEn : d.titleSr}</h3>
+                <p>${isEn ? d.descEn : d.descSr}</p>
+              </div>
+              <div class="dept-links">
+                <a href="tel:${cleanTel}" class="dept-pill">📞 ${d.phone}</a>
+                <a href="mailto:${d.email}" class="dept-pill">✉️ ${d.email}</a>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+    }
+
+    const modal = document.getElementById('profileModal');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+    function openProfileModal(id) {
+      const person = LEADERS.find(p => p.id === id);
+      if (!person || !modal) return;
+      const isEn = lang === 'en';
+
+      document.getElementById('modalBadge').textContent = isEn ? person.badgeEn : person.badgeSr;
+      document.getElementById('modalName').textContent = person.name;
+      document.getElementById('modalRole').textContent = isEn ? person.roleEn : person.roleSr;
+
+      const mainImg = document.getElementById('modalMainImg');
+      const thumbsEl = document.getElementById('modalThumbs');
+      mainImg.src = person.photos[0];
+      mainImg.alt = person.name;
+
+      if (person.photos.length > 1) {
+        thumbsEl.innerHTML = person.photos.map((src, idx) => `
+          <img src="${src}" alt="${person.name} ${idx + 1}" class="modal-thumb ${idx === 0 ? 'active' : ''}" data-src="${src}" />
+        `).join('');
+        thumbsEl.querySelectorAll('.modal-thumb').forEach(img => {
+          img.addEventListener('click', () => {
+            mainImg.src = img.dataset.src;
+            thumbsEl.querySelectorAll('.modal-thumb').forEach(t => t.classList.remove('active'));
+            img.classList.add('active');
+          });
+        });
+      } else {
+        thumbsEl.innerHTML = '';
+      }
+
+      const cleanTel = person.phone.replace(/[^\d+]/g, '');
+      const metaHtml = [
+        `<span>📍 ${person.address}</span>`,
+        `<span>🕒 ${isEn ? person.hoursEn : person.hoursSr}</span>`,
+        `<span>📞 <a href="tel:${cleanTel}">${person.phone}</a></span>`
+      ];
+      if (person.email) {
+        metaHtml.push(`<span>✉️ <a href="mailto:${person.email}">${person.email}</a></span>`);
+      }
+      document.getElementById('modalMeta').innerHTML = metaHtml.join('');
+
+      document.getElementById('modalHighlights').innerHTML = (isEn ? person.tagsEn : person.tagsSr)
+        .map(t => `<span class="hl-chip">${t}</span>`).join('');
+      document.getElementById('modalBio').innerHTML = isEn ? person.bioEn : person.bioSr;
+
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProfileModal() {
+      if (!modal) return;
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeProfileModal);
+    if (modal) {
+      modal.addEventListener('click', e => { if (e.target === modal) closeProfileModal(); });
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal && modal.classList.contains('open')) closeProfileModal();
+    });
+
+    if (btnSr) btnSr.addEventListener('click', () => { lang = 'sr'; localStorage.setItem('pp_lang', 'sr'); renderPage(); });
+    if (btnEn) btnEn.addEventListener('click', () => { lang = 'en'; localStorage.setItem('pp_lang', 'en'); renderPage(); });
+
+    let isLarge = localStorage.getItem('pp_large_text') === '1';
+    function applyA11y() {
+      document.documentElement.classList.toggle('large-text', isLarge);
+      if (a11yBtn) a11yBtn.setAttribute('aria-pressed', isLarge ? 'true' : 'false');
+    }
+    applyA11y();
+    if (a11yBtn) {
+      a11yBtn.addEventListener('click', () => {
+        isLarge = !isLarge;
+        localStorage.setItem('pp_large_text', isLarge ? '1' : '0');
+        applyA11y();
+      });
+    }
+
+    renderPage();
+  </script>
+</body>
+</html>
