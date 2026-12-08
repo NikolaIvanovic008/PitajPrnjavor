@@ -2582,6 +2582,68 @@
 
 
 
+
+    /* ---------- Pop-up obavještenje o isključenjima (gore desno, samo kad postoji najava) ---------- */
+    .outage-pill {
+      position: fixed;
+      top: 4.75rem;
+      right: 1rem;
+      z-index: 35;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.55rem 0.45rem 0.85rem;
+      border-radius: 980px;
+      background: rgba(255, 247, 237, 0.94);
+      border: 1.5px solid rgba(217, 119, 6, 0.55);
+      box-shadow: 0 12px 28px rgba(42, 65, 79, 0.18);
+      color: #9a3412;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      max-width: calc(100vw - 2rem);
+      transition: transform 0.2s var(--spring), background 0.18s;
+    }
+    .outage-pill[hidden] { display: none !important; }
+    .outage-pill:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+    }
+    .outage-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ea580c;
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.22);
+      flex-shrink: 0;
+    }
+    .outage-dismiss {
+      background: rgba(217, 119, 6, 0.14);
+      border: 0;
+      color: #9a3412;
+      width: 1.45rem;
+      height: 1.45rem;
+      border-radius: 50%;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 0.15rem;
+    }
+    .outage-dismiss:hover { background: #ea580c; color: #ffffff; }
+    .outage-item {
+      padding: 0.75rem 0.9rem;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(217, 119, 6, 0.28);
+      text-align: left;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .outage-item strong { color: #9a3412; display: block; margin-bottom: 0.2rem; }
   </style>
 </head>
 <body>
@@ -2768,10 +2830,10 @@
         </div>
 
         <div class="support-btns">
-          <a href="https://www.patreon.com/cw/PitajPrnjavor" target="_blank" rel="noopener" class="sup-btn" id="supPatreonBtn">
+          <a href="https://patreon.com" target="_blank" rel="noopener" class="sup-btn" id="supPatreonBtn">
             <span>Podrži na Patreonu (mjesečno)</span>
           </a>
-          <a href="https://ko-fi.com/pitajprnjavor" target="_blank" rel="noopener" class="sup-btn" id="supBmacBtn">
+          <a href="https://ko-fi.com" target="_blank" rel="noopener" class="sup-btn" id="supBmacBtn">
             <span>Podrži na Ko-fi (jednokratno)</span>
           </a>
         </div>
@@ -3616,6 +3678,25 @@
       </div>
     </div>
 
+
+
+  <!-- Plutajuće obavještenje o isključenjima (prikazuje se samo kad ima aktivnih najava) -->
+  <div id="outageAlertPill" class="outage-pill" role="button" tabindex="0" hidden>
+    <span class="outage-dot"></span>
+    <span id="outagePillText">Najavljeno isključenje (Prnjavor)</span>
+    <button type="button" id="outageDismissBtn" class="outage-dismiss" aria-label="Sakrij">✕</button>
+  </div>
+
+  <div id="outageModal" class="hol-modal" role="dialog" aria-modal="true" aria-labelledby="outageModalTitle">
+    <div class="hol-card rep-modal-card">
+      <div class="rep-modal-top">
+        <h4 id="outageModalTitle">⚡ Servisna obavještenja — Prnjavor</h4>
+        <button type="button" id="closeOutageBtn" class="rep-x-btn" aria-label="Zatvori">✕</button>
+      </div>
+      <p id="outageModalDesc" class="rep-modal-sub">Najavljena planirana isključenja struje ili vode:</p>
+      <div id="outageModalList" style="display:flex;flex-direction:column;gap:0.6rem;margin-top:0.9rem;"></div>
+    </div>
+  </div>
 
     <script>
     document.documentElement.classList.add('js');
@@ -6067,8 +6148,7 @@ setupVoiceReader(actionsEl, cleanPlain);
       { name: 'Nestro Petrol Prnjavor', locSr: 'Provjeri današnju cijenu na BPS RS ↗', locEn: 'Check today’s price on BPS RS ↗', diesel: 'BPS RS', petrol: 'Uživo' },
       { name: 'NIS / Gazprom Prnjavor', locSr: 'Provjeri današnju cijenu na BPS RS ↗', locEn: 'Check today’s price on BPS RS ↗', diesel: 'BPS RS', petrol: 'Uživo' },
       { name: 'Nešković Petrol Prnjavor', locSr: 'Provjeri današnju cijenu na BPS RS ↗', locEn: 'Check today’s price on BPS RS ↗', diesel: 'BPS RS', petrol: 'Uživo' },
-      { name: 'Brčko Gas Prnjavor', locSr: 'Provjeri današnju cijenu na BPS RS ↗', locEn: 'Check today’s price on BPS RS ↗', diesel: 'BPS RS', petrol: 'Uživo' },
-      { name: 'Hifa Petrol Prnjavor', locSr: 'Provjeri današnju cijenu na BPS RS ↗', locEn: 'Check today’s price on BPS RS ↗', diesel: 'BPS RS', petrol: 'Uživo' }
+      { name: 'Brčko Gas Prnjavor', locSr: 'Provjeri današnju cijenu na BPS RS ↗', locEn: 'Check today’s price on BPS RS ↗', diesel: 'BPS RS', petrol: 'Uživo' }
     ];
 
 
@@ -6436,4 +6516,82 @@ setupVoiceReader(actionsEl, cleanPlain);
 
 
 
+
+    // ---------- Provjera najavljenih isključenja struje i vode (KV preko Workera) ----------
+    (function initOutageAlerts() {
+      const pill = document.getElementById('outageAlertPill');
+      const pillText = document.getElementById('outagePillText');
+      const dismissBtn = document.getElementById('outageDismissBtn');
+      const modal = document.getElementById('outageModal');
+      const closeBtn = document.getElementById('closeOutageBtn');
+      const listEl = document.getElementById('outageModalList');
+      if (!pill || !modal || !listEl) return;
+
+      let latestAlerts = null;
+
+      function renderOutageUI() {
+        if (!latestAlerts || !latestAlerts.hasAlert) {
+          pill.hidden = true;
+          return;
+        }
+        const isEn = typeof lang !== 'undefined' && lang === 'en';
+        const hasPower = Array.isArray(latestAlerts.struja) && latestAlerts.struja.length > 0;
+        const hasWater = Array.isArray(latestAlerts.voda) && latestAlerts.voda.length > 0;
+
+        if (hasPower && hasWater) {
+          pillText.textContent = isEn ? 'Power & Water Outage Notice' : 'Najava isključenja struje i vode';
+        } else if (hasPower) {
+          pillText.textContent = isEn ? 'Planned Power Outage (Prnjavor)' : 'Najavljeno isključenje struje';
+        } else {
+          pillText.textContent = isEn ? 'Water Supply Notice (Prnjavor)' : 'Obavještenje Vodovoda Prnjavor';
+        }
+
+        const mT = document.getElementById('outageModalTitle');
+        const mD = document.getElementById('outageModalDesc');
+        if (mT) mT.textContent = isEn ? '⚡ Service Alerts — Prnjavor' : '⚡ Servisna obavještenja — Prnjavor';
+        if (mD) mD.textContent = isEn ? 'Scheduled power or water supply interruptions:' : 'Najavljena planirana isključenja struje ili vode:';
+
+        const cards = [];
+        (latestAlerts.struja || []).forEach(item => {
+          cards.push(`<div class="outage-item"><strong>⚡ ${isEn ? 'Electricity' : 'Struja'} (${item.datum || ''})</strong>${item.tekst}</div>`);
+        });
+        (latestAlerts.voda || []).forEach(item => {
+          cards.push(`<div class="outage-item"><strong>💧 ${isEn ? 'Water Supply' : 'Vodovod'}: ${item.naslov || ''}</strong>${item.sazetak || ''}</div>`);
+        });
+        listEl.innerHTML = cards.join('');
+        pill.hidden = false;
+      }
+
+      fetch('https://pitaj-prnjavor-api.ivanovicnikola008.workers.dev/alerts')
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (data && data.hasAlert) {
+            latestAlerts = data;
+            renderOutageUI();
+          }
+        })
+        .catch(() => {});
+
+      pill.addEventListener('click', e => {
+        if (e.target === dismissBtn) return;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+      if (dismissBtn) {
+        dismissBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          pill.hidden = true;
+        });
+      }
+      const closeOutage = () => {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+      if (closeBtn) closeBtn.addEventListener('click', closeOutage);
+      modal.addEventListener('click', e => { if (e.target === modal) closeOutage(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeOutage(); });
+      document.querySelectorAll('.lang button').forEach(btn => {
+        btn.addEventListener('click', () => setTimeout(renderOutageUI, 30));
+      });
+    })();
   </script>
