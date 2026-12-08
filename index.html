@@ -2830,10 +2830,10 @@
         </div>
 
         <div class="support-btns">
-          <a href="https://patreon.com" target="_blank" rel="noopener" class="sup-btn" id="supPatreonBtn">
+          <a href="https://www.patreon.com/cw/PitajPrnjavor" target="_blank" rel="noopener" class="sup-btn" id="supPatreonBtn">
             <span>Podrži na Patreonu (mjesečno)</span>
           </a>
-          <a href="https://ko-fi.com" target="_blank" rel="noopener" class="sup-btn" id="supBmacBtn">
+          <a href="https://ko-fi.com/pitajprnjavor" target="_blank" rel="noopener" class="sup-btn" id="supBmacBtn">
             <span>Podrži na Ko-fi (jednokratno)</span>
           </a>
         </div>
@@ -5119,7 +5119,7 @@ setupVoiceReader(actionsEl, cleanPlain);
         const cat = document.getElementById('repCategory').value;
         const body = encodeURIComponent(buildReportText());
         const subject = encodeURIComponent(`Prijava problema — ${cat}`);
-        window.location.href = `mailto:kabinet@https://gradprnjavor.com{subject}&body=${body}`;
+        window.location.href = `mailto:kabinet@gradprnjavor.com?subject=${subject}&body=${body}`;
       });
 
       if (repCopyBtn) {
