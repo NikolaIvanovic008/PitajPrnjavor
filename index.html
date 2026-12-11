@@ -2789,7 +2789,7 @@
         <div class="answer" id="answer" aria-live="polite"><h2 id="answerTitle"></h2><p id="answerText"></p></div>
 
                 <div class="demo-guide">
-          <div class="demo-guide-title" data-i18n="dg_title">💡 Primjeri pitanja(kliknite za test):</div>
+          <div class="demo-guide-title" data-i18n="dg_title">💡 Najčešća pitanja građana:</div>
           <div class="sample-chips">
             <button type="button" class="sample-chip" data-i18n="sq1">Koje je radno vrijeme Gradske uprave?</button>
             <button type="button" class="sample-chip" data-i18n="sq2">Kako izvaditi rodni list u Prnjavoru?</button>
@@ -2797,7 +2797,7 @@
             <button type="button" class="sample-chip" data-i18n="sq4">Kada je slava grada Prnjavora?</button>
           </div>
           <p class="demo-note" data-i18n="dg_note">
-           Napomena: Aplikacija je u fazi razvoja (demo) i koristi pametnog AI asistenta povezanog sa provjerenom bazom podataka Grada Prnjavora. Odgovara isključivo na pitanja vezana za Prnjavor, gradske službe, dokumenta, zdravstvo i lokalne događaje.
+           Napomena: Aplikacija koristi pametnog AI asistenta povezanog sa provjerenom bazom podataka Grada Prnjavora. Odgovara isključivo na pitanja vezana za Prnjavor, gradske službe, dokumenta, zdravstvo i lokalne događaje.
           </p>
         </div>
 
@@ -3590,6 +3590,56 @@
   </div>
 
 
+  <section class="panel" id="mala-evropa-vodic" style="padding-top: 2rem; padding-bottom: 0.5rem;">
+    <div class="report-card">
+      <div class="report-head">
+        <div class="report-title-wrap">
+          <h3 id="meTitle">🗺️ Mala Evropa — Šta posjetiti u Prnjavoru?</h3>
+          <p id="meSub">Praznični i turistički vodič sa direktnom Google Maps navigacijom na jedan klik.</p>
+        </div>
+        <button type="button" id="openMalaEvropaBtn" class="report-toggle-btn">Otvori mapu mjesta</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Centralni Liquid Glass Pop-up za Vodič Male Evrope -->
+  <div id="malaEvropaModal" class="hol-modal" role="dialog" aria-modal="true" aria-labelledby="meModalTitle">
+    <div class="hol-card rep-modal-card">
+      <div class="rep-modal-top">
+        <h4 id="meModalTitle">🗺️ Mala Evropa — Vodič lokacija</h4>
+        <button type="button" id="closeMalaEvropaBtn" class="rep-x-btn" aria-label="Zatvori">✕</button>
+      </div>
+      <p id="meModalDesc" class="rep-modal-sub">Kliknite na željeno mjesto za brzu navigaciju putem Google Mapa:</p>
+
+      <div class="dia-grid">
+        <a class="dia-item" href="https://www.google.com/maps/search/?api=1&query=Banja+Kulasi+Prnjavor" target="_blank" rel="noopener" style="text-decoration:none;">
+          <strong id="meItem1T">♨️ Banja Kulaši</strong>
+          <span id="meItem1S">Ljekovita termalna voda, wellness i odmor (15 min od centra).</span>
+        </a>
+        <a class="dia-item" href="https://www.google.com/maps/search/?api=1&query=Ergela+Vucijak+Prnjavor" target="_blank" rel="noopener" style="text-decoration:none;">
+          <strong id="meItem2T">🐎 Ergela „Vučijak“</strong>
+          <span id="meItem2S">Istorijska ergela lipicanera i mirno porodično izletište.</span>
+        </a>
+        <a class="dia-item" href="https://www.google.com/maps/search/?api=1&query=Planina+Ljubic+Prnjavor" target="_blank" rel="noopener" style="text-decoration:none;">
+          <strong id="meItem3T">⛰️ Planina Ljubić</strong>
+          <span id="meItem3S">Priroda, šetališta i vidikovac nadomak Prnjavora.</span>
+        </a>
+        <a class="dia-item" href="https://www.google.com/maps/search/?api=1&query=Jezero+Drenova+Prnjavor" target="_blank" rel="noopener" style="text-decoration:none;">
+          <strong id="meItem4T">🌊 Jezero Drenova</strong>
+          <span id="meItem4S">Šetnja pored vode, izletište i sportski ribolov.</span>
+        </a>
+        <a class="dia-item" href="https://www.google.com/maps/search/?api=1&query=Gradska+uprava+Prnjavor+Karadjordjeva+2" target="_blank" rel="noopener" style="text-decoration:none;">
+          <strong id="meItem5T">🏛️ Gradska uprava i Trg</strong>
+          <span id="meItem5S">Karađorđeva br. 2 — Šalter sala, Matični ured i centar grada.</span>
+        </a>
+        <a class="dia-item" href="https://www.google.com/maps/search/?api=1&query=Centar+za+kulturu+Prnjavor" target="_blank" rel="noopener" style="text-decoration:none;">
+          <strong id="meItem6T">🎭 Centar za kulturu i sport</strong>
+          <span id="meItem6S">Zimske manifestacije, predstave, koncerti i gradski događaji.</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
       <section class="panel" id="prijava-problema" style="padding-top: 2rem; padding-bottom: 2.25rem;">
     <div class="report-card">
       <div class="report-head">
@@ -3658,6 +3708,11 @@
 
 
 
+  <div style="display: flex; justify-content: center; margin: 1.1rem auto 0.35rem;">
+    <a href="gradska_uprava_i_rukovodstvo_pitajprnjavor.html" style="display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.42rem 1rem; border-radius: 980px; background: rgba(255, 255, 255, 0.78); border: 1.5px solid rgba(255, 255, 255, 0.95); box-shadow: 0 6px 16px rgba(42, 65, 79, 0.08); font-weight: 700; font-size: 0.84rem; color: #2C4654; text-decoration: none;">
+      🏛️ <span data-i18n="city_support_badge">Projekat podržan od strane Grada Prnjavora</span>
+    </a>
+  </div>
   <footer data-i18n="footer">Odgovori su informativne prirode. Za zvanične podatke obratite se Gradu Prnjavoru.</footer>
 
       <!-- Pop-up (Modal) za Gradsku stipendiju -->
@@ -3758,7 +3813,7 @@
         nw3_d: 'Imate pitanje na koje želite brz odgovor ili prijedlog šta da dodamo u bazu? Javite se autoru putem sekcije Kontakt i pomozite da PitajPrnjavor postane što korisniji za sve sugrađane.',
         nw3_btn: 'Pošalji prijedlog ↓',
         nw_soon: 'Uskoro stiže i pregled najnovijih vijesti i servisnih obavještenja za Grad Prnjavor.',
-                dg_title: '💡 Primjeri pitanja koja trenutno funkcionišu (kliknite za test):',
+                dg_title: '💡 Najčešća pitanja građana:',
         sq1: 'Koje je radno vrijeme Gradske uprave?',
         sq2: 'Kako izvaditi rodni list u Prnjavoru?',
         sq3: 'Kome prijaviti kvar na vodovodu?',
@@ -3860,6 +3915,7 @@
         noMatchTitle: 'Nema provjerenog odgovora u bazi',
         noMatchText: 'Trenutno nemam provjerenu informaciju o tome. Za pomoć pozovite centralu Gradske uprave Prnjavor na 051/660-588.',
         sourceLabel: 'Izvor', checkedLabel: 'Provjereno',
+        city_support_badge: 'Projekat podržan od strane Grada Prnjavora',
         footer: 'Odgovori su informativne prirode. Za zvanične podatke obratite se Gradu Prnjavoru.'
       },
       en: {
@@ -3880,12 +3936,12 @@
         nw3_d: 'Have a question you want answered quickly or an idea for a new feature? Reach out via the Contact section and help make PitajPrnjavor even more useful for our community.',
         nw3_btn: 'Send a suggestion ↓',
         nw_soon: 'Live local news and service alerts for the City of Prnjavor are coming soon.',
-                dg_title: '💡 Sample questions that currently work (tap to test):',
+                dg_title: '💡 Frequently asked questions:',
         sq1: 'What are the working hours of City Hall?',
         sq2: 'How do I get a birth certificate in Prnjavor?',
         sq3: 'Who do I call to report a water outage?',
         sq4: 'When is Prnjavor City Patron Day?',
-        dg_note: 'Note: The app is in active development (demo) and uses a smart AI assistant connected to a verified City of Prnjavor database. It answers strictly questions related to Prnjavor, city services, documents, healthcare, and local events.',
+        dg_note: 'Note: The app uses a smart AI assistant connected to a verified City of Prnjavor database. It answers strictly questions related to Prnjavor, city services, documents, healthcare, and local events.',
         cijene: 'Prices', cijene_d: 'prices updated daily',
                 pr_sub: 'Official fees for personal documents, city certificates, and utilities in Prnjavor',
         pr_g1: '🪪 Personal Documents (Police Station Prnjavor)',
@@ -3980,6 +4036,7 @@
         noMatchTitle: 'No verified answer in database',
         noMatchText: 'I currently do not have verified information on this topic. Please call City Hall Prnjavor at 051/660-588.',
         sourceLabel: 'Source', checkedLabel: 'Verified',
+        city_support_badge: 'Supported by the City of Prnjavor',
         footer: 'Answers are for information only. For official information, contact the City of Prnjavor.'
       }
     };
@@ -5197,6 +5254,7 @@ setupVoiceReader(actionsEl, cleanPlain);
       const mT = document.getElementById('diaModalTitle');
       const mD = document.getElementById('diaModalDesc');
       if (!t || !openDiasporaBtn) return;
+      if (typeof syncMalaEvropaLanguage === 'function') syncMalaEvropaLanguage();
 
       t.textContent = isEn ? 'Diaspora Guide — Visiting Prnjavor?' : 'Dijaspora vodič — Dolazite u Prnjavor?';
       s.textContent = isEn
@@ -5255,6 +5313,68 @@ setupVoiceReader(actionsEl, cleanPlain);
           closeDiasporaModal();
         }
       });
+
+      const openMeBtn = document.getElementById('openMalaEvropaBtn');
+      const meModal = document.getElementById('malaEvropaModal');
+      const closeMeBtn = document.getElementById('closeMalaEvropaBtn');
+
+      function syncMalaEvropaLanguage() {
+        const isEn = typeof lang !== 'undefined' && lang === 'en';
+        const t = document.getElementById('meTitle');
+        const s = document.getElementById('meSub');
+        const mT = document.getElementById('meModalTitle');
+        const mD = document.getElementById('meModalDesc');
+        if (!t || !openMeBtn) return;
+
+        t.textContent = isEn ? '🗺️ Little Europe — What to Visit in Prnjavor?' : '🗺️ Mala Evropa — Šta posjetiti u Prnjavoru?';
+        s.textContent = isEn
+          ? 'Holiday & tourist guide with one-tap Google Maps navigation.'
+          : 'Praznični i turistički vodič sa direktnom Google Maps navigacijom na jedan klik.';
+        openMeBtn.textContent = isEn ? 'Open Places Guide' : 'Otvori mapu mjesta';
+        if (mT) mT.textContent = isEn ? '🗺️ Little Europe — Places Guide' : '🗺️ Mala Evropa — Vodič lokacija';
+        if (mD) mD.textContent = isEn
+          ? 'Tap any landmark for instant Google Maps navigation:'
+          : 'Kliknite na željeno mjesto za brzu navigaciju putem Google Mapa:';
+
+        const meLabels = isEn
+          ? [
+              ['♨️ Banja Kulaši Spa', 'Healing thermal water, wellness, and relaxation (15 min from center).'],
+              ['🐎 Vučijak Stud Farm', 'Historic Lipizzaner horse farm and peaceful family picnic spot.'],
+              ['⛰️ Mount Ljubić', 'Nature trails, fresh air, and scenic viewpoints near Prnjavor.'],
+              ['🌊 Lake Drenova', 'Lakeside walk, nature getaway, and recreational fishing.'],
+              ['🏛️ City Hall & Main Square', 'Karađorđeva 2 — Citizen Service Hall, Registry Office & downtown.'],
+              ['🎭 Culture & Sports Center', 'Winter festivities, theater, concerts, and local events.']
+            ]
+          : [
+              ['♨️ Banja Kulaši', 'Ljekovita termalna voda, wellness i odmor (15 min od centra).'],
+              ['🐎 Ergela „Vučijak“', 'Istorijska ergela lipicanera i mirno porodično izletište.'],
+              ['⛰️ Planina Ljubić', 'Priroda, šetališta i vidikovac nadomak Prnjavora.'],
+              ['🌊 Jezero Drenova', 'Šetnja pored vode, izletište i sportski ribolov.'],
+              ['🏛️ Gradska uprava i Trg', 'Karađorđeva br. 2 — Šalter sala, Matični ured i centar grada.'],
+              ['🎭 Centar za kulturu i sport', 'Zimske manifestacije, predstave, koncerti i gradski događaji.']
+            ];
+        meLabels.forEach((pair, idx) => {
+          const elT = document.getElementById('meItem' + (idx + 1) + 'T');
+          const elS = document.getElementById('meItem' + (idx + 1) + 'S');
+          if (elT) elT.textContent = pair[0];
+          if (elS) elS.textContent = pair[1];
+        });
+      }
+
+      if (openMeBtn && meModal) {
+        syncMalaEvropaLanguage();
+        openMeBtn.addEventListener('click', () => {
+          syncMalaEvropaLanguage();
+          meModal.classList.add('open');
+        });
+        if (closeMeBtn) closeMeBtn.addEventListener('click', () => meModal.classList.remove('open'));
+        meModal.addEventListener('click', e => {
+          if (e.target === meModal) meModal.classList.remove('open');
+        });
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape' && meModal.classList.contains('open')) meModal.classList.remove('open');
+        });
+      }
 
       diasporaModal.querySelectorAll('.dia-item').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -5981,6 +6101,68 @@ setupVoiceReader(actionsEl, cleanPlain);
       speakBtn.className = 'act-btn speak-ans';
       speakBtn.innerHTML = isEn ? '🔊 Listen' : '🔊 Slušaj';
       rightGroup.prepend(speakBtn);
+
+      if (!actionsEl.querySelector('.suggest-ans')) {
+        const sugBtn = document.createElement('button');
+        sugBtn.type = 'button';
+        sugBtn.className = 'act-btn suggest-ans';
+        sugBtn.innerHTML = isEn ? '✏️ Suggest edit' : '✏️ Predloži ispravku';
+        rightGroup.appendChild(sugBtn);
+
+        sugBtn.addEventListener('click', () => {
+          let box = actionsEl.parentElement.querySelector('.suggest-inline-box');
+          if (box) {
+            box.remove();
+            return;
+          }
+          box = document.createElement('div');
+          box.className = 'suggest-inline-box';
+          box.style.cssText = 'margin-top:0.65rem;padding:0.7rem;border-radius:14px;background:rgba(255,255,255,0.72);border:1px solid rgba(92,126,143,0.28);display:flex;flex-direction:column;gap:0.45rem;';
+          box.innerHTML = `
+            <div style="font-size:0.82rem;font-weight:700;color:#2C4654;">${isEn ? 'Missing or outdated info? Send a quick note:' : 'Nedostaje informacija ili nešto treba ispraviti?'}</div>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+              <input type="text" class="suggest-input" maxlength="400" placeholder="${isEn ? 'Type correction or new info...' : 'Napišite ispravku ili prijedlog...'}" style="flex:1;min-width:180px;padding:0.45rem 0.7rem;border-radius:10px;border:1px solid rgba(92,126,143,0.35);font-size:0.85rem;background:#fff;color:#162127;">
+              <button type="button" class="suggest-send-btn" style="padding:0.45rem 0.9rem;border-radius:10px;border:none;background:#3E5B6B;color:#fff;font-weight:700;font-size:0.83rem;cursor:pointer;">${isEn ? 'Send' : 'Pošalji'}</button>
+            </div>
+            <div class="suggest-status" style="font-size:0.8rem;color:#3E5B6B;display:none;"></div>
+          `;
+          actionsEl.insertAdjacentElement('afterend', box);
+          const inp = box.querySelector('.suggest-input');
+          const sendBtn = box.querySelector('.suggest-send-btn');
+          const statusEl = box.querySelector('.suggest-status');
+          inp.focus();
+
+          sendBtn.addEventListener('click', async () => {
+            const val = (inp.value || '').trim();
+            if (val.length < 3) {
+              statusEl.style.display = 'block';
+              statusEl.textContent = isEn ? 'Please enter at least 3 characters.' : 'Unesite bar 3 karaktera.';
+              return;
+            }
+            sendBtn.disabled = true;
+            sendBtn.textContent = isEn ? 'Sending...' : 'Šaljem...';
+            try {
+              const res = await fetch(WORKER_URL + '/suggest', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ question: typeof lastQ !== 'undefined' ? lastQ : '', suggestion: val })
+              });
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              statusEl.style.display = 'block';
+              statusEl.style.color = '#1D6B44';
+              statusEl.textContent = isEn ? 'Thank you! Your suggestion has been saved.' : 'Hvala! Vaš prijedlog je sačuvan.';
+              inp.value = '';
+              setTimeout(() => { if (box && box.parentElement) box.remove(); }, 2200);
+            } catch (err) {
+              statusEl.style.display = 'block';
+              statusEl.style.color = '#B42318';
+              statusEl.textContent = isEn ? 'Could not send right now. Please try again.' : 'Slanje trenutno nije uspjelo. Pokušajte ponovo.';
+              sendBtn.disabled = false;
+              sendBtn.textContent = isEn ? 'Send' : 'Pošalji';
+            }
+          });
+        });
+      }
 
       speakBtn.addEventListener('click', () => {
         const alreadySpeaking = speakBtn.classList.contains('speaking');
