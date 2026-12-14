@@ -4794,10 +4794,13 @@ setupVoiceReader(actionsEl, cleanPlain);
 
       while (true) {
         const { value, done } = await reader.read();
-        if (done) break;
-        sseBuffer += decoder.decode(value, { stream: true });
+        if (done) {
+          sseBuffer += decoder.decode();
+        } else {
+          sseBuffer += decoder.decode(value, { stream: true });
+        }
         const events = sseBuffer.split('\n\n');
-        sseBuffer = events.pop() || '';
+        sseBuffer = done ? '' : (events.pop() || '');
 
         for (const ev of events) {
           const dataLine = ev.split('\n').find(l => l.startsWith('data:'));
@@ -4815,6 +4818,7 @@ setupVoiceReader(actionsEl, cleanPlain);
             }
           } catch {}
         }
+        if (done) break;
       }
 
       const resolvedAnswer = (finalAnswer || streamedText).trim();
