@@ -11247,16 +11247,25 @@ setupVoiceReader(actionsEl, cleanPlain);
     if (!ans || ans.dataset.uxExpandBound) return;
     ans.dataset.uxExpandBound = '1';
 
+    const opts = { attributes: true, attributeFilter: ['class', 'style', 'hidden'] };
+    let wasVisible = !ans.hidden && (ans.classList.contains('is-open') || ans.classList.contains('show') || ans.classList.contains('open'));
+
     const mo = new MutationObserver(() => {
       if (REDUCED) return;
-      const visible = ans.offsetParent !== null || ans.classList.contains('is-open');
-      if (visible) {
+      const visible = !ans.hidden && (ans.classList.contains('is-open') || ans.classList.contains('show') || ans.classList.contains('open'));
+      if (visible && !wasVisible) {
+        mo.disconnect();
         ans.classList.remove('ux-expand-enter');
         void ans.offsetWidth;
         ans.classList.add('ux-expand-enter');
+        setTimeout(() => {
+          ans.classList.remove('ux-expand-enter');
+        }, 420);
+        mo.observe(ans, opts);
       }
+      wasVisible = visible;
     });
-    mo.observe(ans, { attributes: true, attributeFilter: ['class', 'style', 'hidden'], childList: true });
+    mo.observe(ans, opts);
   }
 
   /* ---- Effect #17: Reveal with masks (clip-path IntersectionObserver) ---- */
